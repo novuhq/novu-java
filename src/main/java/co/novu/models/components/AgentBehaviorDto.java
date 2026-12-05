@@ -59,12 +59,13 @@ public class AgentBehaviorDto {
     private SubscriberAccess subscriberAccess;
 
     /**
-     * JSON Logic rule evaluated over subscriber.* and context.* when subscriberAccess is "rule". Present
-     * only when subscriberAccess is "rule". A missing field evaluates as JSON Logic says, so `null` is
-     * less than any positive number.
+     * JSON Logic rule evaluated over subscriber.*, context.* and channel.platform when subscriberAccess is
+     * "rule". channel.platform is the platform the message arrives on: slack, whatsapp, teams, email,
+     * telegram, sendblue, photon_imessage, web_chat. Present only when subscriberAccess is "rule".
      * 
-     * <p>"==" and "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested
-     * at most 32 levels deep.
+     * <p>A missing field evaluates as JSON Logic says, so `null` is less than any positive number. "==" and
+     * "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most
+     * 32 levels deep.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("accessRule")
@@ -85,13 +86,26 @@ public class AgentBehaviorDto {
     @JsonProperty("replyPolicy")
     private ReplyPolicy replyPolicy;
 
+    /**
+     * Message sent the first time someone opens the agent on a channel that reports it (today: the Slack
+     * Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the
+     * current value.
+     * 
+     * <p>Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to
+     * null to turn it off.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("welcomeMessage")
+    private JsonNullable<String> welcomeMessage;
+
     @JsonCreator
     public AgentBehaviorDto(
             @JsonProperty("acknowledgeOnReceived") @Nullable Boolean acknowledgeOnReceived,
             @JsonProperty("reactionOnResolved") @Nullable JsonNullable<String> reactionOnResolved,
             @JsonProperty("subscriberAccess") @Nullable SubscriberAccess subscriberAccess,
             @JsonProperty("accessRule") @Nullable Map<String, Object> accessRule,
-            @JsonProperty("replyPolicy") @Nullable ReplyPolicy replyPolicy) {
+            @JsonProperty("replyPolicy") @Nullable ReplyPolicy replyPolicy,
+            @JsonProperty("welcomeMessage") @Nullable JsonNullable<String> welcomeMessage) {
         this.acknowledgeOnReceived = Optional.ofNullable(acknowledgeOnReceived)
             .orElse(Builder._SINGLETON_VALUE_AcknowledgeOnReceived.value());
         this.reactionOnResolved = Optional.ofNullable(reactionOnResolved)
@@ -100,11 +114,13 @@ public class AgentBehaviorDto {
         this.accessRule = accessRule;
         this.replyPolicy = Optional.ofNullable(replyPolicy)
             .orElse(Builder._SINGLETON_VALUE_ReplyPolicy.value());
+        this.welcomeMessage = Optional.ofNullable(welcomeMessage)
+            .orElse(JsonNullable.undefined());
     }
     
     public AgentBehaviorDto() {
         this(null, null, null,
-            null, null);
+            null, null, null);
     }
 
     /**
@@ -145,12 +161,13 @@ public class AgentBehaviorDto {
     }
 
     /**
-     * JSON Logic rule evaluated over subscriber.* and context.* when subscriberAccess is "rule". Present
-     * only when subscriberAccess is "rule". A missing field evaluates as JSON Logic says, so `null` is
-     * less than any positive number.
+     * JSON Logic rule evaluated over subscriber.*, context.* and channel.platform when subscriberAccess is
+     * "rule". channel.platform is the platform the message arrives on: slack, whatsapp, teams, email,
+     * telegram, sendblue, photon_imessage, web_chat. Present only when subscriberAccess is "rule".
      * 
-     * <p>"==" and "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested
-     * at most 32 levels deep.
+     * <p>A missing field evaluates as JSON Logic says, so `null` is less than any positive number. "==" and
+     * "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most
+     * 32 levels deep.
      */
     public Optional<Map<String, Object>> accessRule() {
         return Optional.ofNullable(this.accessRule);
@@ -169,6 +186,18 @@ public class AgentBehaviorDto {
      */
     public Optional<ReplyPolicy> replyPolicy() {
         return Optional.ofNullable(this.replyPolicy);
+    }
+
+    /**
+     * Message sent the first time someone opens the agent on a channel that reports it (today: the Slack
+     * Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the
+     * current value.
+     * 
+     * <p>Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to
+     * null to turn it off.
+     */
+    public JsonNullable<String> welcomeMessage() {
+        return this.welcomeMessage;
     }
 
     public static Builder builder() {
@@ -220,12 +249,13 @@ public class AgentBehaviorDto {
 
 
     /**
-     * JSON Logic rule evaluated over subscriber.* and context.* when subscriberAccess is "rule". Present
-     * only when subscriberAccess is "rule". A missing field evaluates as JSON Logic says, so `null` is
-     * less than any positive number.
+     * JSON Logic rule evaluated over subscriber.*, context.* and channel.platform when subscriberAccess is
+     * "rule". channel.platform is the platform the message arrives on: slack, whatsapp, teams, email,
+     * telegram, sendblue, photon_imessage, web_chat. Present only when subscriberAccess is "rule".
      * 
-     * <p>"==" and "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested
-     * at most 32 levels deep.
+     * <p>A missing field evaluates as JSON Logic says, so `null` is less than any positive number. "==" and
+     * "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most
+     * 32 levels deep.
      */
     public AgentBehaviorDto withAccessRule(@Nullable Map<String, Object> accessRule) {
         this.accessRule = accessRule;
@@ -250,6 +280,20 @@ public class AgentBehaviorDto {
     }
 
 
+    /**
+     * Message sent the first time someone opens the agent on a channel that reports it (today: the Slack
+     * Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the
+     * current value.
+     * 
+     * <p>Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to
+     * null to turn it off.
+     */
+    public AgentBehaviorDto withWelcomeMessage(@Nullable String welcomeMessage) {
+        this.welcomeMessage = JsonNullable.of(welcomeMessage);
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -264,14 +308,15 @@ public class AgentBehaviorDto {
             Utils.enhancedDeepEquals(this.reactionOnResolved, other.reactionOnResolved) &&
             Utils.enhancedDeepEquals(this.subscriberAccess, other.subscriberAccess) &&
             Utils.enhancedDeepEquals(this.accessRule, other.accessRule) &&
-            Utils.enhancedDeepEquals(this.replyPolicy, other.replyPolicy);
+            Utils.enhancedDeepEquals(this.replyPolicy, other.replyPolicy) &&
+            Utils.enhancedDeepEquals(this.welcomeMessage, other.welcomeMessage);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             acknowledgeOnReceived, reactionOnResolved, subscriberAccess,
-            accessRule, replyPolicy);
+            accessRule, replyPolicy, welcomeMessage);
     }
     
     @Override
@@ -281,7 +326,8 @@ public class AgentBehaviorDto {
                 "reactionOnResolved", reactionOnResolved,
                 "subscriberAccess", subscriberAccess,
                 "accessRule", accessRule,
-                "replyPolicy", replyPolicy);
+                "replyPolicy", replyPolicy,
+                "welcomeMessage", welcomeMessage);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -296,6 +342,8 @@ public class AgentBehaviorDto {
         private Map<String, Object> accessRule;
 
         private ReplyPolicy replyPolicy;
+
+        private JsonNullable<String> welcomeMessage;
 
         private Builder() {
           // force use of static builder() method
@@ -342,12 +390,13 @@ public class AgentBehaviorDto {
         }
 
         /**
-         * JSON Logic rule evaluated over subscriber.* and context.* when subscriberAccess is "rule". Present
-         * only when subscriberAccess is "rule". A missing field evaluates as JSON Logic says, so `null` is
-         * less than any positive number.
+         * JSON Logic rule evaluated over subscriber.*, context.* and channel.platform when subscriberAccess is
+         * "rule". channel.platform is the platform the message arrives on: slack, whatsapp, teams, email,
+         * telegram, sendblue, photon_imessage, web_chat. Present only when subscriberAccess is "rule".
          * 
-         * <p>"==" and "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested
-         * at most 32 levels deep.
+         * <p>A missing field evaluates as JSON Logic says, so `null` is less than any positive number. "==" and
+         * "!=" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most
+         * 32 levels deep.
          */
         public Builder accessRule(@Nullable Map<String, Object> accessRule) {
             this.accessRule = accessRule;
@@ -370,10 +419,23 @@ public class AgentBehaviorDto {
             return this;
         }
 
+        /**
+         * Message sent the first time someone opens the agent on a channel that reports it (today: the Slack
+         * Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the
+         * current value.
+         * 
+         * <p>Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to
+         * null to turn it off.
+         */
+        public Builder welcomeMessage(@Nullable String welcomeMessage) {
+            this.welcomeMessage = JsonNullable.of(welcomeMessage);
+            return this;
+        }
+
         public AgentBehaviorDto build() {
             return new AgentBehaviorDto(
                 acknowledgeOnReceived, reactionOnResolved, subscriberAccess,
-                accessRule, replyPolicy);
+                accessRule, replyPolicy, welcomeMessage);
         }
 
 
