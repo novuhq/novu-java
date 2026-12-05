@@ -1,4 +1,4 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.813.4
 sources:
     'DEPRECATED: Novu API. Use -openapi.{json,yaml} instead.':
         sourceNamespace: novu-oas
@@ -9,19 +9,19 @@ sources:
             - 3.12.0
     novu-OAS:
         sourceNamespace: novu-oas
-        sourceRevisionDigest: sha256:5ae3ab8fe1f620126fc1520beacd672332ec8b63241de21427ecef4c9744393e
-        sourceBlobDigest: sha256:ec53a706519af0a47dd88f3e85c0f868862a27372613d9136679f21fb70491de
+        sourceRevisionDigest: sha256:ab646b88f5576d8865602f52421c760a3ccbb698c843ea310d65f15740c6af62
+        sourceBlobDigest: sha256:b5a0fd8982b98a8c11927cc3008361bd4145497b7547f5f3dcdc3a34f1bce535
         tags:
             - latest
-            - 3.20.0
+            - 3.21.0
 targets:
     novu:
         source: novu-OAS
         sourceNamespace: novu-oas
-        sourceRevisionDigest: sha256:5ae3ab8fe1f620126fc1520beacd672332ec8b63241de21427ecef4c9744393e
-        sourceBlobDigest: sha256:ec53a706519af0a47dd88f3e85c0f868862a27372613d9136679f21fb70491de
+        sourceRevisionDigest: sha256:ab646b88f5576d8865602f52421c760a3ccbb698c843ea310d65f15740c6af62
+        sourceBlobDigest: sha256:b5a0fd8982b98a8c11927cc3008361bd4145497b7547f5f3dcdc3a34f1bce535
         codeSamplesNamespace: novu-oas-java-code-samples
-        codeSamplesRevisionDigest: sha256:01c2d7b331953fe51d13def4fad14710575a25ac13e9c016b409490da191d4cc
+        codeSamplesRevisionDigest: sha256:431b4523972f1de62a553c7748878b4692bd55148e335177414014cc8914fb70
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

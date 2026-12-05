@@ -3,13 +3,11 @@
  */
 package co.novu.models.components;
 
-import co.novu.utils.LazySingletonValue;
 import co.novu.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.core.type.TypeReference;
 import jakarta.annotation.Nullable;
 import java.lang.Long;
 import java.lang.Override;
@@ -41,7 +39,17 @@ public class CreateSubscriberTokenRequestDto {
     private List<SubscriberTokenScopeEnum> scope;
 
     /**
-     * Token lifetime in seconds, from 1 to 3600.
+     * Topic key the subscriber may subscribe to. When set, the token is a topic grant instead of a login
+     * token: the browser sends it with its subscribe request for this topic, and it lasts at most 60
+     * seconds. Cannot be combined with scope, subscriber, context.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("topic")
+    private String topic;
+
+    /**
+     * Token lifetime in seconds, from 1 to 3600 for a login token (default 3600), or from 1 to 60 for a
+     * topic grant (default 60).
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("expiresIn")
@@ -52,17 +60,18 @@ public class CreateSubscriberTokenRequestDto {
             @JsonProperty("context") @Nullable Map<String, CreateSubscriberTokenRequestDtoContextUnion> context,
             @JsonProperty("subscriber") @Nullable BaseSubscriberFieldsDto subscriber,
             @JsonProperty("scope") @Nullable List<SubscriberTokenScopeEnum> scope,
+            @JsonProperty("topic") @Nullable String topic,
             @JsonProperty("expiresIn") @Nullable Long expiresIn) {
         this.context = context;
         this.subscriber = subscriber;
         this.scope = scope;
-        this.expiresIn = Optional.ofNullable(expiresIn)
-            .orElse(Builder._SINGLETON_VALUE_ExpiresIn.value());
+        this.topic = topic;
+        this.expiresIn = expiresIn;
     }
     
     public CreateSubscriberTokenRequestDto() {
         this(null, null, null,
-            null);
+            null, null);
     }
 
     public Optional<Map<String, CreateSubscriberTokenRequestDtoContextUnion>> context() {
@@ -85,7 +94,17 @@ public class CreateSubscriberTokenRequestDto {
     }
 
     /**
-     * Token lifetime in seconds, from 1 to 3600.
+     * Topic key the subscriber may subscribe to. When set, the token is a topic grant instead of a login
+     * token: the browser sends it with its subscribe request for this topic, and it lasts at most 60
+     * seconds. Cannot be combined with scope, subscriber, context.
+     */
+    public Optional<String> topic() {
+        return Optional.ofNullable(this.topic);
+    }
+
+    /**
+     * Token lifetime in seconds, from 1 to 3600 for a login token (default 3600), or from 1 to 60 for a
+     * topic grant (default 60).
      */
     public Optional<Long> expiresIn() {
         return Optional.ofNullable(this.expiresIn);
@@ -122,7 +141,19 @@ public class CreateSubscriberTokenRequestDto {
 
 
     /**
-     * Token lifetime in seconds, from 1 to 3600.
+     * Topic key the subscriber may subscribe to. When set, the token is a topic grant instead of a login
+     * token: the browser sends it with its subscribe request for this topic, and it lasts at most 60
+     * seconds. Cannot be combined with scope, subscriber, context.
+     */
+    public CreateSubscriberTokenRequestDto withTopic(@Nullable String topic) {
+        this.topic = topic;
+        return this;
+    }
+
+
+    /**
+     * Token lifetime in seconds, from 1 to 3600 for a login token (default 3600), or from 1 to 60 for a
+     * topic grant (default 60).
      */
     public CreateSubscriberTokenRequestDto withExpiresIn(@Nullable Long expiresIn) {
         this.expiresIn = expiresIn;
@@ -143,6 +174,7 @@ public class CreateSubscriberTokenRequestDto {
             Utils.enhancedDeepEquals(this.context, other.context) &&
             Utils.enhancedDeepEquals(this.subscriber, other.subscriber) &&
             Utils.enhancedDeepEquals(this.scope, other.scope) &&
+            Utils.enhancedDeepEquals(this.topic, other.topic) &&
             Utils.enhancedDeepEquals(this.expiresIn, other.expiresIn);
     }
     
@@ -150,7 +182,7 @@ public class CreateSubscriberTokenRequestDto {
     public int hashCode() {
         return Utils.enhancedHash(
             context, subscriber, scope,
-            expiresIn);
+            topic, expiresIn);
     }
     
     @Override
@@ -159,6 +191,7 @@ public class CreateSubscriberTokenRequestDto {
                 "context", context,
                 "subscriber", subscriber,
                 "scope", scope,
+                "topic", topic,
                 "expiresIn", expiresIn);
     }
 
@@ -170,6 +203,8 @@ public class CreateSubscriberTokenRequestDto {
         private BaseSubscriberFieldsDto subscriber;
 
         private List<SubscriberTokenScopeEnum> scope;
+
+        private String topic;
 
         private Long expiresIn;
 
@@ -200,7 +235,18 @@ public class CreateSubscriberTokenRequestDto {
         }
 
         /**
-         * Token lifetime in seconds, from 1 to 3600.
+         * Topic key the subscriber may subscribe to. When set, the token is a topic grant instead of a login
+         * token: the browser sends it with its subscribe request for this topic, and it lasts at most 60
+         * seconds. Cannot be combined with scope, subscriber, context.
+         */
+        public Builder topic(@Nullable String topic) {
+            this.topic = topic;
+            return this;
+        }
+
+        /**
+         * Token lifetime in seconds, from 1 to 3600 for a login token (default 3600), or from 1 to 60 for a
+         * topic grant (default 60).
          */
         public Builder expiresIn(@Nullable Long expiresIn) {
             this.expiresIn = expiresIn;
@@ -210,14 +256,8 @@ public class CreateSubscriberTokenRequestDto {
         public CreateSubscriberTokenRequestDto build() {
             return new CreateSubscriberTokenRequestDto(
                 context, subscriber, scope,
-                expiresIn);
+                topic, expiresIn);
         }
 
-
-        private static final LazySingletonValue<Long> _SINGLETON_VALUE_ExpiresIn =
-                new LazySingletonValue<>(
-                        "expiresIn",
-                        "3600",
-                        new TypeReference<Long>() {});
     }
 }

@@ -39,7 +39,7 @@ public class AsyncTokens {
 
 
     /**
-     * Create a subscriber login token
+     * Create a subscriber token
      * 
      * <p>Create a short-lived, Novu-signed login token for the subscriber identified by **subscriberId**.
      * 
@@ -47,6 +47,8 @@ public class AsyncTokens {
      * it for an Inbox session.
      * Creating a token does not read or change the subscriber, so the subscriber does not need to exist
      * yet.
+     * Set **topic** to create a topic grant instead: a token of at most 60 seconds that lets the
+     * subscriber's Inbox session subscribe to that topic.
      * 
      * @return The async call builder
      */
@@ -55,7 +57,7 @@ public class AsyncTokens {
     }
 
     /**
-     * Create a subscriber login token
+     * Create a subscriber token
      * 
      * <p>Create a short-lived, Novu-signed login token for the subscriber identified by **subscriberId**.
      * 
@@ -63,6 +65,8 @@ public class AsyncTokens {
      * it for an Inbox session.
      * Creating a token does not read or change the subscriber, so the subscriber does not need to exist
      * yet.
+     * Set **topic** to create a topic grant instead: a token of at most 60 seconds that lets the
+     * subscriber's Inbox session subscribe to that topic.
      * 
      * @param subscriberId The identifier of the subscriber
      * @param body 
@@ -75,7 +79,7 @@ public class AsyncTokens {
     }
 
     /**
-     * Create a subscriber login token
+     * Create a subscriber token
      * 
      * <p>Create a short-lived, Novu-signed login token for the subscriber identified by **subscriberId**.
      * 
@@ -83,6 +87,8 @@ public class AsyncTokens {
      * it for an Inbox session.
      * Creating a token does not read or change the subscriber, so the subscriber does not need to exist
      * yet.
+     * Set **topic** to create a topic grant instead: a token of at most 60 seconds that lets the
+     * subscriber's Inbox session subscribe to that topic.
      * 
      * @param subscriberId The identifier of the subscriber
      * @param idempotencyKey A header for idempotency purposes
@@ -98,7 +104,7 @@ public class AsyncTokens {
     }
 
     /**
-     * Create a subscriber login token
+     * Create a subscriber token
      * 
      * <p>Create a short-lived, Novu-signed login token for the subscriber identified by **subscriberId**.
      * 
@@ -106,6 +112,8 @@ public class AsyncTokens {
      * it for an Inbox session.
      * Creating a token does not read or change the subscriber, so the subscriber does not need to exist
      * yet.
+     * Set **topic** to create a topic grant instead: a token of at most 60 seconds that lets the
+     * subscriber's Inbox session subscribe to that topic.
      * 
      * @param subscriberId The identifier of the subscriber
      * @param idempotencyKey A header for idempotency purposes
