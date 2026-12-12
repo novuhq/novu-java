@@ -13,7 +13,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.type.TypeReference;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.lang.Boolean;
 import java.lang.Deprecated;
 import java.lang.Double;
@@ -28,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 @SuppressWarnings("serial")
@@ -59,6 +62,9 @@ public class SubscriberResponseDtoException extends NovuException {
         try {
             bytes = Utils.extractByteArrayFromBody(response);
         } catch (Exception e) {
+            if (Utils.isRequestTimeout(e)) {
+                throw new UncheckedIOException((IOException) e);
+            }
             return new SubscriberResponseDtoException(response.statusCode(), null, response, null, e);
         }
         try {
@@ -79,6 +85,12 @@ public class SubscriberResponseDtoException extends NovuException {
                 .handle((bytes, err) -> {
                     // if a body read error occurs, we want to transform the exception
                     if (err != null) {
+                        Throwable cause = err instanceof CompletionException && err.getCause() != null
+                                ? err.getCause()
+                                : err;
+                        if (Utils.isRequestTimeout(cause)) {
+                            throw new UncheckedIOException((IOException) cause);
+                        }
                         throw new AsyncAPIException(
                                 "Error reading response body: " + err.getMessage(),
                                 response.statusCode(),

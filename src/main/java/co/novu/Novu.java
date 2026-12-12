@@ -124,6 +124,9 @@ public class Novu {
 
     private final WorkflowsSteps workflowsSteps;
 
+
+    private final ActivityRequests activityRequests;
+
     /**
      * Agents are conversational assistants that receive inbound messages from connected channels and
      * respond through a custom code bridge or a managed runtime provider.
@@ -261,6 +264,11 @@ public class Novu {
 
     public WorkflowsSteps workflowsSteps() {
         return workflowsSteps;
+    }
+
+
+    public ActivityRequests activityRequests() {
+        return activityRequests;
     }
 
     /**
@@ -515,6 +523,7 @@ public class Novu {
         this.translations = new Translations(sdkConfiguration);
         this.workflows = new Workflows(sdkConfiguration);
         this.workflowsSteps = new WorkflowsSteps(sdkConfiguration);
+        this.activityRequests = new ActivityRequests(sdkConfiguration);
         this.agents = new Agents(sdkConfiguration);
         this.channelConnections = new ChannelConnections(sdkConfiguration);
         this.channelEndpoints = new ChannelEndpoints(sdkConfiguration);
@@ -692,8 +701,7 @@ public class Novu {
      * Broadcast event to all
      * 
      * <p>Trigger a broadcast event to all existing subscribers, could be used to send announcements, etc.
-     * 
-     * <p>In the future could be used to trigger events to a subset of subscribers based on defined filters.
+     * In the future could be used to trigger events to a subset of subscribers based on defined filters.
      * 
      * @return The call builder
      */
@@ -705,8 +713,7 @@ public class Novu {
      * Broadcast event to all
      * 
      * <p>Trigger a broadcast event to all existing subscribers, could be used to send announcements, etc.
-     * 
-     * <p>In the future could be used to trigger events to a subset of subscribers based on defined filters.
+     * In the future could be used to trigger events to a subset of subscribers based on defined filters.
      * 
      * @param body 
      * @return The response from the API call
@@ -720,8 +727,7 @@ public class Novu {
      * Broadcast event to all
      * 
      * <p>Trigger a broadcast event to all existing subscribers, could be used to send announcements, etc.
-     * 
-     * <p>In the future could be used to trigger events to a subset of subscribers based on defined filters.
+     * In the future could be used to trigger events to a subset of subscribers based on defined filters.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 
@@ -736,8 +742,7 @@ public class Novu {
      * Broadcast event to all
      * 
      * <p>Trigger a broadcast event to all existing subscribers, could be used to send announcements, etc.
-     * 
-     * <p>In the future could be used to trigger events to a subset of subscribers based on defined filters.
+     * In the future could be used to trigger events to a subset of subscribers based on defined filters.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 

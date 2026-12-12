@@ -60,8 +60,11 @@ public class ChannelConnectionsControllerListChannelConnectionsRequest {
     private String subscriberId;
 
     /**
-     * Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned
-     * connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+     * Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that
+     * subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level)
+     * connections.
+     * 
+     * <p>When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=connectionMode")
     private ConnectionMode connectionMode;
@@ -184,8 +187,11 @@ public class ChannelConnectionsControllerListChannelConnectionsRequest {
     }
 
     /**
-     * Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned
-     * connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+     * Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that
+     * subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level)
+     * connections.
+     * 
+     * <p>When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
      */
     public Optional<ConnectionMode> connectionMode() {
         return Optional.ofNullable(this.connectionMode);
@@ -295,8 +301,11 @@ public class ChannelConnectionsControllerListChannelConnectionsRequest {
 
 
     /**
-     * Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned
-     * connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+     * Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that
+     * subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level)
+     * connections.
+     * 
+     * <p>When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
      */
     public ChannelConnectionsControllerListChannelConnectionsRequest withConnectionMode(@Nullable ConnectionMode connectionMode) {
         this.connectionMode = connectionMode;
@@ -492,8 +501,11 @@ public class ChannelConnectionsControllerListChannelConnectionsRequest {
         }
 
         /**
-         * Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned
-         * connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+         * Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that
+         * subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level)
+         * connections.
+         * 
+         * <p>When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
          */
         public Builder connectionMode(@Nullable ConnectionMode connectionMode) {
             this.connectionMode = connectionMode;

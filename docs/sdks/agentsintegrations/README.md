@@ -8,6 +8,7 @@
 * [list](#list) - List agent integrations
 * [update](#update) - Update an agent integration
 * [delete](#delete) - Delete an agent integration
+* [callPlatformApi](#callplatformapi) - Call the platform's API through an agent integration
 
 ## create
 
@@ -134,7 +135,7 @@ public class Application {
 
 ## update
 
-Update which integration a link points to (by integration **identifier**, not the internal _id).
+Update which integration a link points to (by integration **identifier**, not the internal _id), and which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
 
 ### Example Usage
 
@@ -143,11 +144,13 @@ Update which integration a link points to (by integration **identifier**, not th
 package hello.world;
 
 import co.novu.Novu;
+import co.novu.models.components.AgentIntegrationPlatformEventsDto;
 import co.novu.models.components.UpdateAgentIntegrationRequestDto;
 import co.novu.models.errors.ErrorDto;
 import co.novu.models.errors.ValidationErrorDto;
 import co.novu.models.operations.AgentIntegrationsControllerUpdateAgentIntegrationResponse;
 import java.lang.Exception;
+import java.util.List;
 
 public class Application {
 
@@ -161,7 +164,10 @@ public class Application {
                 .identifier("<value>")
                 .agentIntegrationId("<id>")
                 .body(UpdateAgentIntegrationRequestDto.builder()
-                    .integrationIdentifier("<value>")
+                    .platformEvents(AgentIntegrationPlatformEventsDto.builder()
+                        .forward(List.of(
+                            "link_shared"))
+                        .build())
                     .build())
                 .call();
 
@@ -250,3 +256,68 @@ public class Application {
 | models/errors/ValidationErrorDto  | 422                               | application/json                  |
 | models/errors/ErrorDto            | 500                               | application/json                  |
 | models/errors/APIException        | 4XX, 5XX                          | \*/\*                             |
+
+## callPlatformApi
+
+Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the integration. The platform's status and body come back unchanged. Available for agents connected through your own app, behind platform events.
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="PlatformApiController_callPlatformApi" method="post" path="/v1/agents/{identifier}/integrations/{integrationIdentifier}/platform-api" -->
+```java
+package hello.world;
+
+import co.novu.Novu;
+import co.novu.models.components.PlatformApiProxyRequestDto;
+import co.novu.models.components.PlatformApiProxyRequestDtoMethod;
+import co.novu.models.errors.ErrorDto;
+import co.novu.models.errors.ValidationErrorDto;
+import co.novu.models.operations.PlatformApiControllerCallPlatformApiResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws ErrorDto, ValidationErrorDto, Exception {
+
+        Novu sdk = Novu.builder()
+                .secretKey("YOUR_SECRET_KEY_HERE")
+            .build();
+
+        PlatformApiControllerCallPlatformApiResponse res = sdk.agents().integrations().callPlatformApi()
+                .identifier("<value>")
+                .integrationIdentifier("<value>")
+                .body(PlatformApiProxyRequestDto.builder()
+                    .method(PlatformApiProxyRequestDtoMethod.POST)
+                    .path("/chat.unfurl")
+                    .build())
+                .call();
+
+        if (res.platformApiProxyResponseDto().isPresent()) {
+            System.out.println(res.platformApiProxyResponseDto().get());
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                           | Type                                                                                | Required                                                                            | Description                                                                         |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `identifier`                                                                        | *String*                                                                            | :heavy_check_mark:                                                                  | Agent identifier.                                                                   |
+| `integrationIdentifier`                                                             | *String*                                                                            | :heavy_check_mark:                                                                  | Integration identifier.                                                             |
+| `idempotencyKey`                                                                    | *Optional\<String>*                                                                 | :heavy_minus_sign:                                                                  | A header for idempotency purposes                                                   |
+| `body`                                                                              | [PlatformApiProxyRequestDto](../../models/components/PlatformApiProxyRequestDto.md) | :heavy_check_mark:                                                                  | N/A                                                                                 |
+
+### Response
+
+**[PlatformApiControllerCallPlatformApiResponse](../../models/operations/PlatformApiControllerCallPlatformApiResponse.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| models/errors/ErrorDto                 | 414                                    | application/json                       |
+| models/errors/ErrorDto                 | 400, 401, 403, 404, 405, 409, 413, 415 | application/json                       |
+| models/errors/ValidationErrorDto       | 422                                    | application/json                       |
+| models/errors/ErrorDto                 | 500                                    | application/json                       |
+| models/errors/APIException             | 4XX, 5XX                               | \*/\*                                  |

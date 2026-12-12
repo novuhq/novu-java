@@ -19,41 +19,40 @@ import java.util.Optional;
  * Use {@code asEnum()} for switch expressions.
  */
 /**
- * Method
+ * Source
  * 
- * <p>Optional HTTP method override for this webhook. Defaults to the integration-level method.
+ * <p>Origin of the request: 'http' for API requests or 'inbound_email' for inbound mail
  */
-public class Method {
+public class Source {
 
-    public static final Method POST = new Method("POST");
-    public static final Method PUT = new Method("PUT");
-    public static final Method PATCH = new Method("PATCH");
+    public static final Source HTTP = new Source("http");
+    public static final Source INBOUND_EMAIL = new Source("inbound_email");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
     // careful). Keep this field lower case to avoid clashing with
     // generated member names which will always be upper cased (Java
     // convention)
-    private static final Map<String, Method> values = createValuesMap();
-    private static final Map<String, MethodEnum> enums = createEnumsMap();
+    private static final Map<String, Source> values = createValuesMap();
+    private static final Map<String, SourceEnum> enums = createEnumsMap();
 
     private final String value;
 
-    private Method(String value) {
+    private Source(String value) {
         this.value = value;
     }
 
     /**
-     * Returns a Method with the given value. For a specific value the 
+     * Returns a Source with the given value. For a specific value the 
      * returned object will always be a singleton so reference equality 
      * is satisfied when the values are the same.
      * 
-     * @param value value to be wrapped as Method
+     * @param value value to be wrapped as Source
      */ 
     @JsonCreator
-    public static Method of(String value) {
-        synchronized (Method.class) {
-            return values.computeIfAbsent(value, v -> new Method(v));
+    public static Source of(String value) {
+        synchronized (Source.class) {
+            return values.computeIfAbsent(value, v -> new Source(v));
         }
     }
 
@@ -62,7 +61,7 @@ public class Method {
         return value;
     }
 
-    public Optional<MethodEnum> asEnum() {
+    public Optional<SourceEnum> asEnum() {
         return Optional.ofNullable(enums.getOrDefault(value, null));
     }
 
@@ -83,48 +82,45 @@ public class Method {
             return false;
         if (getClass() != obj.getClass())
             return false;
-        Method other = (Method) obj;
+        Source other = (Source) obj;
         return Objects.equals(value, other.value);
     }
 
     @Override
     public String toString() {
-        return "Method [value=" + value + "]";
+        return "Source [value=" + value + "]";
     }
 
     // return an array just like an enum
-    public static Method[] values() {
-        synchronized (Method.class) {
-            return values.values().toArray(new Method[] {});
+    public static Source[] values() {
+        synchronized (Source.class) {
+            return values.values().toArray(new Source[] {});
         }
     }
 
-    private static final Map<String, Method> createValuesMap() {
-        Map<String, Method> map = new LinkedHashMap<>();
-        map.put("POST", POST);
-        map.put("PUT", PUT);
-        map.put("PATCH", PATCH);
+    private static final Map<String, Source> createValuesMap() {
+        Map<String, Source> map = new LinkedHashMap<>();
+        map.put("http", HTTP);
+        map.put("inbound_email", INBOUND_EMAIL);
         return map;
     }
 
-    private static final Map<String, MethodEnum> createEnumsMap() {
-        Map<String, MethodEnum> map = new HashMap<>();
-        map.put("POST", MethodEnum.POST);
-        map.put("PUT", MethodEnum.PUT);
-        map.put("PATCH", MethodEnum.PATCH);
+    private static final Map<String, SourceEnum> createEnumsMap() {
+        Map<String, SourceEnum> map = new HashMap<>();
+        map.put("http", SourceEnum.HTTP);
+        map.put("inbound_email", SourceEnum.INBOUND_EMAIL);
         return map;
     }
     
     
-    public enum MethodEnum {
+    public enum SourceEnum {
 
-        POST("POST"),
-        PUT("PUT"),
-        PATCH("PATCH"),;
+        HTTP("http"),
+        INBOUND_EMAIL("inbound_email"),;
 
         private final String value;
 
-        private MethodEnum(String value) {
+        private SourceEnum(String value) {
             this.value = value;
         }
 
