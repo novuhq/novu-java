@@ -62,7 +62,8 @@ public class ActivityNotificationExecutionDetailResponseDto {
     private ProvidersIdEnum providerId;
 
     /**
-     * Raw data of the execution
+     * Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider
+     * credentials.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("raw")
@@ -163,7 +164,8 @@ public class ActivityNotificationExecutionDetailResponseDto {
     }
 
     /**
-     * Raw data of the execution
+     * Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider
+     * credentials.
      */
     public JsonNullable<String> raw() {
         return this.raw;
@@ -245,7 +247,8 @@ public class ActivityNotificationExecutionDetailResponseDto {
 
 
     /**
-     * Raw data of the execution
+     * Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider
+     * credentials.
      */
     public ActivityNotificationExecutionDetailResponseDto withRaw(@Nullable String raw) {
         this.raw = JsonNullable.of(raw);
@@ -387,7 +390,8 @@ public class ActivityNotificationExecutionDetailResponseDto {
         }
 
         /**
-         * Raw data of the execution
+         * Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider
+         * credentials.
          */
         public Builder raw(@Nullable String raw) {
             this.raw = JsonNullable.of(raw);

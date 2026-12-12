@@ -707,8 +707,7 @@ public class AsyncIntegrations {
      * 
      * <p>Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace
      * install, MS Teams admin consent, or Webex integration authorization).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @return The async call builder
      */
@@ -721,8 +720,7 @@ public class AsyncIntegrations {
      * 
      * <p>Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace
      * install, MS Teams admin consent, or Webex integration authorization).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param body 
      * @return {@code CompletableFuture<IntegrationsControllerGenerateConnectOAuthUrlResponse>} - The async response
@@ -736,8 +734,7 @@ public class AsyncIntegrations {
      * 
      * <p>Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace
      * install, MS Teams admin consent, or Webex integration authorization).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 
@@ -752,8 +749,7 @@ public class AsyncIntegrations {
      * 
      * <p>Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace
      * install, MS Teams admin consent, or Webex integration authorization).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 
@@ -841,8 +837,7 @@ public class AsyncIntegrations {
      * 
      * <p>Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS
      * Teams user OID, or Webex person).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @return The async call builder
      */
@@ -855,8 +850,7 @@ public class AsyncIntegrations {
      * 
      * <p>Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS
      * Teams user OID, or Webex person).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param body 
      * @return {@code CompletableFuture<IntegrationsControllerGenerateLinkUserOAuthUrlResponse>} - The async response
@@ -870,8 +864,7 @@ public class AsyncIntegrations {
      * 
      * <p>Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS
      * Teams user OID, or Webex person).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 
@@ -886,8 +879,7 @@ public class AsyncIntegrations {
      * 
      * <p>Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS
      * Teams user OID, or Webex person).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 

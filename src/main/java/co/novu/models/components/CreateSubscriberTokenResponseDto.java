@@ -15,7 +15,8 @@ import java.util.Optional;
 
 public class CreateSubscriberTokenResponseDto {
     /**
-     * Novu-signed login token for the subscriber. Exchange it in the browser for an Inbox session.
+     * Novu-signed token for the subscriber. Exchange a login token in the browser for an Inbox session;
+     * send a topic grant with the subscribe request for its topic.
      */
     @JsonProperty("token")
     private String token;
@@ -37,7 +38,8 @@ public class CreateSubscriberTokenResponseDto {
     }
 
     /**
-     * Novu-signed login token for the subscriber. Exchange it in the browser for an Inbox session.
+     * Novu-signed token for the subscriber. Exchange a login token in the browser for an Inbox session;
+     * send a topic grant with the subscribe request for its topic.
      */
     public String token() {
         return this.token;
@@ -56,7 +58,8 @@ public class CreateSubscriberTokenResponseDto {
 
 
     /**
-     * Novu-signed login token for the subscriber. Exchange it in the browser for an Inbox session.
+     * Novu-signed token for the subscriber. Exchange a login token in the browser for an Inbox session;
+     * send a topic grant with the subscribe request for its topic.
      */
     public CreateSubscriberTokenResponseDto withToken(@Nonnull String token) {
         this.token = Utils.checkNotNull(token, "token");
@@ -112,7 +115,8 @@ public class CreateSubscriberTokenResponseDto {
         }
 
         /**
-         * Novu-signed login token for the subscriber. Exchange it in the browser for an Inbox session.
+         * Novu-signed token for the subscriber. Exchange a login token in the browser for an Inbox session;
+         * send a topic grant with the subscribe request for its topic.
          */
         public Builder token(@Nonnull String token) {
             this.token = Utils.checkNotNull(token, "token");

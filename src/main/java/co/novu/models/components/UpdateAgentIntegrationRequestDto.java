@@ -5,8 +5,10 @@ package co.novu.models.components;
 
 import co.novu.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.annotation.Nonnull;
+import jakarta.annotation.Nullable;
 import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
@@ -16,21 +18,43 @@ public class UpdateAgentIntegrationRequestDto {
     /**
      * The integration identifier this link should point to (not the internal document _id).
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("integrationIdentifier")
     private String integrationIdentifier;
 
+    /**
+     * Platform events Novu does not handle that are forwarded to the agent bridge. Available for agents
+     * connected through your own app.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("platformEvents")
+    private AgentIntegrationPlatformEventsDto platformEvents;
+
     @JsonCreator
     public UpdateAgentIntegrationRequestDto(
-            @JsonProperty("integrationIdentifier") @Nonnull String integrationIdentifier) {
-        this.integrationIdentifier = Optional.ofNullable(integrationIdentifier)
-            .orElseThrow(() -> new IllegalArgumentException("integrationIdentifier cannot be null"));
+            @JsonProperty("integrationIdentifier") @Nullable String integrationIdentifier,
+            @JsonProperty("platformEvents") @Nullable AgentIntegrationPlatformEventsDto platformEvents) {
+        this.integrationIdentifier = integrationIdentifier;
+        this.platformEvents = platformEvents;
+    }
+    
+    public UpdateAgentIntegrationRequestDto() {
+        this(null, null);
     }
 
     /**
      * The integration identifier this link should point to (not the internal document _id).
      */
-    public String integrationIdentifier() {
-        return this.integrationIdentifier;
+    public Optional<String> integrationIdentifier() {
+        return Optional.ofNullable(this.integrationIdentifier);
+    }
+
+    /**
+     * Platform events Novu does not handle that are forwarded to the agent bridge. Available for agents
+     * connected through your own app.
+     */
+    public Optional<AgentIntegrationPlatformEventsDto> platformEvents() {
+        return Optional.ofNullable(this.platformEvents);
     }
 
     public static Builder builder() {
@@ -41,8 +65,18 @@ public class UpdateAgentIntegrationRequestDto {
     /**
      * The integration identifier this link should point to (not the internal document _id).
      */
-    public UpdateAgentIntegrationRequestDto withIntegrationIdentifier(@Nonnull String integrationIdentifier) {
-        this.integrationIdentifier = Utils.checkNotNull(integrationIdentifier, "integrationIdentifier");
+    public UpdateAgentIntegrationRequestDto withIntegrationIdentifier(@Nullable String integrationIdentifier) {
+        this.integrationIdentifier = integrationIdentifier;
+        return this;
+    }
+
+
+    /**
+     * Platform events Novu does not handle that are forwarded to the agent bridge. Available for agents
+     * connected through your own app.
+     */
+    public UpdateAgentIntegrationRequestDto withPlatformEvents(@Nullable AgentIntegrationPlatformEventsDto platformEvents) {
+        this.platformEvents = platformEvents;
         return this;
     }
 
@@ -57,25 +91,29 @@ public class UpdateAgentIntegrationRequestDto {
         }
         UpdateAgentIntegrationRequestDto other = (UpdateAgentIntegrationRequestDto) o;
         return 
-            Utils.enhancedDeepEquals(this.integrationIdentifier, other.integrationIdentifier);
+            Utils.enhancedDeepEquals(this.integrationIdentifier, other.integrationIdentifier) &&
+            Utils.enhancedDeepEquals(this.platformEvents, other.platformEvents);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            integrationIdentifier);
+            integrationIdentifier, platformEvents);
     }
     
     @Override
     public String toString() {
         return Utils.toString(UpdateAgentIntegrationRequestDto.class,
-                "integrationIdentifier", integrationIdentifier);
+                "integrationIdentifier", integrationIdentifier,
+                "platformEvents", platformEvents);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
         private String integrationIdentifier;
+
+        private AgentIntegrationPlatformEventsDto platformEvents;
 
         private Builder() {
           // force use of static builder() method
@@ -84,14 +122,23 @@ public class UpdateAgentIntegrationRequestDto {
         /**
          * The integration identifier this link should point to (not the internal document _id).
          */
-        public Builder integrationIdentifier(@Nonnull String integrationIdentifier) {
-            this.integrationIdentifier = Utils.checkNotNull(integrationIdentifier, "integrationIdentifier");
+        public Builder integrationIdentifier(@Nullable String integrationIdentifier) {
+            this.integrationIdentifier = integrationIdentifier;
+            return this;
+        }
+
+        /**
+         * Platform events Novu does not handle that are forwarded to the agent bridge. Available for agents
+         * connected through your own app.
+         */
+        public Builder platformEvents(@Nullable AgentIntegrationPlatformEventsDto platformEvents) {
+            this.platformEvents = platformEvents;
             return this;
         }
 
         public UpdateAgentIntegrationRequestDto build() {
             return new UpdateAgentIntegrationRequestDto(
-                integrationIdentifier);
+                integrationIdentifier, platformEvents);
         }
 
     }

@@ -13,7 +13,6 @@
 ## create
 
 Create a new context with the specified type, id, and data. Returns 409 if context already exists.
-
       **type** and **id** are required fields, **data** is optional, if the context already exists, it returns the 409 response
 
 ### Example Usage
@@ -82,7 +81,6 @@ public class Application {
 ## list
 
 Retrieve a paginated list of all contexts, optionally filtered by type and key pattern.
-
       **type** and **id** are optional fields, if provided, only contexts with the matching type and id will be returned.
       **search** is an optional field, if provided, only contexts with the matching key pattern will be returned.
       Checkout all possible parameters in the query section below for more details

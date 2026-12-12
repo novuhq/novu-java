@@ -70,6 +70,13 @@ public class EnvironmentResponseDto {
     @JsonProperty("slug")
     private String slug;
 
+    /**
+     * Present while the environment requires signed subscriber tokens
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("subscriberTokens")
+    private SubscriberTokensSettingsDto subscriberTokens;
+
     @JsonCreator
     public EnvironmentResponseDto(
             @JsonProperty("_id") @Nonnull String id,
@@ -79,7 +86,8 @@ public class EnvironmentResponseDto {
             @JsonProperty("type") @Nullable JsonNullable<EnvironmentResponseDtoType> type,
             @JsonProperty("apiKeys") @Nullable List<ApiKeyDto> apiKeys,
             @JsonProperty("_parentId") @Nullable String parentId,
-            @JsonProperty("slug") @Nullable String slug) {
+            @JsonProperty("slug") @Nullable String slug,
+            @JsonProperty("subscriberTokens") @Nullable SubscriberTokensSettingsDto subscriberTokens) {
         this.id = Optional.ofNullable(id)
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
         this.name = Optional.ofNullable(name)
@@ -93,6 +101,7 @@ public class EnvironmentResponseDto {
         this.apiKeys = apiKeys;
         this.parentId = parentId;
         this.slug = slug;
+        this.subscriberTokens = subscriberTokens;
     }
     
     public EnvironmentResponseDto(
@@ -102,7 +111,7 @@ public class EnvironmentResponseDto {
             @Nonnull String identifier) {
         this(id, name, organizationId,
             identifier, null, null,
-            null, null);
+            null, null, null);
     }
 
     /**
@@ -159,6 +168,13 @@ public class EnvironmentResponseDto {
      */
     public Optional<String> slug() {
         return Optional.ofNullable(this.slug);
+    }
+
+    /**
+     * Present while the environment requires signed subscriber tokens
+     */
+    public Optional<SubscriberTokensSettingsDto> subscriberTokens() {
+        return Optional.ofNullable(this.subscriberTokens);
     }
 
     public static Builder builder() {
@@ -238,6 +254,15 @@ public class EnvironmentResponseDto {
     }
 
 
+    /**
+     * Present while the environment requires signed subscriber tokens
+     */
+    public EnvironmentResponseDto withSubscriberTokens(@Nullable SubscriberTokensSettingsDto subscriberTokens) {
+        this.subscriberTokens = subscriberTokens;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -255,7 +280,8 @@ public class EnvironmentResponseDto {
             Utils.enhancedDeepEquals(this.type, other.type) &&
             Utils.enhancedDeepEquals(this.apiKeys, other.apiKeys) &&
             Utils.enhancedDeepEquals(this.parentId, other.parentId) &&
-            Utils.enhancedDeepEquals(this.slug, other.slug);
+            Utils.enhancedDeepEquals(this.slug, other.slug) &&
+            Utils.enhancedDeepEquals(this.subscriberTokens, other.subscriberTokens);
     }
     
     @Override
@@ -263,7 +289,7 @@ public class EnvironmentResponseDto {
         return Utils.enhancedHash(
             id, name, organizationId,
             identifier, type, apiKeys,
-            parentId, slug);
+            parentId, slug, subscriberTokens);
     }
     
     @Override
@@ -276,7 +302,8 @@ public class EnvironmentResponseDto {
                 "type", type,
                 "apiKeys", apiKeys,
                 "parentId", parentId,
-                "slug", slug);
+                "slug", slug,
+                "subscriberTokens", subscriberTokens);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -297,6 +324,8 @@ public class EnvironmentResponseDto {
         private String parentId;
 
         private String slug;
+
+        private SubscriberTokensSettingsDto subscriberTokens;
 
         private Builder() {
           // force use of static builder() method
@@ -366,11 +395,19 @@ public class EnvironmentResponseDto {
             return this;
         }
 
+        /**
+         * Present while the environment requires signed subscriber tokens
+         */
+        public Builder subscriberTokens(@Nullable SubscriberTokensSettingsDto subscriberTokens) {
+            this.subscriberTokens = subscriberTokens;
+            return this;
+        }
+
         public EnvironmentResponseDto build() {
             return new EnvironmentResponseDto(
                 id, name, organizationId,
                 identifier, type, apiKeys,
-                parentId, slug);
+                parentId, slug, subscriberTokens);
         }
 
     }

@@ -75,7 +75,8 @@ public class Environments {
      * Compare resources between environments
      * 
      * <p>Compares workflows and other resources between the development and target environments, returning
-     * detailed diff information including additions, modifications, and deletions.
+     * detailed diff information including additions, modifications, and deletions. When authenticating
+     * with an API key, use the secret key of the target environment.
      * 
      * @return The call builder
      */
@@ -87,7 +88,8 @@ public class Environments {
      * Compare resources between environments
      * 
      * <p>Compares workflows and other resources between the development and target environments, returning
-     * detailed diff information including additions, modifications, and deletions.
+     * detailed diff information including additions, modifications, and deletions. When authenticating
+     * with an API key, use the secret key of the target environment.
      * 
      * @param targetEnvironmentId Target environment ID (MongoDB ObjectId) to compare against
      * @param body 
@@ -103,7 +105,8 @@ public class Environments {
      * Compare resources between environments
      * 
      * <p>Compares workflows and other resources between the development and target environments, returning
-     * detailed diff information including additions, modifications, and deletions.
+     * detailed diff information including additions, modifications, and deletions. When authenticating
+     * with an API key, use the secret key of the target environment.
      * 
      * @param targetEnvironmentId Target environment ID (MongoDB ObjectId) to compare against
      * @param idempotencyKey A header for idempotency purposes
@@ -122,7 +125,8 @@ public class Environments {
      * Compare resources between environments
      * 
      * <p>Compares workflows and other resources between the development and target environments, returning
-     * detailed diff information including additions, modifications, and deletions.
+     * detailed diff information including additions, modifications, and deletions. When authenticating
+     * with an API key, use the secret key of the target environment.
      * 
      * @param targetEnvironmentId Target environment ID (MongoDB ObjectId) to compare against
      * @param idempotencyKey A header for idempotency purposes
@@ -144,7 +148,9 @@ public class Environments {
      * Publish resources to target environment
      * 
      * <p>Publishes all workflows and resources from the development environment to the target environment.
-     * Optionally specify specific resources to publish or use dryRun mode to preview changes.
+     * Optionally specify specific resources to publish or use dryRun mode to preview changes. When
+     * authenticating with an API key, use the secret key of the target environment: an API key can only
+     * publish to its own environment, and only from the Development environment.
      * 
      * @return The call builder
      */
@@ -156,7 +162,9 @@ public class Environments {
      * Publish resources to target environment
      * 
      * <p>Publishes all workflows and resources from the development environment to the target environment.
-     * Optionally specify specific resources to publish or use dryRun mode to preview changes.
+     * Optionally specify specific resources to publish or use dryRun mode to preview changes. When
+     * authenticating with an API key, use the secret key of the target environment: an API key can only
+     * publish to its own environment, and only from the Development environment.
      * 
      * @param targetEnvironmentId Target environment ID (MongoDB ObjectId) to publish resources to
      * @param body 
@@ -172,7 +180,9 @@ public class Environments {
      * Publish resources to target environment
      * 
      * <p>Publishes all workflows and resources from the development environment to the target environment.
-     * Optionally specify specific resources to publish or use dryRun mode to preview changes.
+     * Optionally specify specific resources to publish or use dryRun mode to preview changes. When
+     * authenticating with an API key, use the secret key of the target environment: an API key can only
+     * publish to its own environment, and only from the Development environment.
      * 
      * @param targetEnvironmentId Target environment ID (MongoDB ObjectId) to publish resources to
      * @param idempotencyKey A header for idempotency purposes
@@ -191,7 +201,9 @@ public class Environments {
      * Publish resources to target environment
      * 
      * <p>Publishes all workflows and resources from the development environment to the target environment.
-     * Optionally specify specific resources to publish or use dryRun mode to preview changes.
+     * Optionally specify specific resources to publish or use dryRun mode to preview changes. When
+     * authenticating with an API key, use the secret key of the target environment: an API key can only
+     * publish to its own environment, and only from the Development environment.
      * 
      * @param targetEnvironmentId Target environment ID (MongoDB ObjectId) to publish resources to
      * @param idempotencyKey A header for idempotency purposes
