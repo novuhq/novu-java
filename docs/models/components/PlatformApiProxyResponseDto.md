@@ -1,0 +1,10 @@
+# PlatformApiProxyResponseDto
+
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `status`                                                                                      | *double*                                                                                      | :heavy_check_mark:                                                                            | The platform's HTTP status.                                                                   |
+| `headers`                                                                                     | Map\<String, *Object*>                                                                        | :heavy_check_mark:                                                                            | `content-type`, `retry-after` and rate-limit headers from the platform (string values).       |
+| `body`                                                                                        | [PlatformApiProxyResponseDtoBody](../../models/components/PlatformApiProxyResponseDtoBody.md) | :heavy_check_mark:                                                                            | The platform's response body, unchanged (parsed when it is JSON).                             |

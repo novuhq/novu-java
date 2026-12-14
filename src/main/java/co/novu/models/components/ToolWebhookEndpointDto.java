@@ -37,13 +37,13 @@ public class ToolWebhookEndpointDto {
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("method")
-    private Method method;
+    private ToolWebhookEndpointDtoMethod method;
 
     @JsonCreator
     public ToolWebhookEndpointDto(
             @JsonProperty("url") @Nonnull String url,
             @JsonProperty("headers") @Nullable Map<String, String> headers,
-            @JsonProperty("method") @Nullable Method method) {
+            @JsonProperty("method") @Nullable ToolWebhookEndpointDtoMethod method) {
         this.url = Optional.ofNullable(url)
             .orElseThrow(() -> new IllegalArgumentException("url cannot be null"));
         this.headers = headers;
@@ -74,7 +74,7 @@ public class ToolWebhookEndpointDto {
     /**
      * Optional HTTP method override for this webhook. Defaults to the integration-level method.
      */
-    public Optional<Method> method() {
+    public Optional<ToolWebhookEndpointDtoMethod> method() {
         return Optional.ofNullable(this.method);
     }
 
@@ -106,7 +106,7 @@ public class ToolWebhookEndpointDto {
     /**
      * Optional HTTP method override for this webhook. Defaults to the integration-level method.
      */
-    public ToolWebhookEndpointDto withMethod(@Nullable Method method) {
+    public ToolWebhookEndpointDto withMethod(@Nullable ToolWebhookEndpointDtoMethod method) {
         this.method = method;
         return this;
     }
@@ -148,7 +148,7 @@ public class ToolWebhookEndpointDto {
 
         private Map<String, String> headers;
 
-        private Method method;
+        private ToolWebhookEndpointDtoMethod method;
 
         private Builder() {
           // force use of static builder() method
@@ -175,7 +175,7 @@ public class ToolWebhookEndpointDto {
         /**
          * Optional HTTP method override for this webhook. Defaults to the integration-level method.
          */
-        public Builder method(@Nullable Method method) {
+        public Builder method(@Nullable ToolWebhookEndpointDtoMethod method) {
             this.method = method;
             return this;
         }

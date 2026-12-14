@@ -11,8 +11,11 @@ import java.util.Optional;
 /**
  * ConnectionMode
  * 
- * <p>Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned
- * connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+ * <p>Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that
+ * subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level)
+ * connections.
+ * 
+ * <p>When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
  */
 public enum ConnectionMode {
     SUBSCRIBER("subscriber"),

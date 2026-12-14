@@ -6,11 +6,13 @@ package co.novu;
 import static co.novu.operations.Operations.AsyncRequestOperation;
 
 import co.novu.models.components.AddAgentIntegrationRequestDto;
+import co.novu.models.components.PlatformApiProxyRequestDto;
 import co.novu.models.components.UpdateAgentIntegrationRequestDto;
 import co.novu.models.operations.AgentIntegrationsControllerAddAgentIntegrationRequest;
 import co.novu.models.operations.AgentIntegrationsControllerListAgentIntegrationsRequest;
 import co.novu.models.operations.AgentIntegrationsControllerRemoveAgentIntegrationRequest;
 import co.novu.models.operations.AgentIntegrationsControllerUpdateAgentIntegrationRequest;
+import co.novu.models.operations.PlatformApiControllerCallPlatformApiRequest;
 import co.novu.models.operations.async.AgentIntegrationsControllerAddAgentIntegrationRequestBuilder;
 import co.novu.models.operations.async.AgentIntegrationsControllerAddAgentIntegrationResponse;
 import co.novu.models.operations.async.AgentIntegrationsControllerListAgentIntegrationsRequestBuilder;
@@ -19,10 +21,13 @@ import co.novu.models.operations.async.AgentIntegrationsControllerRemoveAgentInt
 import co.novu.models.operations.async.AgentIntegrationsControllerRemoveAgentIntegrationResponse;
 import co.novu.models.operations.async.AgentIntegrationsControllerUpdateAgentIntegrationRequestBuilder;
 import co.novu.models.operations.async.AgentIntegrationsControllerUpdateAgentIntegrationResponse;
+import co.novu.models.operations.async.PlatformApiControllerCallPlatformApiRequestBuilder;
+import co.novu.models.operations.async.PlatformApiControllerCallPlatformApiResponse;
 import co.novu.operations.AgentIntegrationsControllerAddAgentIntegration;
 import co.novu.operations.AgentIntegrationsControllerListAgentIntegrations;
 import co.novu.operations.AgentIntegrationsControllerRemoveAgentIntegration;
 import co.novu.operations.AgentIntegrationsControllerUpdateAgentIntegration;
+import co.novu.operations.PlatformApiControllerCallPlatformApi;
 import co.novu.utils.Headers;
 import co.novu.utils.Options;
 import jakarta.annotation.Nonnull;
@@ -179,7 +184,8 @@ public class AsyncAgentsIntegrations {
     /**
      * Update an agent integration
      * 
-     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id).
+     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id), and
+     * which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
      * 
      * @return The async call builder
      */
@@ -190,7 +196,8 @@ public class AsyncAgentsIntegrations {
     /**
      * Update an agent integration
      * 
-     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id).
+     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id), and
+     * which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
      * 
      * @param identifier 
      * @param agentIntegrationId 
@@ -208,7 +215,8 @@ public class AsyncAgentsIntegrations {
     /**
      * Update an agent integration
      * 
-     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id).
+     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id), and
+     * which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
      * 
      * @param identifier 
      * @param agentIntegrationId 
@@ -227,7 +235,8 @@ public class AsyncAgentsIntegrations {
     /**
      * Update an agent integration
      * 
-     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id).
+     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id), and
+     * which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
      * 
      * @param identifier 
      * @param agentIntegrationId 
@@ -313,6 +322,94 @@ public class AsyncAgentsIntegrations {
         AgentIntegrationsControllerRemoveAgentIntegrationRequest request = new AgentIntegrationsControllerRemoveAgentIntegrationRequest(identifier, agentIntegrationId, idempotencyKey);
         AsyncRequestOperation<AgentIntegrationsControllerRemoveAgentIntegrationRequest, AgentIntegrationsControllerRemoveAgentIntegrationResponse> operation
               = new AgentIntegrationsControllerRemoveAgentIntegration.Async(
+                                    sdkConfiguration, options, sdkConfiguration.retryScheduler(),
+                                    _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * Call the platform's API through an agent integration
+     * 
+     * <p>Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the
+     * integration. The platform's status and body come back unchanged.
+     * 
+     * <p>Available for agents connected through your own app, behind platform events.
+     * 
+     * @return The async call builder
+     */
+    public PlatformApiControllerCallPlatformApiRequestBuilder callPlatformApi() {
+        return new PlatformApiControllerCallPlatformApiRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Call the platform's API through an agent integration
+     * 
+     * <p>Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the
+     * integration. The platform's status and body come back unchanged.
+     * 
+     * <p>Available for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param body 
+     * @return {@code CompletableFuture<PlatformApiControllerCallPlatformApiResponse>} - The async response
+     */
+    public CompletableFuture<PlatformApiControllerCallPlatformApiResponse> callPlatformApi(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nonnull PlatformApiProxyRequestDto body) {
+        return callPlatformApi(
+                identifier, integrationIdentifier, null,
+                body, null);
+    }
+
+    /**
+     * Call the platform's API through an agent integration
+     * 
+     * <p>Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the
+     * integration. The platform's status and body come back unchanged.
+     * 
+     * <p>Available for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param idempotencyKey A header for idempotency purposes
+     * @param body 
+     * @return {@code CompletableFuture<PlatformApiControllerCallPlatformApiResponse>} - The async response
+     */
+    public CompletableFuture<PlatformApiControllerCallPlatformApiResponse> callPlatformApi(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nullable String idempotencyKey, @Nonnull PlatformApiProxyRequestDto body) {
+        return callPlatformApi(
+                identifier, integrationIdentifier, idempotencyKey,
+                body, null);
+    }
+
+    /**
+     * Call the platform's API through an agent integration
+     * 
+     * <p>Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the
+     * integration. The platform's status and body come back unchanged.
+     * 
+     * <p>Available for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param idempotencyKey A header for idempotency purposes
+     * @param body 
+     * @param options additional options
+     * @return {@code CompletableFuture<PlatformApiControllerCallPlatformApiResponse>} - The async response
+     */
+    public CompletableFuture<PlatformApiControllerCallPlatformApiResponse> callPlatformApi(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nullable String idempotencyKey, @Nonnull PlatformApiProxyRequestDto body,
+            @Nullable Options options) {
+        PlatformApiControllerCallPlatformApiRequest request = new PlatformApiControllerCallPlatformApiRequest(
+                identifier, integrationIdentifier, idempotencyKey,
+                body);
+        AsyncRequestOperation<PlatformApiControllerCallPlatformApiRequest, PlatformApiControllerCallPlatformApiResponse> operation
+              = new PlatformApiControllerCallPlatformApi.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
                                     _headers);
         return operation.doRequest(request)
