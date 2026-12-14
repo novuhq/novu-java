@@ -6,6 +6,7 @@ package co.novu;
 import static co.novu.operations.Operations.RequestOperation;
 
 import co.novu.models.components.AddAgentIntegrationRequestDto;
+import co.novu.models.components.PlatformApiProxyRequestDto;
 import co.novu.models.components.UpdateAgentIntegrationRequestDto;
 import co.novu.models.operations.AgentIntegrationsControllerAddAgentIntegrationRequest;
 import co.novu.models.operations.AgentIntegrationsControllerAddAgentIntegrationRequestBuilder;
@@ -19,10 +20,14 @@ import co.novu.models.operations.AgentIntegrationsControllerRemoveAgentIntegrati
 import co.novu.models.operations.AgentIntegrationsControllerUpdateAgentIntegrationRequest;
 import co.novu.models.operations.AgentIntegrationsControllerUpdateAgentIntegrationRequestBuilder;
 import co.novu.models.operations.AgentIntegrationsControllerUpdateAgentIntegrationResponse;
+import co.novu.models.operations.PlatformApiControllerCallPlatformApiRequest;
+import co.novu.models.operations.PlatformApiControllerCallPlatformApiRequestBuilder;
+import co.novu.models.operations.PlatformApiControllerCallPlatformApiResponse;
 import co.novu.operations.AgentIntegrationsControllerAddAgentIntegration;
 import co.novu.operations.AgentIntegrationsControllerListAgentIntegrations;
 import co.novu.operations.AgentIntegrationsControllerRemoveAgentIntegration;
 import co.novu.operations.AgentIntegrationsControllerUpdateAgentIntegration;
+import co.novu.operations.PlatformApiControllerCallPlatformApi;
 import co.novu.utils.Headers;
 import co.novu.utils.Options;
 import jakarta.annotation.Nonnull;
@@ -172,7 +177,8 @@ public class AgentsIntegrations {
     /**
      * Update an agent integration
      * 
-     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id).
+     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id), and
+     * which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
      * 
      * @return The call builder
      */
@@ -183,7 +189,8 @@ public class AgentsIntegrations {
     /**
      * Update an agent integration
      * 
-     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id).
+     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id), and
+     * which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
      * 
      * @param identifier 
      * @param agentIntegrationId 
@@ -201,7 +208,8 @@ public class AgentsIntegrations {
     /**
      * Update an agent integration
      * 
-     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id).
+     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id), and
+     * which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
      * 
      * @param identifier 
      * @param agentIntegrationId 
@@ -220,7 +228,8 @@ public class AgentsIntegrations {
     /**
      * Update an agent integration
      * 
-     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id).
+     * <p>Update which integration a link points to (by integration **identifier**, not the internal _id), and
+     * which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
      * 
      * @param identifier 
      * @param agentIntegrationId 
@@ -304,6 +313,91 @@ public class AgentsIntegrations {
         AgentIntegrationsControllerRemoveAgentIntegrationRequest request = new AgentIntegrationsControllerRemoveAgentIntegrationRequest(identifier, agentIntegrationId, idempotencyKey);
         RequestOperation<AgentIntegrationsControllerRemoveAgentIntegrationRequest, AgentIntegrationsControllerRemoveAgentIntegrationResponse> operation
               = new AgentIntegrationsControllerRemoveAgentIntegration.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Call the platform's API through an agent integration
+     * 
+     * <p>Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the
+     * integration. The platform's status and body come back unchanged.
+     * 
+     * <p>Available for agents connected through your own app, behind platform events.
+     * 
+     * @return The call builder
+     */
+    public PlatformApiControllerCallPlatformApiRequestBuilder callPlatformApi() {
+        return new PlatformApiControllerCallPlatformApiRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Call the platform's API through an agent integration
+     * 
+     * <p>Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the
+     * integration. The platform's status and body come back unchanged.
+     * 
+     * <p>Available for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param body 
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformApiControllerCallPlatformApiResponse callPlatformApi(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nonnull PlatformApiProxyRequestDto body) {
+        return callPlatformApi(identifier, integrationIdentifier, null,
+            body, null);
+    }
+
+    /**
+     * Call the platform's API through an agent integration
+     * 
+     * <p>Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the
+     * integration. The platform's status and body come back unchanged.
+     * 
+     * <p>Available for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param idempotencyKey A header for idempotency purposes
+     * @param body 
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformApiControllerCallPlatformApiResponse callPlatformApi(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nullable String idempotencyKey, @Nonnull PlatformApiProxyRequestDto body) {
+        return callPlatformApi(identifier, integrationIdentifier, idempotencyKey,
+            body, null);
+    }
+
+    /**
+     * Call the platform's API through an agent integration
+     * 
+     * <p>Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the
+     * integration. The platform's status and body come back unchanged.
+     * 
+     * <p>Available for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param idempotencyKey A header for idempotency purposes
+     * @param body 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformApiControllerCallPlatformApiResponse callPlatformApi(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nullable String idempotencyKey, @Nonnull PlatformApiProxyRequestDto body,
+            @Nullable Options options) {
+        PlatformApiControllerCallPlatformApiRequest request = new PlatformApiControllerCallPlatformApiRequest(
+                identifier, integrationIdentifier, idempotencyKey,
+                body);
+        RequestOperation<PlatformApiControllerCallPlatformApiRequest, PlatformApiControllerCallPlatformApiResponse> operation
+              = new PlatformApiControllerCallPlatformApi.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

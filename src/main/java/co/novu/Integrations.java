@@ -692,8 +692,7 @@ public class Integrations {
      * 
      * <p>Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace
      * install, MS Teams admin consent, or Webex integration authorization).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @return The call builder
      */
@@ -706,8 +705,7 @@ public class Integrations {
      * 
      * <p>Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace
      * install, MS Teams admin consent, or Webex integration authorization).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param body 
      * @return The response from the API call
@@ -722,8 +720,7 @@ public class Integrations {
      * 
      * <p>Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace
      * install, MS Teams admin consent, or Webex integration authorization).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 
@@ -739,8 +736,7 @@ public class Integrations {
      * 
      * <p>Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace
      * install, MS Teams admin consent, or Webex integration authorization).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 
@@ -824,8 +820,7 @@ public class Integrations {
      * 
      * <p>Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS
      * Teams user OID, or Webex person).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @return The call builder
      */
@@ -838,8 +833,7 @@ public class Integrations {
      * 
      * <p>Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS
      * Teams user OID, or Webex person).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param body 
      * @return The response from the API call
@@ -854,8 +848,7 @@ public class Integrations {
      * 
      * <p>Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS
      * Teams user OID, or Webex person).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 
@@ -871,8 +864,7 @@ public class Integrations {
      * 
      * <p>Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS
      * Teams user OID, or Webex person).
-     * 
-     * <p>The generated URL expires after 5 minutes.
+     * The generated URL expires after 5 minutes.
      * 
      * @param idempotencyKey A header for idempotency purposes
      * @param body 

@@ -1,16 +1,16 @@
-# Method
+# ToolWebhookEndpointDtoMethod
 
 Optional HTTP method override for this webhook. Defaults to the integration-level method.
 
 ## Example Usage
 
 ```java
-import co.novu.models.components.Method;
+import co.novu.models.components.ToolWebhookEndpointDtoMethod;
 
-Method value = Method.POST;
+ToolWebhookEndpointDtoMethod value = ToolWebhookEndpointDtoMethod.POST;
 
 // Open enum: use .of() to create instances from custom string values
-Method custom = Method.of("custom_value");
+ToolWebhookEndpointDtoMethod custom = ToolWebhookEndpointDtoMethod.of("custom_value");
 ```
 
 

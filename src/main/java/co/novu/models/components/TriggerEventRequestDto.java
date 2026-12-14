@@ -80,8 +80,7 @@ public class TriggerEventRequestDto {
 
     /**
      * It is used to display the Avatar of the provided actor's subscriber id or actor object.
-     * 
-     * <p>If a new actor object is provided, we will create a new subscriber in our system
+     * If a new actor object is provided, we will create a new subscriber in our system
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("actor")
@@ -199,8 +198,7 @@ public class TriggerEventRequestDto {
 
     /**
      * It is used to display the Avatar of the provided actor's subscriber id or actor object.
-     * 
-     * <p>If a new actor object is provided, we will create a new subscriber in our system
+     * If a new actor object is provided, we will create a new subscriber in our system
      */
     public Optional<TriggerEventRequestDtoActor> actor() {
         return Optional.ofNullable(this.actor);
@@ -300,8 +298,7 @@ public class TriggerEventRequestDto {
 
     /**
      * It is used to display the Avatar of the provided actor's subscriber id or actor object.
-     * 
-     * <p>If a new actor object is provided, we will create a new subscriber in our system
+     * If a new actor object is provided, we will create a new subscriber in our system
      */
     public TriggerEventRequestDto withActor(@Nullable TriggerEventRequestDtoActor actor) {
         this.actor = actor;
@@ -468,8 +465,7 @@ public class TriggerEventRequestDto {
 
         /**
          * It is used to display the Avatar of the provided actor's subscriber id or actor object.
-         * 
-         * <p>If a new actor object is provided, we will create a new subscriber in our system
+         * If a new actor object is provided, we will create a new subscriber in our system
          */
         public Builder actor(@Nullable TriggerEventRequestDtoActor actor) {
             this.actor = actor;

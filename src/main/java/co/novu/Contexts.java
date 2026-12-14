@@ -57,8 +57,7 @@ public class Contexts {
      * Create a context
      * 
      * <p>Create a new context with the specified type, id, and data. Returns 409 if context already exists.
-     * 
-     * <p>**type** and **id** are required fields, **data** is optional, if the context already exists, it
+     * **type** and **id** are required fields, **data** is optional, if the context already exists, it
      * returns the 409 response
      * 
      * @return The call builder
@@ -71,8 +70,7 @@ public class Contexts {
      * Create a context
      * 
      * <p>Create a new context with the specified type, id, and data. Returns 409 if context already exists.
-     * 
-     * <p>**type** and **id** are required fields, **data** is optional, if the context already exists, it
+     * **type** and **id** are required fields, **data** is optional, if the context already exists, it
      * returns the 409 response
      * 
      * @param body 
@@ -87,8 +85,7 @@ public class Contexts {
      * Create a context
      * 
      * <p>Create a new context with the specified type, id, and data. Returns 409 if context already exists.
-     * 
-     * <p>**type** and **id** are required fields, **data** is optional, if the context already exists, it
+     * **type** and **id** are required fields, **data** is optional, if the context already exists, it
      * returns the 409 response
      * 
      * @param idempotencyKey A header for idempotency purposes
@@ -104,8 +101,7 @@ public class Contexts {
      * Create a context
      * 
      * <p>Create a new context with the specified type, id, and data. Returns 409 if context already exists.
-     * 
-     * <p>**type** and **id** are required fields, **data** is optional, if the context already exists, it
+     * **type** and **id** are required fields, **data** is optional, if the context already exists, it
      * returns the 409 response
      * 
      * @param idempotencyKey A header for idempotency purposes
@@ -127,8 +123,7 @@ public class Contexts {
      * List all contexts
      * 
      * <p>Retrieve a paginated list of all contexts, optionally filtered by type and key pattern.
-     * 
-     * <p>**type** and **id** are optional fields, if provided, only contexts with the matching type and id
+     * **type** and **id** are optional fields, if provided, only contexts with the matching type and id
      * will be returned.
      * **search** is an optional field, if provided, only contexts with the matching key pattern will be
      * returned.
@@ -144,8 +139,7 @@ public class Contexts {
      * List all contexts
      * 
      * <p>Retrieve a paginated list of all contexts, optionally filtered by type and key pattern.
-     * 
-     * <p>**type** and **id** are optional fields, if provided, only contexts with the matching type and id
+     * **type** and **id** are optional fields, if provided, only contexts with the matching type and id
      * will be returned.
      * **search** is an optional field, if provided, only contexts with the matching key pattern will be
      * returned.
@@ -163,8 +157,7 @@ public class Contexts {
      * List all contexts
      * 
      * <p>Retrieve a paginated list of all contexts, optionally filtered by type and key pattern.
-     * 
-     * <p>**type** and **id** are optional fields, if provided, only contexts with the matching type and id
+     * **type** and **id** are optional fields, if provided, only contexts with the matching type and id
      * will be returned.
      * **search** is an optional field, if provided, only contexts with the matching key pattern will be
      * returned.

@@ -47,6 +47,13 @@ public class AgentIntegrationResponseDto {
     @JsonProperty("connectedAt")
     private JsonNullable<ConnectedAt> connectedAt;
 
+    /**
+     * Platform events forwarded to the agent bridge. Absent when none are configured.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("platformEvents")
+    private AgentIntegrationResponsePlatformEventsDto platformEvents;
+
 
     @JsonProperty("createdAt")
     private String createdAt;
@@ -85,6 +92,7 @@ public class AgentIntegrationResponseDto {
             @JsonProperty("_environmentId") @Nonnull String environmentId,
             @JsonProperty("_organizationId") @Nonnull String organizationId,
             @JsonProperty("connectedAt") @Nullable JsonNullable<ConnectedAt> connectedAt,
+            @JsonProperty("platformEvents") @Nullable AgentIntegrationResponsePlatformEventsDto platformEvents,
             @JsonProperty("createdAt") @Nonnull String createdAt,
             @JsonProperty("updatedAt") @Nonnull String updatedAt,
             @JsonProperty("exceedsPlanLimit") @Nullable Boolean exceedsPlanLimit,
@@ -101,6 +109,7 @@ public class AgentIntegrationResponseDto {
             .orElseThrow(() -> new IllegalArgumentException("organizationId cannot be null"));
         this.connectedAt = Optional.ofNullable(connectedAt)
             .orElse(JsonNullable.undefined());
+        this.platformEvents = platformEvents;
         this.createdAt = Optional.ofNullable(createdAt)
             .orElseThrow(() -> new IllegalArgumentException("createdAt cannot be null"));
         this.updatedAt = Optional.ofNullable(updatedAt)
@@ -119,8 +128,8 @@ public class AgentIntegrationResponseDto {
             @Nonnull String updatedAt) {
         this(id, agentId, integration,
             environmentId, organizationId, null,
-            createdAt, updatedAt, null,
-            null);
+            null, createdAt, updatedAt,
+            null, null);
     }
 
     /**
@@ -151,6 +160,13 @@ public class AgentIntegrationResponseDto {
      */
     public JsonNullable<ConnectedAt> connectedAt() {
         return this.connectedAt;
+    }
+
+    /**
+     * Platform events forwarded to the agent bridge. Absent when none are configured.
+     */
+    public Optional<AgentIntegrationResponsePlatformEventsDto> platformEvents() {
+        return Optional.ofNullable(this.platformEvents);
     }
 
     public String createdAt() {
@@ -230,6 +246,15 @@ public class AgentIntegrationResponseDto {
     }
 
 
+    /**
+     * Platform events forwarded to the agent bridge. Absent when none are configured.
+     */
+    public AgentIntegrationResponseDto withPlatformEvents(@Nullable AgentIntegrationResponsePlatformEventsDto platformEvents) {
+        this.platformEvents = platformEvents;
+        return this;
+    }
+
+
     public AgentIntegrationResponseDto withCreatedAt(@Nonnull String createdAt) {
         this.createdAt = Utils.checkNotNull(createdAt, "createdAt");
         return this;
@@ -284,6 +309,7 @@ public class AgentIntegrationResponseDto {
             Utils.enhancedDeepEquals(this.environmentId, other.environmentId) &&
             Utils.enhancedDeepEquals(this.organizationId, other.organizationId) &&
             Utils.enhancedDeepEquals(this.connectedAt, other.connectedAt) &&
+            Utils.enhancedDeepEquals(this.platformEvents, other.platformEvents) &&
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
             Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt) &&
             Utils.enhancedDeepEquals(this.exceedsPlanLimit, other.exceedsPlanLimit) &&
@@ -295,8 +321,8 @@ public class AgentIntegrationResponseDto {
         return Utils.enhancedHash(
             id, agentId, integration,
             environmentId, organizationId, connectedAt,
-            createdAt, updatedAt, exceedsPlanLimit,
-            hasChannelEndpoints);
+            platformEvents, createdAt, updatedAt,
+            exceedsPlanLimit, hasChannelEndpoints);
     }
     
     @Override
@@ -308,6 +334,7 @@ public class AgentIntegrationResponseDto {
                 "environmentId", environmentId,
                 "organizationId", organizationId,
                 "connectedAt", connectedAt,
+                "platformEvents", platformEvents,
                 "createdAt", createdAt,
                 "updatedAt", updatedAt,
                 "exceedsPlanLimit", exceedsPlanLimit,
@@ -328,6 +355,8 @@ public class AgentIntegrationResponseDto {
         private String organizationId;
 
         private JsonNullable<ConnectedAt> connectedAt;
+
+        private AgentIntegrationResponsePlatformEventsDto platformEvents;
 
         private String createdAt;
 
@@ -377,6 +406,14 @@ public class AgentIntegrationResponseDto {
             return this;
         }
 
+        /**
+         * Platform events forwarded to the agent bridge. Absent when none are configured.
+         */
+        public Builder platformEvents(@Nullable AgentIntegrationResponsePlatformEventsDto platformEvents) {
+            this.platformEvents = platformEvents;
+            return this;
+        }
+
         public Builder createdAt(@Nonnull String createdAt) {
             this.createdAt = Utils.checkNotNull(createdAt, "createdAt");
             return this;
@@ -415,8 +452,8 @@ public class AgentIntegrationResponseDto {
             return new AgentIntegrationResponseDto(
                 id, agentId, integration,
                 environmentId, organizationId, connectedAt,
-                createdAt, updatedAt, exceedsPlanLimit,
-                hasChannelEndpoints);
+                platformEvents, createdAt, updatedAt,
+                exceedsPlanLimit, hasChannelEndpoints);
         }
 
     }
