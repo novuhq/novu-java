@@ -56,7 +56,7 @@ public class NotificationsControllerListNotificationsRequest {
      * Array of severity levels or a single severity level
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=severity")
-    private List<String> severity;
+    private List<NotificationsControllerListNotificationsSeverity> severity;
 
     /**
      * Page number for pagination
@@ -119,7 +119,7 @@ public class NotificationsControllerListNotificationsRequest {
             @Nullable List<String> emails,
             @Nullable String search,
             @Nullable List<String> subscriberIds,
-            @Nullable List<String> severity,
+            @Nullable List<NotificationsControllerListNotificationsSeverity> severity,
             @Nullable Double page,
             @Nullable Double limit,
             @Nullable String transactionId,
@@ -197,7 +197,7 @@ public class NotificationsControllerListNotificationsRequest {
     /**
      * Array of severity levels or a single severity level
      */
-    public Optional<List<String>> severity() {
+    public Optional<List<NotificationsControllerListNotificationsSeverity>> severity() {
         return Optional.ofNullable(this.severity);
     }
 
@@ -320,7 +320,7 @@ public class NotificationsControllerListNotificationsRequest {
     /**
      * Array of severity levels or a single severity level
      */
-    public NotificationsControllerListNotificationsRequest withSeverity(@Nullable List<String> severity) {
+    public NotificationsControllerListNotificationsRequest withSeverity(@Nullable List<NotificationsControllerListNotificationsSeverity> severity) {
         this.severity = severity;
         return this;
     }
@@ -478,7 +478,7 @@ public class NotificationsControllerListNotificationsRequest {
 
         private List<String> subscriberIds;
 
-        private List<String> severity;
+        private List<NotificationsControllerListNotificationsSeverity> severity;
 
         private Double page;
 
@@ -548,7 +548,7 @@ public class NotificationsControllerListNotificationsRequest {
         /**
          * Array of severity levels or a single severity level
          */
-        public Builder severity(@Nullable List<String> severity) {
+        public Builder severity(@Nullable List<NotificationsControllerListNotificationsSeverity> severity) {
             this.severity = severity;
             return this;
         }

@@ -99,3 +99,13 @@ Based on:
 - [java v3.22.0] .
 ### Releases
 - [Maven Central v3.22.0] https://central.sonatype.com/artifact/co.novu/novu-java/3.22.0 - .
+
+## 2026-12-19 00:04:38
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.7 (2.973.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v3.22.1] .
+### Releases
+- [Maven Central v3.22.1] https://central.sonatype.com/artifact/co.novu/novu-java/3.22.1 - .

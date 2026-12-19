@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: caaab73e-db12-4a8b-93a0-536b113afa44
 management:
-  docChecksum: 6f63064ede6d83ef005278de7c7b14bd
+  docChecksum: 863ee6db5740eab87225c15f17488733
   docVersion: 3.21.0
-  speakeasyVersion: 1.814.3
-  generationVersion: 2.973.1
-  releaseVersion: 3.22.0
-  configChecksum: d4647616b1eac1f28602791491da2cb9
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 3.22.1
+  configChecksum: 867061804d95350d5e252b5c115f56f8
   repoURL: https://github.com/novuhq/novu-java.git
   installationURL: https://github.com/novuhq/novu-java
   published: true
 persistentEdits:
-  generation_id: 564dac55-5c12-4e29-b26f-61384790540e
-  pristine_commit_hash: 13d0fccad6bdde76a1dc883ef09e2b16f6babf94
-  pristine_tree_hash: f3a74582facf171e54516a600bcb87d491b9474b
+  generation_id: 08989d4c-2e4a-4dd9-8fe0-25c6b058954e
+  pristine_commit_hash: 1244e474626363320621791e55f38abf5a7ce63b
+  pristine_tree_hash: 07f7cb8683cc1c8e27d99c7cac5f5c84086e6feb
 features:
   java:
     additionalDependencies: 0.1.0
@@ -186,8 +186,8 @@ trackedFiles:
     pristine_git_object: 6d1f7af044750fdb61af3bd7330d45b2b4f056a2
   docs/models/components/AuthMethod.md:
     id: ffa332e32163
-    last_write_checksum: sha1:4f8ada7c50cfffe2ca8825df29248b0a1625b113
-    pristine_git_object: 21b24b87e4b478ab6d22f90c425174d72ba9791b
+    last_write_checksum: sha1:116d309b63b2af342c83453e62a19d474736d1d7
+    pristine_git_object: ab17d151cb230d376a6ba32fe15324a7971ba789
   docs/models/components/AutoConfigureIntegrationResponseDto.md:
     id: 50922fd26bad
     last_write_checksum: sha1:abb48263b89d653cac01f9814b6afd05d578b4d4
@@ -722,8 +722,8 @@ trackedFiles:
     pristine_git_object: 44a3ee8358425717003033c33b00a0ab16744748
   docs/models/components/CredentialsDto.md:
     id: 6ebe08550c4d
-    last_write_checksum: sha1:df19b96936cbdd5b37192b323bd52c0cc21e9731
-    pristine_git_object: d859010ffa3916c3e4f856e62e769e185fc96260
+    last_write_checksum: sha1:6d7797422bd80abde34e3d8e4a14bddbf86424ec
+    pristine_git_object: c511db658ddfa485b9cee2efbde2818aa59c317f
   docs/models/components/CustomControlDto.md:
     id: d230a1b3bbc2
     last_write_checksum: sha1:7de06ca568306819ce8390730217c8aa4486fa4a
@@ -1630,8 +1630,8 @@ trackedFiles:
     pristine_git_object: 04e7ec7fa525a25cc5bc5d52f59343ec76669617
   docs/models/components/IntegrationResponseDto.md:
     id: 5336a6faef89
-    last_write_checksum: sha1:df9764bb80775db51abb3b66752fe31fda6fd7e1
-    pristine_git_object: 47b44cdf39180080fd2b5e6d0bbbcd6b597513f2
+    last_write_checksum: sha1:0cb1b2a29ceb4c5dd909412006ed6b26490137a8
+    pristine_git_object: 6843b8f96e1165d584be39f44fdbe8e535528313
   docs/models/components/IntegrationResponseDtoChannel.md:
     id: b2b692ddf6ff
     last_write_checksum: sha1:b324ba4eebe7cd7108db545c4dcb65f9eb1e4657
@@ -1640,6 +1640,10 @@ trackedFiles:
     id: 409257ab0f49
     last_write_checksum: sha1:d3bdef448a6d69f6bb7ff1da524fae42de7b1662
     pristine_git_object: 06f27c5b896633da8fad182039822cd41600dc1b
+  docs/models/components/IntegrationVerificationErrorDto.md:
+    id: 1a1332fcbe58
+    last_write_checksum: sha1:f35874c2c54805fe9299877cbbdf1a67b44df658
+    pristine_git_object: 4aa66c40a7f35d7c0625dee28c4433183b7e4dc2
   docs/models/components/IssueIntegrationMobileLinkRequestDto.md:
     id: 9a0075dac107
     last_write_checksum: sha1:4c7dee9b5991ec7f71a22814d31bafa07ce18b71
@@ -4006,12 +4010,16 @@ trackedFiles:
     pristine_git_object: f02cf51ca165ada5f0cf074704d74778c505163e
   docs/models/operations/NotificationsControllerListNotificationsRequest.md:
     id: 4438b09efe9f
-    last_write_checksum: sha1:23b0a31d422696c75b82c1a4c56b4a9f09f5f6a5
-    pristine_git_object: 3d17466d594bd1531aec8041710be02868e1973e
+    last_write_checksum: sha1:4d591027f98a44f9a6a73f6160e825c4e3e3d699
+    pristine_git_object: 61e66efc616a8385b991eab7c34eea54f85d6a24
   docs/models/operations/NotificationsControllerListNotificationsResponse.md:
     id: 2a6052198c52
     last_write_checksum: sha1:d928a2891a81e66bfb3a90f3a8a7d8dcaa211286
     pristine_git_object: 5781dfd2c820b8f1e3273df5b17008bde867d899
+  docs/models/operations/NotificationsControllerListNotificationsSeverity.md:
+    id: d83f100b3923
+    last_write_checksum: sha1:f608d99b1404c3b8320660a6ad6ab9c8124dfb53
+    pristine_git_object: 8b57a1e88e4b60e4088738237d7bc191e81c86f0
   docs/models/operations/PlatformApiControllerCallPlatformApiRequest.md:
     id: ea6c829d88bb
     last_write_checksum: sha1:ba68f7d3149049e0df84bffafbe7e881ba774463
@@ -4770,8 +4778,8 @@ trackedFiles:
     pristine_git_object: ebaa3566af4ce4249639e5a2dd8bca0edd2979bf
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:2bd679a99771bd6a9e76cbb5ec3d29f85fa46abf
-    pristine_git_object: 9626f6031364a33ea052127f77b38105f24c2b7b
+    last_write_checksum: sha1:2abb2e044e3eaf41acea9481b7d8967cc8e2e564
+    pristine_git_object: 70ab7e0d0959db0ec0dbf941561ad7c18d948a3a
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -5026,8 +5034,8 @@ trackedFiles:
     pristine_git_object: a7991a9cf365ccb5ac1cfe7ad0f433e34b7ce703
   src/main/java/co/novu/SDKConfiguration.java:
     id: c8d0f1a7e696
-    last_write_checksum: sha1:1c3a57b646965db3974b79ce2eebc6564c3126e6
-    pristine_git_object: 345d305b291edd70115fb98651a72b9e7e12c4ed
+    last_write_checksum: sha1:5053c1988e6484704cca3ceabc7589e31aa1f7a4
+    pristine_git_object: 489844961f0db6c50940eb934ec4971ccf074603
   src/main/java/co/novu/SecuritySource.java:
     id: 8b19fc2daaf0
     last_write_checksum: sha1:b876d0191046515ce80a9ea832f7c9b06bcfaa40
@@ -5238,8 +5246,8 @@ trackedFiles:
     pristine_git_object: ed0d062784ae50da3c92c43a05b00df463c3352f
   src/main/java/co/novu/models/components/AuthMethod.java:
     id: aa8a51ab8d1c
-    last_write_checksum: sha1:bd4212dfdc857c43df200bca6bb8340e46bac2ca
-    pristine_git_object: 8168111ce12291f4c6af0a2970d9aebf98031e3d
+    last_write_checksum: sha1:e46a6cb431bb3c1cdfb36e64b1260ee0b7e882f5
+    pristine_git_object: e525ca9592f7682bf035c4c1b7792972dc7c10d4
   src/main/java/co/novu/models/components/AutoConfigureIntegrationResponseDto.java:
     id: 8b6577d83c48
     last_write_checksum: sha1:b81bba995e76dd6198d49c5e0f6843b126549e33
@@ -5778,8 +5786,8 @@ trackedFiles:
     pristine_git_object: bb0e467b201ab0a957c3e4407163bdf043cff250
   src/main/java/co/novu/models/components/CredentialsDto.java:
     id: a766b0749a47
-    last_write_checksum: sha1:f675f35f0c50a16121d705688e8213c8688b5f3e
-    pristine_git_object: 3b2e4f1565d9349ca43d014a4db33b34d4f112de
+    last_write_checksum: sha1:4aa80440dbacb30e9886453f39e65ab14e7314ba
+    pristine_git_object: c998ed113d8473596bc497e1bc0ecb1fc2a20d2f
   src/main/java/co/novu/models/components/CustomControlDto.java:
     id: 177f30fce4e3
     last_write_checksum: sha1:4c61c2c720fac06d1124c2a46e386679a5ff8777
@@ -6686,8 +6694,8 @@ trackedFiles:
     pristine_git_object: 9812e1176eb4928f4652fff4dd038e0f0bcacddb
   src/main/java/co/novu/models/components/IntegrationResponseDto.java:
     id: b43d812fe7c6
-    last_write_checksum: sha1:b3d5d6422ad1dd4176ab349a509c066d4730d1f1
-    pristine_git_object: e0d1b0796c558bb90521d506b342183d2f2d4b44
+    last_write_checksum: sha1:2283282156eec911fe01d921775396e4b1e8ce22
+    pristine_git_object: 1ba852bd59a8302bedf04d04f071801466228004
   src/main/java/co/novu/models/components/IntegrationResponseDtoChannel.java:
     id: b66a446847fa
     last_write_checksum: sha1:a7efc14ba44b105c0d5d1391c8f5c1a7c0693902
@@ -6696,6 +6704,10 @@ trackedFiles:
     id: df6ab793e6cb
     last_write_checksum: sha1:9850c3776e06322b4ed94dacc25a4cd46b87c4bb
     pristine_git_object: f631db8e1e1e654e3714a2a50b8329984e031625
+  src/main/java/co/novu/models/components/IntegrationVerificationErrorDto.java:
+    id: a6fce32f272c
+    last_write_checksum: sha1:12c15bd7cd294cc1856f63768d629533df056a33
+    pristine_git_object: a33d7571fc2dab9f12a92a642b32bdc334aacedf
   src/main/java/co/novu/models/components/IssueIntegrationMobileLinkRequestDto.java:
     id: 59f75d583922
     last_write_checksum: sha1:81867efc4e1639619b52a4f8762bf668874f70b7
@@ -9454,8 +9466,8 @@ trackedFiles:
     pristine_git_object: 8b96c31d54c2d2118e4b0b24e350135ae73bca2e
   src/main/java/co/novu/models/operations/NotificationsControllerListNotificationsRequest.java:
     id: 89d48adcafe5
-    last_write_checksum: sha1:fa1f8f872a6c9ad032f2d8d318e8d82887feb342
-    pristine_git_object: 73a983d043903f76ed1646fde6061916c461c2f6
+    last_write_checksum: sha1:d351fbd07077d44140d7fd84021a934a9e41c77e
+    pristine_git_object: 5cbf5a36aa837c26525c3d7730287b1eda97407b
   src/main/java/co/novu/models/operations/NotificationsControllerListNotificationsRequestBuilder.java:
     id: 737d570137c5
     last_write_checksum: sha1:b3ceaa0e2aff5cde629ffd0ea07f10b784dba484
@@ -9464,6 +9476,10 @@ trackedFiles:
     id: db0d742ed061
     last_write_checksum: sha1:8d308ebb82a0f94a2d0f22c1c91c8c21f2a50fca
     pristine_git_object: 9b76df47260ae2ae4b718aa4ff65099ad57dd52a
+  src/main/java/co/novu/models/operations/NotificationsControllerListNotificationsSeverity.java:
+    id: a6651dc86484
+    last_write_checksum: sha1:4a3210443e06e6fa75e8dce6c5887b2529a99066
+    pristine_git_object: ad59a4d050143fc24899a4c37f065ad311d0fd9c
   src/main/java/co/novu/models/operations/PlatformApiControllerCallPlatformApiRequest.java:
     id: 8d7a4ec0e6fa
     last_write_checksum: sha1:9d88910b3825d285190c7fe44042ac465cf6372e
@@ -12703,7 +12719,7 @@ examples:
         "400":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "422":
-          application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123", "errors": {"fieldName1": {"messages": ["Field is required", "Must be a valid email address"], "value": "invalidEmail"}, "fieldName2": {"messages": ["Must be at least 18 years old"], "value": 17}, "fieldName3": {"messages": ["Must be a boolean value"], "value": true}, "fieldName4": {"messages": ["Must be a valid object"], "value": []}, "fieldName5": {"messages": ["Field is missing"], "value": null}, "fieldName6": {"messages": ["Undefined value"]}}}
+          application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123", "errors": {"fieldName1": {"messages": ["Field is required", "Must be a valid email address"], "value": "invalidEmail"}, "fieldName2": {"messages": ["Must be at least 18 years old"], "value": 17}, "fieldName3": {"messages": ["Must be a boolean value"], "value": true}, "fieldName4": {"messages": ["Must be a valid object"], "value": {}}, "fieldName5": {"messages": ["Field is missing"], "value": null}, "fieldName6": {"messages": ["Undefined value"]}}}
         "500":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
   ActivityController_getWorkflowRun:
@@ -15282,4 +15298,4 @@ examples:
         "500":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
 examplesVersion: 1.0.2
-releaseNotes: "## Java SDK Changes:\n* `novu.activity.getWorkflowRun()`: **Added**\n* `novu.activity.requests.list()`: **Added**\n* `novu.activity.workflowRuns.list()`: **Added**\n* `novu.activityRequests.get()`: **Added**\n* `novu.agents.integrations.callPlatformApi()`: **Added**\n* `novu.environments.create()`:  `response.subscriberTokens` **Added**\n* `novu.environments.list()`:  `response.[].subscriberTokens` **Added**\n* `novu.environments.update()`:  `response.subscriberTokens` **Added**\n* `novu.subscribers.tokens.create()`:  `request.body` **Changed**\n* `novu.agents.create()`:  `response.behavior.welcomeMessage` **Added**\n* `novu.agents.list()`:  `response.data[].behavior.welcomeMessage` **Added**\n* `novu.agents.retrieve()`:  `response.behavior.welcomeMessage` **Added**\n* `novu.agents.update()`: \n  *  `request.body.behavior.welcomeMessage` **Added**\n  *  `response.behavior.welcomeMessage` **Added**\n* `novu.agents.updateBridge()`:  `response.behavior.welcomeMessage` **Added**\n* `novu.agents.integrations.create()`:  `response.platformEvents` **Added**\n* `novu.agents.integrations.list()`:  `response.data[].platformEvents` **Added**\n* `novu.agents.integrations.update()`: \n  *  `request.body` **Changed**\n  *  `response.platformEvents` **Added**\n* `novu.integrations.autoConfigure()`:  `response.webhookUrl` **Added**\n"
+releaseNotes: "## Java SDK Changes:\n* `novu.integrations.list()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `novu.integrations.create()`: \n  *  `request.body.credentials.authMethod.enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `novu.integrations.update()`: \n  *  `request.body.credentials.authMethod.enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `novu.integrations.delete()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `novu.integrations.setPrimary()`:  `response` **Changed** (Breaking ⚠️)\n* `novu.integrations.listActive()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `novu.notifications.list()`: \n  *  `request.severity` **Changed** (Breaking ⚠️)\n"
