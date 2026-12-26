@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: caaab73e-db12-4a8b-93a0-536b113afa44
 management:
-  docChecksum: 6f63064ede6d83ef005278de7c7b14bd
-  docVersion: 3.21.0
-  speakeasyVersion: 1.814.3
-  generationVersion: 2.973.1
-  releaseVersion: 3.22.0
-  configChecksum: d4647616b1eac1f28602791491da2cb9
+  docChecksum: d4aeca9754d43fb2d1797a3c04f833d1
+  docVersion: 3.22.0
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 3.23.0
+  configChecksum: c770d65db1dc1579fe8668201f4e656d
   repoURL: https://github.com/novuhq/novu-java.git
   installationURL: https://github.com/novuhq/novu-java
   published: true
 persistentEdits:
-  generation_id: 564dac55-5c12-4e29-b26f-61384790540e
-  pristine_commit_hash: 13d0fccad6bdde76a1dc883ef09e2b16f6babf94
-  pristine_tree_hash: f3a74582facf171e54516a600bcb87d491b9474b
+  generation_id: 6385f00a-6224-4ae6-ab9c-6ff840d5b227
+  pristine_commit_hash: 981e336f763d9289e9e67a1ca7eb619d85e14cd8
+  pristine_tree_hash: 06de00bfbd581725053acd000627c7fa65362bed
 features:
   java:
     additionalDependencies: 0.1.0
@@ -70,12 +70,12 @@ trackedFiles:
     pristine_git_object: 493ecd0520ea9c139b2b4705f2f0073c2dbd36cf
   docs/models/components/ActivityNotificationResponseDto.md:
     id: a909885ab798
-    last_write_checksum: sha1:e1d6c634447b2b8a6d9a25b551b1d2a621de7da8
-    pristine_git_object: 3aa92719383289c11f45301ac4dff5b195498105
+    last_write_checksum: sha1:e20344daee709ae975b9738daa7b55122f2c264f
+    pristine_git_object: 4c16e495cb33749956738424afbc0b671bbbb959
   docs/models/components/ActivityNotificationStepResponseDto.md:
     id: e0effb39a629
-    last_write_checksum: sha1:1af9a72e50c4dc31435000cea791bd59c4c1b00c
-    pristine_git_object: 82530fa0505f6d99eafb88738513fa439a95f990
+    last_write_checksum: sha1:7533eb42e1b294eb3db179e63909a22107179b8d
+    pristine_git_object: 75c333aa78289f6b7183cfb90db9a6821e0ef042
   docs/models/components/ActivityNotificationStepResponseDtoMetadata.md:
     id: 7f12607dcb38
     last_write_checksum: sha1:cf72ddd71d581c9a7f8d47c26029ab92ef26307f
@@ -114,8 +114,8 @@ trackedFiles:
     pristine_git_object: b56467ea0e1ee9f04729159aa9b90f4e48459854
   docs/models/components/AgentBehaviorDto.md:
     id: b57cf9339e7a
-    last_write_checksum: sha1:a8eb62cdc37987d65f7809acf890777668c2af49
-    pristine_git_object: 696e56ce841baaf718ff105ca7b936a7af36df27
+    last_write_checksum: sha1:cb63814cbff11d8c509b77507e0024943e036808
+    pristine_git_object: bc68e9e4da230ab327bd26254def12c1d2b1c8f0
   docs/models/components/AgentIntegrationPlatformEventsDto.md:
     id: 25868492ccd7
     last_write_checksum: sha1:8a55802747eb0ac1a2ff29a0a96c61d1d2f054f8
@@ -186,8 +186,8 @@ trackedFiles:
     pristine_git_object: 6d1f7af044750fdb61af3bd7330d45b2b4f056a2
   docs/models/components/AuthMethod.md:
     id: ffa332e32163
-    last_write_checksum: sha1:4f8ada7c50cfffe2ca8825df29248b0a1625b113
-    pristine_git_object: 21b24b87e4b478ab6d22f90c425174d72ba9791b
+    last_write_checksum: sha1:116d309b63b2af342c83453e62a19d474736d1d7
+    pristine_git_object: ab17d151cb230d376a6ba32fe15324a7971ba789
   docs/models/components/AutoConfigureIntegrationResponseDto.md:
     id: 50922fd26bad
     last_write_checksum: sha1:abb48263b89d653cac01f9814b6afd05d578b4d4
@@ -722,8 +722,8 @@ trackedFiles:
     pristine_git_object: 44a3ee8358425717003033c33b00a0ab16744748
   docs/models/components/CredentialsDto.md:
     id: 6ebe08550c4d
-    last_write_checksum: sha1:df19b96936cbdd5b37192b323bd52c0cc21e9731
-    pristine_git_object: d859010ffa3916c3e4f856e62e769e185fc96260
+    last_write_checksum: sha1:6d7797422bd80abde34e3d8e4a14bddbf86424ec
+    pristine_git_object: c511db658ddfa485b9cee2efbde2818aa59c317f
   docs/models/components/CustomControlDto.md:
     id: d230a1b3bbc2
     last_write_checksum: sha1:7de06ca568306819ce8390730217c8aa4486fa4a
@@ -1014,16 +1014,12 @@ trackedFiles:
     pristine_git_object: b865aa74902fa2094ae357f97965148f4fd6c785
   docs/models/components/DomainDiagnosticIssueDto.md:
     id: 1761c6fd6ff6
-    last_write_checksum: sha1:afa354c855c43a0240b8b6a7bcba1a0d7fc1169d
-    pristine_git_object: a87d5b2893ca48c0b70d864f690f6401b3b6677e
+    last_write_checksum: sha1:c1f7a0d103059f07834c71a2d9b1a9ab1af0a520
+    pristine_git_object: ce21efe73b4b1431a8e01dac0f22a64db131c186
   docs/models/components/DomainDiagnosticIssueDtoCode.md:
     id: b2c8dad8ed41
     last_write_checksum: sha1:226ec477b5aae056cc5205314292a5671257e894
     pristine_git_object: 6ee83485e0f3736a0c3fe0ed3679a5161adbc152
-  docs/models/components/DomainDiagnosticIssueDtoSeverity.md:
-    id: be82f9cf2faf
-    last_write_checksum: sha1:bdad39657a70917522a0ea53eaf9b1d5124c7c83
-    pristine_git_object: 41d6742e89e23b9d5711f344024e3d059176b289
   docs/models/components/DomainResponseDto.md:
     id: 1d0915c230e4
     last_write_checksum: sha1:67b2a245c7162c1181f5b1b652c1f52b4befcdd1
@@ -1362,8 +1358,8 @@ trackedFiles:
     pristine_git_object: 759c9434194fd92a5a6c850ba9cfa9ef6adb6ef5
   docs/models/components/GetChannelConnectionResponseDto.md:
     id: aa1e6d08ce77
-    last_write_checksum: sha1:0a9abe41f185a1e7b2eec0b7fda4a95c1707081e
-    pristine_git_object: 367558bce8348bb122b9bb4a42d250db15ef86e5
+    last_write_checksum: sha1:6a2ede54b726b111c8d80a62da80059a8cc0a415
+    pristine_git_object: c768e05253702028a8750536f2bbc98feb91ce86
   docs/models/components/GetChannelConnectionResponseDtoChannel.md:
     id: ae39c7bf64be
     last_write_checksum: sha1:b29dc04ee67d70aa43d56fc4de1e2f1b06be01f6
@@ -1374,8 +1370,8 @@ trackedFiles:
     pristine_git_object: 9d1263de23da29857c09b3c937a514850f7e2007
   docs/models/components/GetChannelEndpointResponseDto.md:
     id: b38c3787aaef
-    last_write_checksum: sha1:72238ecea2038fcdca5999c008c504bce9373ab1
-    pristine_git_object: 22210f26671c3b5f390ad7ba6bea2896bfe6c024
+    last_write_checksum: sha1:38aae2a52367696dad42b5eb797e6f9e5cecac87
+    pristine_git_object: 4184e95dbdcf5e3779c596fbdb524fd6c48a4585
   docs/models/components/GetChannelEndpointResponseDtoChannel.md:
     id: 50a0be5170c2
     last_write_checksum: sha1:a9d15aa49420f520d63da19a8c861b4a434da66d
@@ -1422,8 +1418,8 @@ trackedFiles:
     pristine_git_object: 4aa119ec0e3bf3ce68abb947b41bbeb6b1a150e6
   docs/models/components/GetRequestResponseDto.md:
     id: 1a36e0db4acf
-    last_write_checksum: sha1:7b7ce5359cfd097c9d03a375837f17949aead4bb
-    pristine_git_object: 7da14600c25b5d848df8c593692d711485afd99b
+    last_write_checksum: sha1:7a75fe9bc9dfd487e3db55c6763e264eea4dffee
+    pristine_git_object: cc6e2f81661fa45a1386180d30feb1069b384d4f
   docs/models/components/GetRequestsResponseDto.md:
     id: 145b6702d1da
     last_write_checksum: sha1:947a505ca33e781743a61f5e46118bf6d02d1925
@@ -1440,50 +1436,6 @@ trackedFiles:
     id: 929e3fccc049
     last_write_checksum: sha1:b85f64de1c4f1dab899d267aec496b0ef6d33b79
     pristine_git_object: 8ee09b925147eeda01dfe4ee4140a0f1a590f49f
-  docs/models/components/GetWorkflowRunResponseDto.md:
-    id: 2e1db5b5e14b
-    last_write_checksum: sha1:adbdd0a5ad16f1f9cb5104bbe95834cc41f53691
-    pristine_git_object: 6807a6f5efdfc22d7cd9be2a7ff001a93c03c8a9
-  docs/models/components/GetWorkflowRunResponseDtoDeliveryLifecycleDetail.md:
-    id: b062739c21f8
-    last_write_checksum: sha1:958f34d9ee415d047d25d12ef6bc9dc480ed0a08
-    pristine_git_object: 235cce2637f4d71571c00a494941bad77034b6e5
-  docs/models/components/GetWorkflowRunResponseDtoDeliveryLifecycleStatus.md:
-    id: d3943b386bac
-    last_write_checksum: sha1:e5551df5bfc238b95794e6001c96d80b79a581de
-    pristine_git_object: 986f0e6ea78e34fc6c0088bb69b966b4dc325dfc
-  docs/models/components/GetWorkflowRunResponseDtoSeverity.md:
-    id: 08259084fed0
-    last_write_checksum: sha1:d4e8820568c3c22339c08c20913719b12e2f8674
-    pristine_git_object: 5ec725e2e38dc636963598d2240349fa4db74e73
-  docs/models/components/GetWorkflowRunResponseDtoStatus.md:
-    id: 1be96a0ad9c2
-    last_write_checksum: sha1:7c24d36bc93ea933544cc25220fac7fa3ae6f9a5
-    pristine_git_object: 08304c2aa0ca5c6eb6ea32d022556b1bf6ba61e9
-  docs/models/components/GetWorkflowRunsDto.md:
-    id: 457903c56ee7
-    last_write_checksum: sha1:995ffb628f19a20af7116135fe6e7f82602dc3b8
-    pristine_git_object: 2fb915f0b0f49abcc931418b2f2da63d7aa7c2f6
-  docs/models/components/GetWorkflowRunsDtoDeliveryLifecycleDetail.md:
-    id: 95206d83636e
-    last_write_checksum: sha1:fd083cb3bf83c5f511d225d5a8a78f0e94062649
-    pristine_git_object: 88ad5cdc119c3044a216b0d92335c74a2fe5943a
-  docs/models/components/GetWorkflowRunsDtoDeliveryLifecycleStatus.md:
-    id: a8f64330cf81
-    last_write_checksum: sha1:d258667eb740856668147e2b73b8b49f816c9141
-    pristine_git_object: fea462bff958c577f3d86119d91dcfe4b87f28e0
-  docs/models/components/GetWorkflowRunsDtoSeverity.md:
-    id: 6f576ce03540
-    last_write_checksum: sha1:f1d925334519971459decd0a56acac15c6da3f3f
-    pristine_git_object: 6eb7300299a98911d4ec7e797007f590230f8cb2
-  docs/models/components/GetWorkflowRunsDtoStatus.md:
-    id: d4b5f4cf9c8f
-    last_write_checksum: sha1:568695ef6c88abd1c8ee21bc282420e3cc3cec58
-    pristine_git_object: a2e78bfff12e95375c5139811ae25602dee26e1a
-  docs/models/components/GetWorkflowRunsResponseDto.md:
-    id: 5a0737ac6e87
-    last_write_checksum: sha1:113fcec0e5cfd795f0b18f639a38ec70f4971453
-    pristine_git_object: b7b54b705f3f3f7faedfb06dd67fd116f6dbb9fd
   docs/models/components/GrafanaOnCallIntegrationEndpointDto.md:
     id: 497b9552af97
     last_write_checksum: sha1:a3918b55c7fbe376c65c89faf406b7f59bbd04d7
@@ -1614,8 +1566,8 @@ trackedFiles:
     pristine_git_object: 659ce31282256f9ecc7d4df4e38a239a5356b3c2
   docs/models/components/InboxNotificationDto.md:
     id: b66370ae6169
-    last_write_checksum: sha1:e2fa38d826ac48148173369d9e00dc10c0e21242
-    pristine_git_object: 6a9680325c54f4cde47e20811742acb14201dc46
+    last_write_checksum: sha1:4a44a82fec599f6292784ce764c6d944442ba56d
+    pristine_git_object: 4fc5b443b200377a2ea443ff68d6540a4bd8af9a
   docs/models/components/InboxSubscriberResponseDto.md:
     id: eb45ac7750c6
     last_write_checksum: sha1:7349fd5359208ce71bdc3541f21146e687398aa5
@@ -1630,8 +1582,8 @@ trackedFiles:
     pristine_git_object: 04e7ec7fa525a25cc5bc5d52f59343ec76669617
   docs/models/components/IntegrationResponseDto.md:
     id: 5336a6faef89
-    last_write_checksum: sha1:df9764bb80775db51abb3b66752fe31fda6fd7e1
-    pristine_git_object: 47b44cdf39180080fd2b5e6d0bbbcd6b597513f2
+    last_write_checksum: sha1:0cb1b2a29ceb4c5dd909412006ed6b26490137a8
+    pristine_git_object: 6843b8f96e1165d584be39f44fdbe8e535528313
   docs/models/components/IntegrationResponseDtoChannel.md:
     id: b2b692ddf6ff
     last_write_checksum: sha1:b324ba4eebe7cd7108db545c4dcb65f9eb1e4657
@@ -1640,6 +1592,10 @@ trackedFiles:
     id: 409257ab0f49
     last_write_checksum: sha1:d3bdef448a6d69f6bb7ff1da524fae42de7b1662
     pristine_git_object: 06f27c5b896633da8fad182039822cd41600dc1b
+  docs/models/components/IntegrationVerificationErrorDto.md:
+    id: 1a1332fcbe58
+    last_write_checksum: sha1:f35874c2c54805fe9299877cbbdf1a67b44df658
+    pristine_git_object: 4aa66c40a7f35d7c0625dee28c4433183b7e4dc2
   docs/models/components/IssueIntegrationMobileLinkRequestDto.md:
     id: 9a0075dac107
     last_write_checksum: sha1:4c7dee9b5991ec7f71a22814d31bafa07ce18b71
@@ -1846,8 +1802,8 @@ trackedFiles:
     pristine_git_object: 38c2d026f3104dfcaada9a1780bffb0dbd3a5d63
   docs/models/components/MessageResponseDto.md:
     id: 8dca237f7d69
-    last_write_checksum: sha1:2b52c4b700a3336fa7d10a663e77f886e70f29a3
-    pristine_git_object: 4d38c75dc7ce9c1255176d3b1ba02a4d481bafd4
+    last_write_checksum: sha1:70cdcb2ce3b75d2a88de6eb9c236d35261629655
+    pristine_git_object: 605d5e5caeb915ce7bb42af3cf9907f417e2dacd
   docs/models/components/MessageResponseDtoContent.md:
     id: 5179279e8e25
     last_write_checksum: sha1:5561c4a1d44923a7c91647a5b159999d069f6348
@@ -1936,14 +1892,10 @@ trackedFiles:
     id: 420768ce304c
     last_write_checksum: sha1:8823c20ae27b511bce3e1e5655afb3ff1bfbb105
     pristine_git_object: db5ebdba74d7ecaf8922d2fc18d7f102557d0025
-  docs/models/components/Next.md:
-    id: 12fdc95df110
-    last_write_checksum: sha1:d96def80db2d0dd1fb4bd6069a2e879e090e1e11
-    pristine_git_object: 699be6ad8ef531bb11ccde94717e92515bb9138d
   docs/models/components/NotificationFeedItemDto.md:
     id: 6ba3e71e34a1
-    last_write_checksum: sha1:785d43512d3f275d937c0b96ec09d4644cf5b492
-    pristine_git_object: a5aaf12df02a5a9b4e1aba3242b759e9a7845478
+    last_write_checksum: sha1:e12ffa371378361e50135bddb61f3890cd239440
+    pristine_git_object: bca6e2f71fc193b4300bb9ec355fcde3b79d4781
   docs/models/components/NotificationFeedItemDtoStatus.md:
     id: c4c719fa908a
     last_write_checksum: sha1:9a3b9ba5f503a6cd644ca884a8891510a6c8688b
@@ -2164,10 +2116,6 @@ trackedFiles:
     id: 20d205eb90b2
     last_write_checksum: sha1:eb2a0c1e073ccab106ee173be1d50d3ec8fb527f
     pristine_git_object: c8d2201a53d6506deed1e03feca7bd36bac30f4e
-  docs/models/components/Previous.md:
-    id: c69068fe0f9e
-    last_write_checksum: sha1:2d245f83f614d606c6a9c8369836dd515133aa8e
-    pristine_git_object: b467fe37f660d2cca309a8c16a3315865486756d
   docs/models/components/ProvidersIdEnum.md:
     id: 03642e27ea3f
     last_write_checksum: sha1:6b57a40889d737b3e45e624284281a5bc59a1008
@@ -2216,10 +2164,6 @@ trackedFiles:
     id: bee482179d51
     last_write_checksum: sha1:74ede36ff2eb40c89d23f7181267de23b28b4b7c
     pristine_git_object: 05bb7eaa2fb539e233a2626b333051b19c0fa186
-  docs/models/components/Raw.md:
-    id: 411f86e7eec1
-    last_write_checksum: sha1:056c901d73a5820f15baf68901f9334dca543fb7
-    pristine_git_object: 5a6b4caaa51665fe638cb5cddf93f8c90e2b2b82
   docs/models/components/RawData.md:
     id: e4ed8b51aa45
     last_write_checksum: sha1:db98ccf007884a6b329666a0211c6b8be2a3ff00
@@ -2228,6 +2172,14 @@ trackedFiles:
     id: e859f7deda7d
     last_write_checksum: sha1:5b0882c95fe40ce0ca8f7293f7586c463952d932
     pristine_git_object: 5a33f3651f1dcfccf68800bb1b65f05e29c1caf7
+  docs/models/components/RedactionFilteredFieldDto.md:
+    id: b8c87cf65a2c
+    last_write_checksum: sha1:3566334fb020b52a2c80b671366d620c80cb9992
+    pristine_git_object: 03c52a0615e468c09f9c0cdbf8d054aa23186df5
+  docs/models/components/RedactionNoteDto.md:
+    id: 5aca1fbe89fe
+    last_write_checksum: sha1:dc61fa3eda4c6bdb97506ad9aeae670a9352e07c
+    pristine_git_object: 42a936e90463d452dab46a096c6a7a2fab1c6e52
   docs/models/components/RedirectDto.md:
     id: f02c95c8314c
     last_write_checksum: sha1:fb514384f820469fbdff9c122e047a0679ba8dae
@@ -2250,8 +2202,8 @@ trackedFiles:
     pristine_git_object: 628466b6fa7f43e752d7294c50e176e6b9d42bb5
   docs/models/components/RequestLogResponseDto.md:
     id: 33169ab33e2c
-    last_write_checksum: sha1:2fd730234aec0b9c0c9c7ec1b77afc330126b64e
-    pristine_git_object: 1edb2e249f3030b31517beeedf6bba06dfb79a0e
+    last_write_checksum: sha1:49eb94c7185a985237b12a4d1bfe154f25a3515c
+    pristine_git_object: d91258cabf4620b7c44503f4285e81d440fdf2ae
   docs/models/components/ResolveDto.md:
     id: e3a9af63a409
     last_write_checksum: sha1:58002ac53cdbde9bd27e60ea21a77d6f0f4abe7d
@@ -2332,6 +2284,10 @@ trackedFiles:
     id: 3878f0f84029
     last_write_checksum: sha1:e7eaead9b7d765d21b2a6bbb8cb14e0d9fa5daed
     pristine_git_object: 1df42e77682f373f9c0374568822f390aa087c71
+  docs/models/components/Severity.md:
+    id: 917f9b877ae0
+    last_write_checksum: sha1:8beb5e12c8834c1abc1f26abf27f22cd238c116e
+    pristine_git_object: 0514dd3caff2d7c69ad03109e40eba392db2e508
   docs/models/components/SeverityLevelEnum.md:
     id: fe5722613a91
     last_write_checksum: sha1:29ad2ce0e971c208eb4eb9341ae02874857a98ac
@@ -2396,10 +2352,6 @@ trackedFiles:
     id: ab0f9cb7cf11
     last_write_checksum: sha1:2144658fc2c5b3a7e14f6dddb1f45ab53f978902
     pristine_git_object: 86695e6bfa6dfcdcd3cfd9ffe2c8e3a2bd35ebf9
-  docs/models/components/StepExecutionDetailDto.md:
-    id: 58aeeb807262
-    last_write_checksum: sha1:2f5c13b9e69837b8d8333cec1d56d063675916fd
-    pristine_git_object: c612a393fe015ec6802e6379df568f943dd01eb8
   docs/models/components/StepFilterDto.md:
     id: 630414017fa0
     last_write_checksum: sha1:10cc960cadfc399e4c8ddd2f9664518a3a9266a6
@@ -2424,14 +2376,6 @@ trackedFiles:
     id: 622bfb8172d6
     last_write_checksum: sha1:3f0720647b87bd99364efca2376aff551e3ad441
     pristine_git_object: 2fb102648582acfb27c890d93011f730247ef820
-  docs/models/components/StepRunDto.md:
-    id: c4697c65216c
-    last_write_checksum: sha1:d861fa2d48c1dba96804f3101d34f64b1ba3ac84
-    pristine_git_object: 8ed97671a76b9d38fe4f2515dc142f23c6c7a0bf
-  docs/models/components/StepRunDtoStatus.md:
-    id: 89b39ef1ca5f
-    last_write_checksum: sha1:f0b763e405d9d001162345e69b31e9eefb04edfe
-    pristine_git_object: cba8e78caa9befd30a080b824dbe131ffa5d7f5f
   docs/models/components/StepTypeEnum.md:
     id: a5bd86bd90af
     last_write_checksum: sha1:ec230832f0500b04cfd05c38fc600321a1c740ea
@@ -2486,8 +2430,8 @@ trackedFiles:
     pristine_git_object: ec456dda9338b790aa24888407212c222da8c049
   docs/models/components/SubscriberResponseDto.md:
     id: eee573bd4578
-    last_write_checksum: sha1:fc8260b82435c8c9f404c2f4ad4350d1489e959a
-    pristine_git_object: bc3435e0f5cba7ef4151a7b688c0e2cb2cf0a6b4
+    last_write_checksum: sha1:a1126864d6f78e39418046cb24b21a4ddefb0d91
+    pristine_git_object: 9ab358bb6c5a13e1ce6e8d0ec6c1e3325103ae29
   docs/models/components/SubscriberResponseDtoOptional.md:
     id: 915a6681af22
     last_write_checksum: sha1:7a406101bf8ed77dacc573c4c091c75a656fae95
@@ -2510,8 +2454,8 @@ trackedFiles:
     pristine_git_object: 2c6509feac311397bcc0fc3ddb4ae15300b89a28
   docs/models/components/SubscriptionDto.md:
     id: dd5512deea6f
-    last_write_checksum: sha1:63787a7d9cf12cb8b724c2864ed8cdb7a23e8413
-    pristine_git_object: 97e89f29b00ca66b7b911edce1f3ecda9672f418
+    last_write_checksum: sha1:331aff2c04c3e3c532e6c1c42297db72e0358c49
+    pristine_git_object: b478803ad1b928617f9213094a79f14e7c5be30f
   docs/models/components/SubscriptionDtoSubscriber.md:
     id: ed0c4c194724
     last_write_checksum: sha1:c7f1bc4b9aa5aed16b7f633488257645586d336f
@@ -2530,8 +2474,8 @@ trackedFiles:
     pristine_git_object: 936567c38998d39bcbbb45995da05da8d072ba63
   docs/models/components/SubscriptionResponseDto.md:
     id: b6bf7d376c81
-    last_write_checksum: sha1:8f43437db26d02aa04219dcb62026fe588b9a251
-    pristine_git_object: b7a81ad19b19e5afe42196547826ce2c074cc8c5
+    last_write_checksum: sha1:69eb4255040858a7a4b237426862d819f760e9a3
+    pristine_git_object: 22e80c33f1a1dcaa072f9e3792876cbb768f211b
   docs/models/components/SubscriptionResponseDtoSubscriber.md:
     id: 4f371fdbc2e2
     last_write_checksum: sha1:7fd333a5e6f64af8be74c6633f04655e748d5dd6
@@ -2750,8 +2694,8 @@ trackedFiles:
     pristine_git_object: 4a41f8665accf1692753f208d8312bab56c98ec1
   docs/models/components/TopicSubscriptionResponseDto.md:
     id: 525b0d6e4ae7
-    last_write_checksum: sha1:dc0cab7f37248337d508b4e6205cb8339c0eb338
-    pristine_git_object: 034af931e4b67f25ba90fa1dbe52ee54a1c83ca7
+    last_write_checksum: sha1:648943baf9eb8df450ea3c337d36095f287976b2
+    pristine_git_object: 48848b6834d480b0f4e906938abf8d5861574ec4
   docs/models/components/TraceResponseDto.md:
     id: 6211f0de4871
     last_write_checksum: sha1:afe2d533d368b0cf06c36e3c9012cfe01a618751
@@ -3200,14 +3144,6 @@ trackedFiles:
     id: bca05a8127df
     last_write_checksum: sha1:67627ffecb226524b5b9e324aba4ee99b08e8823
     pristine_git_object: 81b197cfb23e60590ca8964fd030c9766f86a421
-  docs/models/components/WorkflowRunStepsDetailsDto.md:
-    id: d8d65e223192
-    last_write_checksum: sha1:b9009124aa750a311b892387ed2c871cc44d6e7b
-    pristine_git_object: d127c50d4b93f50bdce77a9849775c8d58bdc712
-  docs/models/components/WorkflowRunStepsDetailsDtoStatus.md:
-    id: 09d8327e409e
-    last_write_checksum: sha1:8cf80315c99414aec5428b355f7aeb10053b42c5
-    pristine_git_object: 6a25da0f1a9c480d3e6fc7e0a8ef082f44af45c0
   docs/models/components/WorkflowStatusEnum.md:
     id: 71823c3f4bad
     last_write_checksum: sha1:9cefc1a086d33b7ac0199c9ef00b8bcf276af572
@@ -3226,8 +3162,8 @@ trackedFiles:
     pristine_git_object: d82bf7be333e8852a186a55d733e7687d42005ca
   docs/models/errors/SubscriberResponseDtoException.md:
     id: dd41c9f751a4
-    last_write_checksum: sha1:9c4c4b7f2af9a8248e2dc4a2739ff656016bed59
-    pristine_git_object: 2367a81e64bc7a94845785cffb011b23f37957b9
+    last_write_checksum: sha1:bb4b3789bb636eb0df6758da426a1e9956ba8d55
+    pristine_git_object: d8ca6389b93e9b9b1354e8e1d5a68d5bc5bb8cca
   docs/models/errors/TopicResponseDtoException.md:
     id: 20b60ad2b900
     last_write_checksum: sha1:7fa380f69ed81d8e67812138edb209efbd9e9c83
@@ -3252,26 +3188,6 @@ trackedFiles:
     id: 731118de4501
     last_write_checksum: sha1:ab68dda4524309f9f4f78c48a7f472f19376c549
     pristine_git_object: aaef1fab9b87393078cfb4cd560318a47181fbb5
-  docs/models/operations/ActivityControllerGetWorkflowRunRequest.md:
-    id: f53f6363a6c5
-    last_write_checksum: sha1:f075303dd5b0f4c916b55d49aa697aca054913d6
-    pristine_git_object: f7c534662c9273d0b8b46776ef357fe4f9b502f8
-  docs/models/operations/ActivityControllerGetWorkflowRunResponse.md:
-    id: ef296b34c19c
-    last_write_checksum: sha1:4ea2de1f81348144274615082e7cf0c5b3225170
-    pristine_git_object: 337c534d5068a4ab323610d2bb0a8c6bd9274dd7
-  docs/models/operations/ActivityControllerGetWorkflowRunsRequest.md:
-    id: 90ed6cc6934f
-    last_write_checksum: sha1:ed58d0bfcd722f46b5f285abb9745888299d29c0
-    pristine_git_object: 7ea8d142c081b766fe18f32d0488fdf89e86da57
-  docs/models/operations/ActivityControllerGetWorkflowRunsResponse.md:
-    id: ec40505271bd
-    last_write_checksum: sha1:ed6017218220ee17513531b8423948f498224191
-    pristine_git_object: 969be0ada40c4b8b87984ec0e25c78efc335eeaf
-  docs/models/operations/ActivityControllerGetWorkflowRunsSeverity.md:
-    id: 925ae94e5ac0
-    last_write_checksum: sha1:34032f010d85f6c3ec7bc1cb1b84639a9c2a910d
-    pristine_git_object: bf2b893c70b2be77d0b0134d6cc4b87d01a8a9fb
   docs/models/operations/AgentIntegrationsControllerAddAgentIntegrationRequest.md:
     id: f34dbcd34008
     last_write_checksum: sha1:6a7d0a54ebcb9cba9f2207fe7c941d0d3d8ab6c1
@@ -4006,12 +3922,16 @@ trackedFiles:
     pristine_git_object: f02cf51ca165ada5f0cf074704d74778c505163e
   docs/models/operations/NotificationsControllerListNotificationsRequest.md:
     id: 4438b09efe9f
-    last_write_checksum: sha1:23b0a31d422696c75b82c1a4c56b4a9f09f5f6a5
-    pristine_git_object: 3d17466d594bd1531aec8041710be02868e1973e
+    last_write_checksum: sha1:4d591027f98a44f9a6a73f6160e825c4e3e3d699
+    pristine_git_object: 61e66efc616a8385b991eab7c34eea54f85d6a24
   docs/models/operations/NotificationsControllerListNotificationsResponse.md:
     id: 2a6052198c52
     last_write_checksum: sha1:d928a2891a81e66bfb3a90f3a8a7d8dcaa211286
     pristine_git_object: 5781dfd2c820b8f1e3273df5b17008bde867d899
+  docs/models/operations/NotificationsControllerListNotificationsSeverity.md:
+    id: d83f100b3923
+    last_write_checksum: sha1:f608d99b1404c3b8320660a6ad6ab9c8124dfb53
+    pristine_git_object: 8b57a1e88e4b60e4088738237d7bc191e81c86f0
   docs/models/operations/PlatformApiControllerCallPlatformApiRequest.md:
     id: ea6c829d88bb
     last_write_checksum: sha1:ba68f7d3149049e0df84bffafbe7e881ba774463
@@ -4024,10 +3944,6 @@ trackedFiles:
     id: ec01edad99f7
     last_write_checksum: sha1:d4f6a9c586898f3389fad73c06151cb490c63960
     pristine_git_object: 8e68299967ca81d50f94ab9e63fef20babe6c9a8
-  docs/models/operations/Status.md:
-    id: 4c05b42545a0
-    last_write_checksum: sha1:92a142c4c94bf0c6852b957732b196bb35c340f1
-    pristine_git_object: de95bc84ef14da9933d2aef6d3baacf8e28e3c50
   docs/models/operations/SubscribersControllerArchiveAllNotificationsRequest.md:
     id: d78236282549
     last_write_checksum: sha1:cc5563241506a5d42d50dd6eee26840b42a33001
@@ -4618,8 +4534,8 @@ trackedFiles:
     pristine_git_object: 8766b1cecfc78b084b5349ec1582c4dda23c0561
   docs/sdks/activity/README.md:
     id: f6e8241fca80
-    last_write_checksum: sha1:98000b0bd42eb91a10527935c2bfd27660f01777
-    pristine_git_object: 389c9c16d293925540cc917fca61c71788c0d338
+    last_write_checksum: sha1:fb8f54f4cf526c41be0f97244a4ba9db306dd745
+    pristine_git_object: 1d1718a8e5573c80ab18f7c52a5a05c98518587b
   docs/sdks/activityrequests/README.md:
     id: 4dd09732513f
     last_write_checksum: sha1:94aa43c596eb290d716f06557e84b1a0b11a8322
@@ -4752,10 +4668,6 @@ trackedFiles:
     id: 0452749a3d5d
     last_write_checksum: sha1:fae7037ea510df0e3cd1ba3e9a68670e93266244
     pristine_git_object: 0c8ad7c8fb40d53fc4be1992f2917d4258b5fca0
-  docs/sdks/workflowruns/README.md:
-    id: 02a58ab05318
-    last_write_checksum: sha1:ca7aa8e96e99353c1f5224591b3725fe069078ed
-    pristine_git_object: 3520d0f06ab2ac9e9f035c6dc2bda698218f24d6
   docs/sdks/workflows/README.md:
     id: 80c76ce944c0
     last_write_checksum: sha1:d99f38530cc57fcf1363f0c09a49202ad29e4581
@@ -4770,8 +4682,8 @@ trackedFiles:
     pristine_git_object: ebaa3566af4ce4249639e5a2dd8bca0edd2979bf
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:2bd679a99771bd6a9e76cbb5ec3d29f85fa46abf
-    pristine_git_object: 9626f6031364a33ea052127f77b38105f24c2b7b
+    last_write_checksum: sha1:70e934d84ec45c38a3c347f184702eec72189ded
+    pristine_git_object: 0f8ac127c479fa06194868bc717e51869cb89591
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -4798,8 +4710,8 @@ trackedFiles:
     pristine_git_object: 4eebe5e11d781069ba4feaf79c86e1c35ecde5f4
   src/main/java/co/novu/Activity.java:
     id: f21d05d4db93
-    last_write_checksum: sha1:4c8d41bad4a2671d9161688a90408bb36ac2a3c7
-    pristine_git_object: 6326cb3eb35f445b6ec73487480e5f3c023415bb
+    last_write_checksum: sha1:e98253eefd872c26ada8046f9c8093642593de8a
+    pristine_git_object: 15869e4596770e1461f0a40704599424bd7c9756
   src/main/java/co/novu/ActivityRequests.java:
     id: 25d2047324fc
     last_write_checksum: sha1:659c5c29cd21f397eafaad705dee80dfb0427b43
@@ -4814,8 +4726,8 @@ trackedFiles:
     pristine_git_object: 5c39a199d9e6b349fff4e65aeac252a280b2b5af
   src/main/java/co/novu/AsyncActivity.java:
     id: de975d8a5803
-    last_write_checksum: sha1:ef9721aabb680b6d95d6a101ae9f852303aa10eb
-    pristine_git_object: 80aee6ef5fd53a709a30e5e345d2896b6da1c9f9
+    last_write_checksum: sha1:7f8e2d7063886b1cd135b14c51a82eecd736977f
+    pristine_git_object: 6eec0cde42777052313aa744d85f2aa882ee8d1e
   src/main/java/co/novu/AsyncActivityRequests.java:
     id: b5a1dc8b9955
     last_write_checksum: sha1:2c4f919b8729adeda21383296c447eaf0cbc73cf
@@ -4948,10 +4860,6 @@ trackedFiles:
     id: 2177400b230b
     last_write_checksum: sha1:070f46a95f5f8f96e165ed952aed52a8fe6906f8
     pristine_git_object: 531d6ba90c8a8478e4bcbae20349414bc8fe75c7
-  src/main/java/co/novu/AsyncWorkflowRuns.java:
-    id: 1826f7864e8b
-    last_write_checksum: sha1:1c0d29ac536ca7cdb33dd5a909723ebb6d53a250
-    pristine_git_object: 5cf7b164b1acbd39667ffd976c62436b09a49c72
   src/main/java/co/novu/AsyncWorkflows.java:
     id: 3b574ed44a00
     last_write_checksum: sha1:d5af5c54a497412f808cf8aea6b000fc6ee72d24
@@ -5026,8 +4934,8 @@ trackedFiles:
     pristine_git_object: a7991a9cf365ccb5ac1cfe7ad0f433e34b7ce703
   src/main/java/co/novu/SDKConfiguration.java:
     id: c8d0f1a7e696
-    last_write_checksum: sha1:1c3a57b646965db3974b79ce2eebc6564c3126e6
-    pristine_git_object: 345d305b291edd70115fb98651a72b9e7e12c4ed
+    last_write_checksum: sha1:a20528dd24456fc5bf8d2733dd9a7f54a16c15d1
+    pristine_git_object: 666fc8e2f553cdb60ae26ff16f12ba94e4622962
   src/main/java/co/novu/SecuritySource.java:
     id: 8b19fc2daaf0
     last_write_checksum: sha1:b876d0191046515ce80a9ea832f7c9b06bcfaa40
@@ -5088,10 +4996,6 @@ trackedFiles:
     id: c338d4f98598
     last_write_checksum: sha1:2bd5f9696877a08ea892d5b354452208a619e78b
     pristine_git_object: 5327d3a4703c10ccc10df96355d6f288a41a844d
-  src/main/java/co/novu/WorkflowRuns.java:
-    id: db690ccd7931
-    last_write_checksum: sha1:3b615036ba1bcded07cafdc3b14f5f3a02cb8834
-    pristine_git_object: 2b2894a0c2297e5309e05b66f088dd552e02d7fe
   src/main/java/co/novu/Workflows.java:
     id: d4015788d243
     last_write_checksum: sha1:4ee25a034904e4de5a71228e08a313996ea2b629
@@ -5122,12 +5026,12 @@ trackedFiles:
     pristine_git_object: eadff67c47d536622798631a3cd8a56c9a9ff51d
   src/main/java/co/novu/models/components/ActivityNotificationResponseDto.java:
     id: be3468e68d01
-    last_write_checksum: sha1:53b979ca5a16b83d9ef1ee46bbca49fda064973c
-    pristine_git_object: 8476aa7208f342c4cd2467febcc61e3ead10d370
+    last_write_checksum: sha1:4e94456599b2eadf1d8dc11d8831de8106847270
+    pristine_git_object: b7feed35a429add9210a790771abd61b5ff34b23
   src/main/java/co/novu/models/components/ActivityNotificationStepResponseDto.java:
     id: b71740c6d7ed
-    last_write_checksum: sha1:29684df39059e616bbc0c23a8b968a0b3e244597
-    pristine_git_object: 8a5f125c414a5b03cfbca800b0443fb662b0ac6d
+    last_write_checksum: sha1:e8ac46361d8b4a3e38a748f5b302687f6df89809
+    pristine_git_object: d677e65dcba6ad05e03920c50dffbd68a8fc528f
   src/main/java/co/novu/models/components/ActivityNotificationStepResponseDtoMetadata.java:
     id: 694c1453e418
     last_write_checksum: sha1:3966c15311a42ea1548e1e4432c6da4a795e033c
@@ -5166,8 +5070,8 @@ trackedFiles:
     pristine_git_object: 9921d884444a8cb1fe142ecfca8744a4526f240a
   src/main/java/co/novu/models/components/AgentBehaviorDto.java:
     id: 9fdb58b4bac2
-    last_write_checksum: sha1:cf1922bea2922f84f764962761b28b74edf62296
-    pristine_git_object: 6e36be29d917206ac404acae921ab808701e455f
+    last_write_checksum: sha1:aa36942d844baa0f11346dbb3d17ccca8e991ba4
+    pristine_git_object: 5f142bd9a41f44d0141014738125468b911075b4
   src/main/java/co/novu/models/components/AgentIntegrationPlatformEventsDto.java:
     id: 6b4c003ead99
     last_write_checksum: sha1:965859344dd41c0c26aeeb20c7de159a802e6743
@@ -5238,8 +5142,8 @@ trackedFiles:
     pristine_git_object: ed0d062784ae50da3c92c43a05b00df463c3352f
   src/main/java/co/novu/models/components/AuthMethod.java:
     id: aa8a51ab8d1c
-    last_write_checksum: sha1:bd4212dfdc857c43df200bca6bb8340e46bac2ca
-    pristine_git_object: 8168111ce12291f4c6af0a2970d9aebf98031e3d
+    last_write_checksum: sha1:e46a6cb431bb3c1cdfb36e64b1260ee0b7e882f5
+    pristine_git_object: e525ca9592f7682bf035c4c1b7792972dc7c10d4
   src/main/java/co/novu/models/components/AutoConfigureIntegrationResponseDto.java:
     id: 8b6577d83c48
     last_write_checksum: sha1:b81bba995e76dd6198d49c5e0f6843b126549e33
@@ -5778,8 +5682,8 @@ trackedFiles:
     pristine_git_object: bb0e467b201ab0a957c3e4407163bdf043cff250
   src/main/java/co/novu/models/components/CredentialsDto.java:
     id: a766b0749a47
-    last_write_checksum: sha1:f675f35f0c50a16121d705688e8213c8688b5f3e
-    pristine_git_object: 3b2e4f1565d9349ca43d014a4db33b34d4f112de
+    last_write_checksum: sha1:4aa80440dbacb30e9886453f39e65ab14e7314ba
+    pristine_git_object: c998ed113d8473596bc497e1bc0ecb1fc2a20d2f
   src/main/java/co/novu/models/components/CustomControlDto.java:
     id: 177f30fce4e3
     last_write_checksum: sha1:4c61c2c720fac06d1124c2a46e386679a5ff8777
@@ -6070,16 +5974,12 @@ trackedFiles:
     pristine_git_object: b80bd4f423c07cac7f8d833ddccf6e595cb48795
   src/main/java/co/novu/models/components/DomainDiagnosticIssueDto.java:
     id: e33b30cb9953
-    last_write_checksum: sha1:c9ec63f009f3f63dd8906f58a71639c011bca071
-    pristine_git_object: 0d47938838c48c45898294093961f5c2c8348110
+    last_write_checksum: sha1:965ce55409a2368d2985a63c88a69e763dd1ab70
+    pristine_git_object: ebc7605b48b5aa765fa3e6754f29875440393634
   src/main/java/co/novu/models/components/DomainDiagnosticIssueDtoCode.java:
     id: d22a2f611256
     last_write_checksum: sha1:322bce9c22df86ef19acb80a9e64a1c7533508a8
     pristine_git_object: 829fbb48d624c7fa79fea18edbe91d0358309c25
-  src/main/java/co/novu/models/components/DomainDiagnosticIssueDtoSeverity.java:
-    id: bd913b8ae746
-    last_write_checksum: sha1:162c1bf6713d49d2b1f040064c223dcfcd24d59a
-    pristine_git_object: 116694e06808e30e343223326087cf038ddc5b7c
   src/main/java/co/novu/models/components/DomainResponseDto.java:
     id: ca067b2fbc38
     last_write_checksum: sha1:1482aa76be35d5f078c8d17f9fb95a6241f42592
@@ -6418,8 +6318,8 @@ trackedFiles:
     pristine_git_object: fff71b63db9d416fe4a3317d6897345dcf008fdf
   src/main/java/co/novu/models/components/GetChannelConnectionResponseDto.java:
     id: 13cecfa4e560
-    last_write_checksum: sha1:c38e305df8f46ee75d9981f2d49a5a3957d3577f
-    pristine_git_object: 9d049191baf6d3ea6cbe3746e424cdfdbe53ae67
+    last_write_checksum: sha1:d8c009254011aee32026757dd5134b220e2b1b5c
+    pristine_git_object: 59bdb56c5f230bc10be463fceb13bc6d667c315f
   src/main/java/co/novu/models/components/GetChannelConnectionResponseDtoChannel.java:
     id: 05834078e550
     last_write_checksum: sha1:5f6d5526bfed1b5d63eb71008844ed3c44a7206f
@@ -6430,8 +6330,8 @@ trackedFiles:
     pristine_git_object: e7d57c133ecaac781e85dafea8d30dbcfa879ebc
   src/main/java/co/novu/models/components/GetChannelEndpointResponseDto.java:
     id: f8ed47c8b977
-    last_write_checksum: sha1:40acf6083157c2b8edc20dd67aab9c78cbba3e84
-    pristine_git_object: a765b9b25f9bcd3e9d26a0940e30e872b61eee64
+    last_write_checksum: sha1:a0ce84af6b9c94d423596133d34f9ec242b684a8
+    pristine_git_object: f3b760f708af1004ee164c44357e6d8f0496da1f
   src/main/java/co/novu/models/components/GetChannelEndpointResponseDtoChannel.java:
     id: c169a87d7f50
     last_write_checksum: sha1:88d8a62871e2c1e3a15f31843b6ed3ced3129c7b
@@ -6478,8 +6378,8 @@ trackedFiles:
     pristine_git_object: 477ce690aeffc3bdd91af781b2d1fd41d6414c68
   src/main/java/co/novu/models/components/GetRequestResponseDto.java:
     id: c4e9b88544ef
-    last_write_checksum: sha1:ce1b25e36f45178786d0a690addfa9544701d05f
-    pristine_git_object: ef579c05fa000da2c64da73733e52f9ef7837630
+    last_write_checksum: sha1:099ed92063482343a2e46d699e5ea96ab260d9c4
+    pristine_git_object: 867f5944d11f18063099bb0a5bab487a38c93121
   src/main/java/co/novu/models/components/GetRequestsResponseDto.java:
     id: b9fc5abfa2d8
     last_write_checksum: sha1:b8834b5c1933faeaf40a79b690d58c1026ff88cd
@@ -6496,50 +6396,6 @@ trackedFiles:
     id: a76ae4b04e9b
     last_write_checksum: sha1:99b552114444ff2ebf72de54591169f2c82976bc
     pristine_git_object: 979662bc194a5941f874acd5b4f6192c1c903ee8
-  src/main/java/co/novu/models/components/GetWorkflowRunResponseDto.java:
-    id: 7f1a2f1790a0
-    last_write_checksum: sha1:15a8aa337de12efd834c45ffb87db95520e8f200
-    pristine_git_object: c67ad3c79f228fc57185859a129c2823e84f814a
-  src/main/java/co/novu/models/components/GetWorkflowRunResponseDtoDeliveryLifecycleDetail.java:
-    id: 090bd230e02f
-    last_write_checksum: sha1:97bca4547c45b42dcb90023a6d7c655137a4eb82
-    pristine_git_object: b143157b0cbcfd3e24740a45307546785d96ac2d
-  src/main/java/co/novu/models/components/GetWorkflowRunResponseDtoDeliveryLifecycleStatus.java:
-    id: 39767f45dfd1
-    last_write_checksum: sha1:1334b18751f8650e8fcd001841eb44c52749fb95
-    pristine_git_object: df167c22433871bd67d0edb51b9c88d4eb4baa95
-  src/main/java/co/novu/models/components/GetWorkflowRunResponseDtoSeverity.java:
-    id: c55e06c5f394
-    last_write_checksum: sha1:e1709f4f68647e10b3f3be4f5ef73aef8182c8b9
-    pristine_git_object: d2e9413ce7f450b9b62092966a8aeb4b26fe2cb6
-  src/main/java/co/novu/models/components/GetWorkflowRunResponseDtoStatus.java:
-    id: 834df3d3853a
-    last_write_checksum: sha1:6b8714e2bb4168c7419d7b37aa8cc14cd68c0ebb
-    pristine_git_object: 9b6e3e00dd521d8db0981a52d95f172259622ee6
-  src/main/java/co/novu/models/components/GetWorkflowRunsDto.java:
-    id: bb28f897793c
-    last_write_checksum: sha1:54ac3a9a7b2409119466c9f2bb66057e8b97222a
-    pristine_git_object: c4212c0d5a6e852e9d9af7dfc6095003cf223e8e
-  src/main/java/co/novu/models/components/GetWorkflowRunsDtoDeliveryLifecycleDetail.java:
-    id: d035d0c0a61f
-    last_write_checksum: sha1:795c0754e21f2732b924e1d616ccd2f3a61db97f
-    pristine_git_object: f7f2b4b2ac5a19acd6384ab883968117dc23f105
-  src/main/java/co/novu/models/components/GetWorkflowRunsDtoDeliveryLifecycleStatus.java:
-    id: 5c21eef70e4f
-    last_write_checksum: sha1:bcb299fe49b091d1d19848c913c71b3296f8792c
-    pristine_git_object: 4f875942998ae1ae2035690cb930d8466d0024d2
-  src/main/java/co/novu/models/components/GetWorkflowRunsDtoSeverity.java:
-    id: e39c60953aac
-    last_write_checksum: sha1:618cfba462959067e0972fdaf98955f949e7cafa
-    pristine_git_object: 5112f68cb15c860f7ec70d17ab82d5095fc9bfcd
-  src/main/java/co/novu/models/components/GetWorkflowRunsDtoStatus.java:
-    id: fd613be3c3eb
-    last_write_checksum: sha1:a346c719e8b8b17e68ead2736ed6486cb20327df
-    pristine_git_object: 2910ba9f77825008d05313cceb40491a8c8e1c7f
-  src/main/java/co/novu/models/components/GetWorkflowRunsResponseDto.java:
-    id: b67be47dffa5
-    last_write_checksum: sha1:300f34243123eb1c2912f732fa57cccc37c110ca
-    pristine_git_object: 3096c06140a875a73b142eb5a518b90dabfbbb75
   src/main/java/co/novu/models/components/GrafanaOnCallIntegrationEndpointDto.java:
     id: 13c8a0b46a38
     last_write_checksum: sha1:2ce796f53d46d4b09ca88b3d9edf71f81a4e52da
@@ -6670,8 +6526,8 @@ trackedFiles:
     pristine_git_object: d02356fcba08ebd255aaf653763aae30e3fa708b
   src/main/java/co/novu/models/components/InboxNotificationDto.java:
     id: c56ff6476f7b
-    last_write_checksum: sha1:63805f68ce3111436850c47e676339942c1f6704
-    pristine_git_object: 1f920c09815a33e2dd8322c594e5c066bd98ef10
+    last_write_checksum: sha1:2d340de513b14435decc92005a83bb8ebe16df62
+    pristine_git_object: 57d0e4d24200f34264420571428bed83ff60bccd
   src/main/java/co/novu/models/components/InboxSubscriberResponseDto.java:
     id: 0ff54a374943
     last_write_checksum: sha1:93b7e23a624952e3e14466e8a86cecf99ed71c59
@@ -6686,8 +6542,8 @@ trackedFiles:
     pristine_git_object: 9812e1176eb4928f4652fff4dd038e0f0bcacddb
   src/main/java/co/novu/models/components/IntegrationResponseDto.java:
     id: b43d812fe7c6
-    last_write_checksum: sha1:b3d5d6422ad1dd4176ab349a509c066d4730d1f1
-    pristine_git_object: e0d1b0796c558bb90521d506b342183d2f2d4b44
+    last_write_checksum: sha1:2283282156eec911fe01d921775396e4b1e8ce22
+    pristine_git_object: 1ba852bd59a8302bedf04d04f071801466228004
   src/main/java/co/novu/models/components/IntegrationResponseDtoChannel.java:
     id: b66a446847fa
     last_write_checksum: sha1:a7efc14ba44b105c0d5d1391c8f5c1a7c0693902
@@ -6696,6 +6552,10 @@ trackedFiles:
     id: df6ab793e6cb
     last_write_checksum: sha1:9850c3776e06322b4ed94dacc25a4cd46b87c4bb
     pristine_git_object: f631db8e1e1e654e3714a2a50b8329984e031625
+  src/main/java/co/novu/models/components/IntegrationVerificationErrorDto.java:
+    id: a6fce32f272c
+    last_write_checksum: sha1:12c15bd7cd294cc1856f63768d629533df056a33
+    pristine_git_object: a33d7571fc2dab9f12a92a642b32bdc334aacedf
   src/main/java/co/novu/models/components/IssueIntegrationMobileLinkRequestDto.java:
     id: 59f75d583922
     last_write_checksum: sha1:81867efc4e1639619b52a4f8762bf668874f70b7
@@ -6902,8 +6762,8 @@ trackedFiles:
     pristine_git_object: 1ced3ab74fa640bcbb5e7f0a9fb9dc7e0b4477f5
   src/main/java/co/novu/models/components/MessageResponseDto.java:
     id: c3ef5890087f
-    last_write_checksum: sha1:20f0964551ea4198711358611d92bd461fe1c3ac
-    pristine_git_object: 25038d1a7266a0817cd4cb901833457dc01cb68c
+    last_write_checksum: sha1:dcb6dfd9450e7292a22f6023af29e56a2d5b12d5
+    pristine_git_object: bd461d37c5fdac2b81f1f3fb9de8814940ff6c74
   src/main/java/co/novu/models/components/MessageResponseDtoContent.java:
     id: d5acf7a0a131
     last_write_checksum: sha1:b31a79f07c40c5a80d76d670fc2522aa19529abc
@@ -6992,14 +6852,10 @@ trackedFiles:
     id: 4fa3bf481a1e
     last_write_checksum: sha1:11406cc0c245adbbe512abae8906a3292b21cf3a
     pristine_git_object: 224e7b37ec034dbf4b3ca4d942aa6a5356e68cca
-  src/main/java/co/novu/models/components/Next.java:
-    id: 1039332e2d32
-    last_write_checksum: sha1:05060906ee2a830b318ab9550ead32c129e9f7c8
-    pristine_git_object: 4b6f0033734df53d5a9d0dd649476b5eb9b4826b
   src/main/java/co/novu/models/components/NotificationFeedItemDto.java:
     id: acb7c285ac69
-    last_write_checksum: sha1:d5b3b64e091335295f79b4ba5926477176cb6fff
-    pristine_git_object: 47fbf49771060fc0777104ee3cfbd5a7f105bc27
+    last_write_checksum: sha1:af42e95f4c7be5ce59d6bfdbab2c8cf0829aaf49
+    pristine_git_object: 62aee60111658027403105764d73e71095b9fc5b
   src/main/java/co/novu/models/components/NotificationFeedItemDtoStatus.java:
     id: 6073fda4e43a
     last_write_checksum: sha1:87be278c5a8db5b557137c9d854d7fbd9fcd7b70
@@ -7220,10 +7076,6 @@ trackedFiles:
     id: 0b4aa4c6305a
     last_write_checksum: sha1:4cd3c6e53d3bc90f8d5e1e4c987bd1996cf4cfe0
     pristine_git_object: c2cbf7799026159fc751867cb5e42b54ef59387b
-  src/main/java/co/novu/models/components/Previous.java:
-    id: ad06574eaf98
-    last_write_checksum: sha1:78b229571a2bdc64d784260de8cf7a3b2b3df23c
-    pristine_git_object: 4dbbe4322685b4d0d2b3a860d2da9178c8c1b108
   src/main/java/co/novu/models/components/ProvidersIdEnum.java:
     id: c041089a54bd
     last_write_checksum: sha1:8551f4a668eebafc348889bd3b203de4a2f7e6c0
@@ -7272,10 +7124,6 @@ trackedFiles:
     id: 36da4986872d
     last_write_checksum: sha1:8e84e2824976ba94b5d8c6a869430436ac4f4506
     pristine_git_object: bf77db8896bf52a33dedc9856c1068b18e080073
-  src/main/java/co/novu/models/components/Raw.java:
-    id: 9ff501d4fce1
-    last_write_checksum: sha1:e7ab9c5e5b3192857c9efc780d49b2c4bcfcf3c8
-    pristine_git_object: 6285f4e11284bc62cdd16ead7b9f9ff411267339
   src/main/java/co/novu/models/components/RawData.java:
     id: c28aada68b16
     last_write_checksum: sha1:4773f48cb4a8b1a555b5f7a9cc0f5a46615ac3ff
@@ -7284,6 +7132,14 @@ trackedFiles:
     id: d64da976b6e4
     last_write_checksum: sha1:4a74039c8c4eee21943a4adfca4ded05c08b27f7
     pristine_git_object: 7675b227520f42054c043f54ea709c6824a72230
+  src/main/java/co/novu/models/components/RedactionFilteredFieldDto.java:
+    id: 457e8f0a3f2a
+    last_write_checksum: sha1:78b5fb4cd0956c0164f258fed41a60960e49510e
+    pristine_git_object: 67965a9a46699348fb46485d887dc97e6c09e079
+  src/main/java/co/novu/models/components/RedactionNoteDto.java:
+    id: 8e74db467aaa
+    last_write_checksum: sha1:bd51e7987f962f986e73ee72f85a0e83ddc28f7e
+    pristine_git_object: 3dc70ed9bfab3296de1143780622667443d6cd01
   src/main/java/co/novu/models/components/RedirectDto.java:
     id: 7914b3e6bff4
     last_write_checksum: sha1:b5f91c080474baab378050afdd23cf31535b57fe
@@ -7306,8 +7162,8 @@ trackedFiles:
     pristine_git_object: 15868b639ac606a3304666569ce58d3b9cef350f
   src/main/java/co/novu/models/components/RequestLogResponseDto.java:
     id: 7030fadd654a
-    last_write_checksum: sha1:f9f065658b87fd8d53cb4e4728bb182dd83dba9f
-    pristine_git_object: 457473608a9e4dec8c29a3638d0b210a23f7d063
+    last_write_checksum: sha1:cad0008f356a233725063dca23311c8d7d068425
+    pristine_git_object: ece2b0b43597b6f43d584f13ebbcaa258a93ad40
   src/main/java/co/novu/models/components/ResolveDto.java:
     id: 55b168aa8e30
     last_write_checksum: sha1:e57cc93bfa4482ba2bb04c45d067c19da7a0978a
@@ -7388,6 +7244,10 @@ trackedFiles:
     id: bfa30f6d87a2
     last_write_checksum: sha1:76ca6b6e3f74f71031934365d560672460e34d44
     pristine_git_object: 19817d0ea3fcb5c22ed26e7127db01565e8fae33
+  src/main/java/co/novu/models/components/Severity.java:
+    id: 60462776cb38
+    last_write_checksum: sha1:2fa21c4370ad621527bed8860e984cf0697c2f45
+    pristine_git_object: 8d1517050a5144498964b6989fcb7129177634c1
   src/main/java/co/novu/models/components/SeverityLevelEnum.java:
     id: ca5bb3c93342
     last_write_checksum: sha1:103f5daeb0fa1a104fbcfe650405b8e905f9ec94
@@ -7452,10 +7312,6 @@ trackedFiles:
     id: 20f89cd5a04f
     last_write_checksum: sha1:cd3af967655296b702d131e43c95ce163b3a10d1
     pristine_git_object: 92ea40d4f9e1d461eb4ac2d8f4adedfa27e18053
-  src/main/java/co/novu/models/components/StepExecutionDetailDto.java:
-    id: 04a4526edbf4
-    last_write_checksum: sha1:168490f925f46ed331f84d82aed4c303429052ac
-    pristine_git_object: e6f8bc9926d52c2a3f5263323bd150e3caf31191
   src/main/java/co/novu/models/components/StepFilterDto.java:
     id: 3a39c7123243
     last_write_checksum: sha1:48e9ceae62c5ef2ea3cb321cf29e7dcb491e6a3b
@@ -7480,14 +7336,6 @@ trackedFiles:
     id: 03127bad6caf
     last_write_checksum: sha1:8725e1cebfcc03361baae4d0d6fca885c2c1f943
     pristine_git_object: f6073e90e902a9b2968d125e34c66cb6c860a2f2
-  src/main/java/co/novu/models/components/StepRunDto.java:
-    id: 1256b65410ee
-    last_write_checksum: sha1:659a6f66aa22caebb4aa62896817068c8e0fbd06
-    pristine_git_object: c1327bf53e4cb21912e7c66e25ca3d82ded569eb
-  src/main/java/co/novu/models/components/StepRunDtoStatus.java:
-    id: 1015feee0bff
-    last_write_checksum: sha1:0d34132fe6faf0177c4691ac1fed5cad850ed5b0
-    pristine_git_object: 65ce3d26d05f99f9695ea8fee0ee4bccc651604c
   src/main/java/co/novu/models/components/StepTypeEnum.java:
     id: ce207dd1f2e5
     last_write_checksum: sha1:7c3aa4e115130c8d1d2085794a38257e646e6b42
@@ -7542,8 +7390,8 @@ trackedFiles:
     pristine_git_object: 2b73b70db90c4ec82ec6b0fe551b2fb0e7055fde
   src/main/java/co/novu/models/components/SubscriberResponseDto.java:
     id: 17921940b5db
-    last_write_checksum: sha1:3e82475ea3d8404f9691c5d472225e21c24a9a25
-    pristine_git_object: c058122b741ad1248bc362e5035fe55b7c4ef6d7
+    last_write_checksum: sha1:e9c3ad3f0efea7c606812a5d71f94677b8dba58f
+    pristine_git_object: 3c9eff82b3a093d63b77648639d157bde8899685
   src/main/java/co/novu/models/components/SubscriberResponseDtoOptional.java:
     id: 7e12d6efa328
     last_write_checksum: sha1:07f675bc1efe387b29898d52767dcd8ffaa8c312
@@ -7566,8 +7414,8 @@ trackedFiles:
     pristine_git_object: 7eb4d4e424e8d6b8acf25a7741bfebd62b022482
   src/main/java/co/novu/models/components/SubscriptionDto.java:
     id: 0ef3116e0a0f
-    last_write_checksum: sha1:5f6c3cc9993487f1bddb7408930006f099f52dc8
-    pristine_git_object: aa331273d413c170f5b8b3deafe3ee7fd6a2631a
+    last_write_checksum: sha1:b92e498547a9475f44034f142eb20166a62f52cf
+    pristine_git_object: b14dce9b10df1a0d8f7c44d9e37db6f9fa38e84c
   src/main/java/co/novu/models/components/SubscriptionDtoSubscriber.java:
     id: 7f645e1b4ee7
     last_write_checksum: sha1:5ed96a4d1a60c9918890e5eb56ab95778ab00e22
@@ -7586,8 +7434,8 @@ trackedFiles:
     pristine_git_object: 5805cb47bd1c9eb72ea8d97ff59c41a8d40439f8
   src/main/java/co/novu/models/components/SubscriptionResponseDto.java:
     id: 5fb3ebedc908
-    last_write_checksum: sha1:0285043e83dda690bebb82ae940c35791f78e330
-    pristine_git_object: ea8b0df0bc0aafbca7ae70501c43559c3491e9c0
+    last_write_checksum: sha1:8f31efc63d94417ac4812cb1f6b0234e83ebfa76
+    pristine_git_object: 3b64aeead9baf2a1933eafce388c69d5fabbb783
   src/main/java/co/novu/models/components/SubscriptionResponseDtoSubscriber.java:
     id: 96fcd5416e9d
     last_write_checksum: sha1:20e8563b77c350518544ca59238d6701dd5b922d
@@ -7806,8 +7654,8 @@ trackedFiles:
     pristine_git_object: abd996c533f3af0315ebe0b83c361a53619846aa
   src/main/java/co/novu/models/components/TopicSubscriptionResponseDto.java:
     id: f17f6b142c87
-    last_write_checksum: sha1:8c9b502d166ddc6fbd71cd76c620f017ac0b64c8
-    pristine_git_object: 85903dcb6e303f9ce123de0db6b18b5ef10c9779
+    last_write_checksum: sha1:32bf6330b97506f7a45e55a20137113580d908be
+    pristine_git_object: d06e6336b82bce7f4a554e74fe480244e0510402
   src/main/java/co/novu/models/components/TraceResponseDto.java:
     id: 7191a03e8bb8
     last_write_checksum: sha1:2b049c896ec8da4ef44dd33fa8cc374e01a249f1
@@ -8276,14 +8124,6 @@ trackedFiles:
     id: e5354ccf2684
     last_write_checksum: sha1:2c85035f867a6adba5eca270c66766ed74c95ed5
     pristine_git_object: f89c33e5b976cb18cd5e7874e2733de5864cd6f8
-  src/main/java/co/novu/models/components/WorkflowRunStepsDetailsDto.java:
-    id: 8a7ad30766cf
-    last_write_checksum: sha1:3e54020722d1478f6bd4a5f3c46f8a8a3ed9ae39
-    pristine_git_object: 86b7bc3cf59a07c44e2f3b40a8628ad31d9c4151
-  src/main/java/co/novu/models/components/WorkflowRunStepsDetailsDtoStatus.java:
-    id: 4ddaa6864801
-    last_write_checksum: sha1:33d0c6c85f8ca08b25105c2d6cfe29e7cc37116e
-    pristine_git_object: 2788d151d2546e6db6c77598ce5ae95ee25bfcd2
   src/main/java/co/novu/models/components/WorkflowStatusEnum.java:
     id: ece704587f6e
     last_write_checksum: sha1:00f0885d686be19d14aab87a15a6753099b90e96
@@ -8318,8 +8158,8 @@ trackedFiles:
     pristine_git_object: b50d2304f20d958b60f3984a3f50abb3eb894024
   src/main/java/co/novu/models/errors/SubscriberResponseDtoException.java:
     id: c573a84878fd
-    last_write_checksum: sha1:d6283d77497b173e4f209624e011a17999130fde
-    pristine_git_object: 3e35c14ae2c70b9b935d74f88539a2e45df59251
+    last_write_checksum: sha1:f05fd0c7681f4d6af34802777d1dcb5c59e9bd08
+    pristine_git_object: 303d06b0d9bd95313c106e56de530ec4ee3ef211
   src/main/java/co/novu/models/errors/TopicResponseDtoException.java:
     id: c63538408af1
     last_write_checksum: sha1:1265ba6c2b1ea1479d3b16ac0bdb135eca7ab717
@@ -8352,34 +8192,6 @@ trackedFiles:
     id: 79d8591a77e0
     last_write_checksum: sha1:0f41cb742d39bf2e9c51d9b67a0d90e7669333cb
     pristine_git_object: d455c5db45b2f061bba523a800f0bb4a19624c9c
-  src/main/java/co/novu/models/operations/ActivityControllerGetWorkflowRunRequest.java:
-    id: 0a4791d9ba3a
-    last_write_checksum: sha1:d77310ffa446f3b8122f77c34bf7d09392f770eb
-    pristine_git_object: 370b0a47118fc426d111c18735b885e76e66981d
-  src/main/java/co/novu/models/operations/ActivityControllerGetWorkflowRunRequestBuilder.java:
-    id: c0c8e52f95ba
-    last_write_checksum: sha1:dea96345500ab11dd93dd35191ea65ba91363ad7
-    pristine_git_object: d6d9fb50174a408de41ec2e2e5d67dd06b0f8608
-  src/main/java/co/novu/models/operations/ActivityControllerGetWorkflowRunResponse.java:
-    id: dfe866a6eace
-    last_write_checksum: sha1:0b71a40b7afc003d4e79568324f2493bf531c444
-    pristine_git_object: ce22414a258bf36a8461337b526d5c2c74070d41
-  src/main/java/co/novu/models/operations/ActivityControllerGetWorkflowRunsRequest.java:
-    id: ac619501dc40
-    last_write_checksum: sha1:9b4b96730741860212b5ea50c269e39021a17c44
-    pristine_git_object: 4a92bf7c56a2575eac20dc3019a2696ebbec7db2
-  src/main/java/co/novu/models/operations/ActivityControllerGetWorkflowRunsRequestBuilder.java:
-    id: 09822444d117
-    last_write_checksum: sha1:46f77c25ad8e99d781dd93feaadd82c346ec84ae
-    pristine_git_object: e0550e4d518aff7357c570ebc027f0da0a9c35c6
-  src/main/java/co/novu/models/operations/ActivityControllerGetWorkflowRunsResponse.java:
-    id: 23060c81b8a4
-    last_write_checksum: sha1:fa3b968087d4c6f760d9b7e5e8e93818925ac2c7
-    pristine_git_object: f986dab2fb2794b3d3be9b329688f1559ae13c0d
-  src/main/java/co/novu/models/operations/ActivityControllerGetWorkflowRunsSeverity.java:
-    id: 3ef417c5737d
-    last_write_checksum: sha1:ea224d91dc81705ae281f5d11016af458d25bdf5
-    pristine_git_object: 143aec1b9d67e4d0e46cae7d58531e936692bad6
   src/main/java/co/novu/models/operations/AgentIntegrationsControllerAddAgentIntegrationRequest.java:
     id: 7eb0c3209908
     last_write_checksum: sha1:57ce7a67449c6cead4c5071ac570c6fda3edaf94
@@ -9454,8 +9266,8 @@ trackedFiles:
     pristine_git_object: 8b96c31d54c2d2118e4b0b24e350135ae73bca2e
   src/main/java/co/novu/models/operations/NotificationsControllerListNotificationsRequest.java:
     id: 89d48adcafe5
-    last_write_checksum: sha1:fa1f8f872a6c9ad032f2d8d318e8d82887feb342
-    pristine_git_object: 73a983d043903f76ed1646fde6061916c461c2f6
+    last_write_checksum: sha1:d351fbd07077d44140d7fd84021a934a9e41c77e
+    pristine_git_object: 5cbf5a36aa837c26525c3d7730287b1eda97407b
   src/main/java/co/novu/models/operations/NotificationsControllerListNotificationsRequestBuilder.java:
     id: 737d570137c5
     last_write_checksum: sha1:b3ceaa0e2aff5cde629ffd0ea07f10b784dba484
@@ -9464,6 +9276,10 @@ trackedFiles:
     id: db0d742ed061
     last_write_checksum: sha1:8d308ebb82a0f94a2d0f22c1c91c8c21f2a50fca
     pristine_git_object: 9b76df47260ae2ae4b718aa4ff65099ad57dd52a
+  src/main/java/co/novu/models/operations/NotificationsControllerListNotificationsSeverity.java:
+    id: a6651dc86484
+    last_write_checksum: sha1:4a3210443e06e6fa75e8dce6c5887b2529a99066
+    pristine_git_object: ad59a4d050143fc24899a4c37f065ad311d0fd9c
   src/main/java/co/novu/models/operations/PlatformApiControllerCallPlatformApiRequest.java:
     id: 8d7a4ec0e6fa
     last_write_checksum: sha1:9d88910b3825d285190c7fe44042ac465cf6372e
@@ -9480,10 +9296,6 @@ trackedFiles:
     id: 471d7b26a4a4
     last_write_checksum: sha1:10735dfd2976d962a064ef060320476afe4431c8
     pristine_git_object: 7e2c3d4aecccb76bf8956b0b2d743550f1580a1d
-  src/main/java/co/novu/models/operations/Status.java:
-    id: 02ea289cc180
-    last_write_checksum: sha1:fde96e344480018f5f58318ca91f2d0bcea9f34e
-    pristine_git_object: dc945768f1a89b7b50da7253a31b7f1598a0f107
   src/main/java/co/novu/models/operations/SubscribersControllerArchiveAllNotificationsRequest.java:
     id: 9c1b3e7a8d86
     last_write_checksum: sha1:577623984a45df317ae5b521c46da89688b03950
@@ -10352,22 +10164,6 @@ trackedFiles:
     id: 46aaaf7cfe81
     last_write_checksum: sha1:5922de0d5568604d0dcfe2970eae55774ec8d873
     pristine_git_object: 0b50646a7f7ce66d1e09f10fd7dd7a65343e00ad
-  src/main/java/co/novu/models/operations/async/ActivityControllerGetWorkflowRunRequestBuilder.java:
-    id: b6fdba327e20
-    last_write_checksum: sha1:e5051527a27507a638a9c786108ae1cedff1e5bf
-    pristine_git_object: 25a83ce8ff772a8509216ad7f8d9baa71eb89ab8
-  src/main/java/co/novu/models/operations/async/ActivityControllerGetWorkflowRunResponse.java:
-    id: 3b6b0cfda6be
-    last_write_checksum: sha1:76d556a0fca4a6a3d213c04836aa57ca36438a14
-    pristine_git_object: 1a3fba77e48bd2ecb562c3d7ecd19afbf40417ce
-  src/main/java/co/novu/models/operations/async/ActivityControllerGetWorkflowRunsRequestBuilder.java:
-    id: 2b085509d631
-    last_write_checksum: sha1:b3d0def23dbf29afddaa8663f714361216916bdb
-    pristine_git_object: 01fd65e4291f55d66ceca4c3a9f3ebbb74a3f810
-  src/main/java/co/novu/models/operations/async/ActivityControllerGetWorkflowRunsResponse.java:
-    id: df326f86d16a
-    last_write_checksum: sha1:01466bac42d79c613f293677c38c4b29df580b9a
-    pristine_git_object: 53a5e2701dfd179fb0948b156a354907df7deb88
   src/main/java/co/novu/models/operations/async/AgentIntegrationsControllerAddAgentIntegrationRequestBuilder.java:
     id: bc0c71087f91
     last_write_checksum: sha1:287cb8e080c4805e50a17b7009ae0b7c24b6ee6b
@@ -11584,14 +11380,6 @@ trackedFiles:
     id: cbce0bf84ba9
     last_write_checksum: sha1:434f27a9bf10ec6f964133760305848bd80d0e04
     pristine_git_object: 076fc3c873a636a4637e0f22d9d34a10aee3e0a8
-  src/main/java/co/novu/operations/ActivityControllerGetWorkflowRun.java:
-    id: e069f4369609
-    last_write_checksum: sha1:78b8f52f15942a04e2518e32936b867a45159d1b
-    pristine_git_object: b61bffd227d7c059bda1a6a333e4736f6a8f3d82
-  src/main/java/co/novu/operations/ActivityControllerGetWorkflowRuns.java:
-    id: 09b9483e4ace
-    last_write_checksum: sha1:76854a90b97683025e8ba5e599cbe481f32d2c09
-    pristine_git_object: 433bee5256f0e593aa78f141419c6f845b99fd6f
   src/main/java/co/novu/operations/AgentIntegrationsControllerAddAgentIntegration.java:
     id: 307bd13ef1be
     last_write_checksum: sha1:956e532e97d11f4b0014a291a656493455798a25
@@ -12636,7 +12424,7 @@ examples:
           notificationId: "<id>"
       responses:
         "200":
-          application/json: {"_environmentId": "<id>", "_organizationId": "<id>", "_subscriberId": "<id>", "transactionId": "<id>", "jobs": [{"_id": "<id>", "type": "chat", "executionDetails": [{"_id": "<id>", "status": "Pending", "detail": "<value>", "isRetry": true, "isTest": true, "providerId": "slack", "source": "Internal"}], "step": {"_id": "<id>", "active": false, "filters": [{"isNegated": false, "type": "STATEMENT", "value": "OR", "children": []}], "_templateId": "<id>"}, "overrides": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "providerId": "slack", "status": "<value>"}]}
+          application/json: {"_environmentId": "<id>", "_organizationId": "<id>", "_subscriberId": "<id>", "transactionId": "<id>", "jobs": [{"_id": "<id>", "type": "chat", "executionDetails": [{"_id": "<id>", "status": "Pending", "detail": "<value>", "isRetry": true, "isTest": true, "providerId": "slack", "source": "Internal"}], "step": {"_id": "<id>", "active": false, "filters": [{"isNegated": false, "type": "STATEMENT", "value": "OR", "children": []}], "_templateId": "<id>"}, "overrides": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "providerId": "slack", "status": "<value>"}], "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -12681,7 +12469,7 @@ examples:
           requestId: "<id>"
       responses:
         "200":
-          application/json: {"request": {"id": "<id>", "createdAt": "1716034303531", "url": "https://electric-draft.net/", "urlPattern": "<value>", "method": "<value>", "statusCode": 6511.31, "path": "/tmp", "hostname": "these-numeracy.net", "apiKeyLast4": "<value>", "ip": "84.90.21.19", "userAgent": "<value>", "requestBody": "<value>", "responseBody": "<value>", "userId": "<id>", "organizationId": "<id>", "environmentId": "<id>", "authType": "<value>", "durationMs": 5645.34, "source": "http"}, "traces": [{"id": "<id>", "createdAt": "1720959356029", "eventType": "<value>", "title": "<value>", "status": "<value>", "entityType": "<value>", "entityId": "<id>", "organizationId": "<id>", "environmentId": "<id>"}]}
+          application/json: {"request": {"id": "<id>", "createdAt": "1716034303531", "url": "https://electric-draft.net/", "urlPattern": "<value>", "method": "<value>", "statusCode": 6511.31, "path": "/tmp", "hostname": "these-numeracy.net", "apiKeyLast4": "<value>", "ip": "84.90.21.19", "userAgent": "<value>", "requestBody": "<value>", "responseBody": "<value>", "userId": "<id>", "organizationId": "<id>", "environmentId": "<id>", "authType": "<value>", "durationMs": 5645.34, "source": "http", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}, "traces": [{"id": "<id>", "createdAt": "1720959356029", "eventType": "<value>", "title": "<value>", "status": "<value>", "entityType": "<value>", "entityId": "<id>", "organizationId": "<id>", "environmentId": "<id>"}], "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -12974,9 +12762,9 @@ examples:
         application/json: {"firstName": "John", "lastName": "Doe", "email": "john.doe@example.com", "phone": "+1234567890", "avatar": "https://example.com/avatar.jpg", "locale": "en-US", "timezone": "America/New_York", "subscriberId": "<id>"}
       responses:
         "201":
-          application/json: {"channels": [{"providerId": "novu-slack", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1714911393177", "updatedAt": "1735631466004"}
+          application/json: {"channels": [{"providerId": "novu-slack", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1714911393177", "updatedAt": "1735631466004", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "409":
-          application/json: {"channels": [{"providerId": "novu-slack", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": false, "createdAt": "1720423218924", "updatedAt": "1735609237574"}
+          application/json: {"channels": [{"providerId": "novu-slack", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": false, "createdAt": "1720423218924", "updatedAt": "1735609237574", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -12992,7 +12780,7 @@ examples:
           subscriberId: "<id>"
       responses:
         "200":
-          application/json: {"channels": [{"providerId": "mattermost", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1706966861276", "updatedAt": "1735666659331"}
+          application/json: {"channels": [{"providerId": "mattermost", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1706966861276", "updatedAt": "1735666659331", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13010,7 +12798,7 @@ examples:
         application/json: {"firstName": "John", "lastName": "Doe", "email": "john.doe@example.com", "phone": "+1234567890", "avatar": "https://example.com/avatar.jpg", "locale": "en-US", "timezone": "America/New_York"}
       responses:
         "200":
-          application/json: {"channels": [{"providerId": "rocket-chat", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": false, "createdAt": "1730468597075", "updatedAt": "1735680834942"}
+          application/json: {"channels": [{"providerId": "rocket-chat", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": false, "createdAt": "1730468597075", "updatedAt": "1735680834942", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13044,7 +12832,7 @@ examples:
         application/json: {"providerId": "slack", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}}
       responses:
         "200":
-          application/json: {"channels": [{"providerId": "pusher-beams", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1734450276517", "updatedAt": "1735647850570"}
+          application/json: {"channels": [{"providerId": "pusher-beams", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1734450276517", "updatedAt": "1735647850570", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13062,7 +12850,7 @@ examples:
         application/json: {"providerId": "one-signal", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}}
       responses:
         "200":
-          application/json: {"channels": [{"providerId": "push-webhook", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1723644002415", "updatedAt": "1735683720772"}
+          application/json: {"channels": [{"providerId": "push-webhook", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1723644002415", "updatedAt": "1735683720772", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13095,7 +12883,7 @@ examples:
         application/json: {"isOnline": false}
       responses:
         "200":
-          application/json: {"channels": [{"providerId": "novu-slack", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": false, "createdAt": "1731299906743", "updatedAt": "1735687676708"}
+          application/json: {"channels": [{"providerId": "novu-slack", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": false, "createdAt": "1731299906743", "updatedAt": "1735687676708", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13190,7 +12978,7 @@ examples:
         application/json: {"status": "pending"}
       responses:
         "201":
-          application/json: {"_environmentId": "<id>", "_organizationId": "<id>", "_notificationId": "<id>", "_subscriberId": "<id>", "subscriber": {"channels": [{"providerId": "novu-slack", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1721094948193", "updatedAt": "1735642049317"}, "template": {"name": "<value>", "description": "ouch imaginary merrily triumphantly ouch questionably deafening", "active": false, "draft": true, "preferenceSettings": {"email": true, "sms": false, "in_app": true, "chat": false, "push": true, "tool": true}, "critical": true, "tags": ["<value 1>"], "steps": [], "_organizationId": "<id>", "_creatorId": "<id>", "_environmentId": "<id>", "triggers": [{"type": "event", "identifier": "<value>", "variables": [{"name": "<value>"}]}], "_notificationGroupId": "<id>", "deleted": false, "deletedAt": "<value>", "deletedBy": "<value>"}, "createdAt": "1715588853108", "transactionId": "<id>", "channel": "email", "read": false, "seen": true, "cta": {}, "status": "warning", "contextKeys": ["tenant:org-123", "region:us-east-1"]}
+          application/json: {"_environmentId": "<id>", "_organizationId": "<id>", "_notificationId": "<id>", "_subscriberId": "<id>", "subscriber": {"channels": [{"providerId": "novu-slack", "credentials": {"webhookUrl": "https://example.com/webhook", "channel": "general", "deviceTokens": ["token1", "token2", "token3"], "alertUid": "12345-abcde", "title": "Critical Alert", "imageUrl": "https://example.com/image.png", "state": "resolved", "externalUrl": "https://example.com/details"}, "_integrationId": "<id>"}], "subscriberId": "<id>", "_organizationId": "<id>", "_environmentId": "<id>", "deleted": true, "createdAt": "1721094948193", "updatedAt": "1735642049317", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}, "template": {"name": "<value>", "description": "ouch imaginary merrily triumphantly ouch questionably deafening", "active": false, "draft": true, "preferenceSettings": {"email": true, "sms": false, "in_app": true, "chat": false, "push": true, "tool": true}, "critical": true, "tags": ["<value 1>"], "steps": [], "_organizationId": "<id>", "_creatorId": "<id>", "_environmentId": "<id>", "triggers": [{"type": "event", "identifier": "<value>", "variables": [{"name": "<value>"}]}], "_notificationGroupId": "<id>", "deleted": false, "deletedAt": "<value>", "deletedBy": "<value>"}, "createdAt": "1715588853108", "transactionId": "<id>", "channel": "email", "read": false, "seen": true, "cta": {}, "status": "warning", "contextKeys": ["tenant:org-123", "region:us-east-1"], "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13635,7 +13423,7 @@ examples:
         application/json: {"name": "My Subscription", "preferences": [{"condition": {"===": [{"var": "tier"}, "premium"]}, "workflowId": "workflow-123"}]}
       responses:
         "200":
-          application/json: {"_id": "64f5e95d3d7946d80d0cb679", "identifier": "tk=product-updates:si=subscriber-123", "name": "My Subscription", "topic": {"_id": "64f5e95d3d7946d80d0cb677", "key": "product-updates", "name": "Product Updates", "data": {"category": "product", "priority": 1}}, "subscriber": {"_id": "64da692e9a94fb2e6449ad07", "subscriberId": "user-123", "avatar": "https://example.com/avatar.png", "firstName": "John", "lastName": "Doe", "email": "john@example.com"}, "preferences": [{"subscriptionId": "64f5e95d3d7946d80d0cb679", "workflow": {"id": "64a1b2c3d4e5f6g7h8i9j0k1", "identifier": "welcome-email", "name": "Welcome Email Workflow", "critical": false, "tags": ["user-onboarding", "email"], "data": {}, "severity": "medium"}, "enabled": true, "condition": {"and": [{"===": [{"var": "tier"}, "premium"]}]}}], "contextKeys": ["tenant:org-a", "project:proj-123"], "createdAt": "2025-04-24T05:40:21Z", "updatedAt": "2025-04-24T05:40:21Z"}
+          application/json: {"_id": "64f5e95d3d7946d80d0cb679", "identifier": "tk=product-updates:si=subscriber-123", "name": "My Subscription", "topic": {"_id": "64f5e95d3d7946d80d0cb677", "key": "product-updates", "name": "Product Updates", "data": {"category": "product", "priority": 1}}, "subscriber": {"_id": "64da692e9a94fb2e6449ad07", "subscriberId": "user-123", "avatar": "https://example.com/avatar.png", "firstName": "John", "lastName": "Doe", "email": "john@example.com"}, "preferences": [{"subscriptionId": "64f5e95d3d7946d80d0cb679", "workflow": {"id": "64a1b2c3d4e5f6g7h8i9j0k1", "identifier": "welcome-email", "name": "Welcome Email Workflow", "critical": false, "tags": ["user-onboarding", "email"], "data": {}, "severity": "medium"}, "enabled": true, "condition": {"and": [{"===": [{"var": "tier"}, "premium"]}]}}], "contextKeys": ["tenant:org-a", "project:proj-123"], "createdAt": "2025-04-24T05:40:21Z", "updatedAt": "2025-04-24T05:40:21Z", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13842,7 +13630,7 @@ examples:
         application/json: {"identifier": "slack-prod-user123-abc4", "subscriberId": "subscriber-123", "context": {"key": "org-acme"}, "connectionMode": "shared", "integrationIdentifier": "slack-prod", "workspace": {"id": "T123456", "name": "Acme HQ", "botUserId": "U0123456789"}, "auth": {"accessToken": "Workspace access token", "refreshToken": "Workspace refresh token", "expiresAt": "2026-06-15T12:00:00.000Z", "refreshTokenExpiresAt": "2026-09-15T12:00:00.000Z"}}
       responses:
         "201":
-          application/json: {"identifier": "<value>", "channel": "sms", "providerId": "slack", "integrationIdentifier": "slack-prod", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "workspace": {"id": "T123456", "name": "Acme HQ", "botUserId": "U0123456789"}, "auth": {"accessToken": "Workspace access token", "refreshToken": "Workspace refresh token", "expiresAt": "2026-06-15T12:00:00.000Z", "refreshTokenExpiresAt": "2026-09-15T12:00:00.000Z"}, "createdAt": "1719812430207", "updatedAt": "1735628544115"}
+          application/json: {"identifier": "<value>", "channel": "sms", "providerId": "slack", "integrationIdentifier": "slack-prod", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "workspace": {"id": "T123456", "name": "Acme HQ", "botUserId": "U0123456789"}, "auth": {"accessToken": "Workspace access token", "refreshToken": "Workspace refresh token", "expiresAt": "2026-06-15T12:00:00.000Z", "refreshTokenExpiresAt": "2026-09-15T12:00:00.000Z"}, "createdAt": "1719812430207", "updatedAt": "1735628544115", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13858,7 +13646,7 @@ examples:
           identifier: "<value>"
       responses:
         "200":
-          application/json: {"identifier": "<value>", "channel": "in_app", "providerId": "slack", "integrationIdentifier": "slack-prod", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "workspace": {"id": "T123456", "name": "Acme HQ", "botUserId": "U0123456789"}, "auth": {"accessToken": "Workspace access token", "refreshToken": "Workspace refresh token", "expiresAt": "2026-06-15T12:00:00.000Z", "refreshTokenExpiresAt": "2026-09-15T12:00:00.000Z"}, "createdAt": "1734623991411", "updatedAt": "1735660461133"}
+          application/json: {"identifier": "<value>", "channel": "in_app", "providerId": "slack", "integrationIdentifier": "slack-prod", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "workspace": {"id": "T123456", "name": "Acme HQ", "botUserId": "U0123456789"}, "auth": {"accessToken": "Workspace access token", "refreshToken": "Workspace refresh token", "expiresAt": "2026-06-15T12:00:00.000Z", "refreshTokenExpiresAt": "2026-09-15T12:00:00.000Z"}, "createdAt": "1734623991411", "updatedAt": "1735660461133", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13876,7 +13664,7 @@ examples:
         application/json: {"workspace": {"id": "T123456", "name": "Acme HQ", "botUserId": "U0123456789"}, "auth": {"accessToken": "Workspace access token", "refreshToken": "Workspace refresh token", "expiresAt": "2026-06-15T12:00:00.000Z", "refreshTokenExpiresAt": "2026-09-15T12:00:00.000Z"}}
       responses:
         "200":
-          application/json: {"identifier": "<value>", "channel": "sms", "providerId": "slack", "integrationIdentifier": "slack-prod", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "workspace": {"id": "T123456", "name": "Acme HQ", "botUserId": "U0123456789"}, "auth": {"accessToken": "Workspace access token", "refreshToken": "Workspace refresh token", "expiresAt": "2026-06-15T12:00:00.000Z", "refreshTokenExpiresAt": "2026-09-15T12:00:00.000Z"}, "createdAt": "1704570816815", "updatedAt": "1735671505241"}
+          application/json: {"identifier": "<value>", "channel": "sms", "providerId": "slack", "integrationIdentifier": "slack-prod", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "workspace": {"id": "T123456", "name": "Acme HQ", "botUserId": "U0123456789"}, "auth": {"accessToken": "Workspace access token", "refreshToken": "Workspace refresh token", "expiresAt": "2026-06-15T12:00:00.000Z", "refreshTokenExpiresAt": "2026-09-15T12:00:00.000Z"}, "createdAt": "1704570816815", "updatedAt": "1735671505241", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13926,7 +13714,7 @@ examples:
         application/json: {"subscriberId": "subscriber-123", "createSubscriberIfMissing": false, "integrationIdentifier": "slack-prod", "type": "slack_channel", "endpoint": {"channelId": "C123456789"}}
       responses:
         "201":
-          application/json: {"identifier": "<value>", "channel": "sms", "providerId": "slack", "integrationIdentifier": "slack-prod", "connectionIdentifier": "slack-connection-abc123", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "type": "slack_channel", "endpoint": {"url": "https://example.com/webhook"}, "createdAt": "1726304630199", "updatedAt": "1735607272469"}
+          application/json: {"identifier": "<value>", "channel": "sms", "providerId": "slack", "integrationIdentifier": "slack-prod", "connectionIdentifier": "slack-connection-abc123", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "type": "slack_channel", "endpoint": {"url": "https://example.com/webhook"}, "createdAt": "1726304630199", "updatedAt": "1735607272469", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13942,7 +13730,7 @@ examples:
           identifier: "<value>"
       responses:
         "200":
-          application/json: {"identifier": "<value>", "channel": "push", "providerId": "slack", "integrationIdentifier": "slack-prod", "connectionIdentifier": "slack-connection-abc123", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "type": "slack_channel", "endpoint": {"userId": "U123456789"}, "createdAt": "1722487705106", "updatedAt": "1735681649641"}
+          application/json: {"identifier": "<value>", "channel": "push", "providerId": "slack", "integrationIdentifier": "slack-prod", "connectionIdentifier": "slack-connection-abc123", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "type": "slack_channel", "endpoint": {"userId": "U123456789"}, "createdAt": "1722487705106", "updatedAt": "1735681649641", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -13960,7 +13748,7 @@ examples:
         application/json: {"endpoint": {"userId": "U123456789"}}
       responses:
         "200":
-          application/json: {"identifier": "<value>", "channel": "push", "providerId": "slack", "integrationIdentifier": "slack-prod", "connectionIdentifier": "slack-connection-abc123", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "type": "slack_channel", "endpoint": {"userId": "U123456789"}, "createdAt": "1724167100763", "updatedAt": "1735656382337"}
+          application/json: {"identifier": "<value>", "channel": "push", "providerId": "slack", "integrationIdentifier": "slack-prod", "connectionIdentifier": "slack-connection-abc123", "subscriberId": "subscriber-123", "contextKeys": ["tenant:org-123", "region:us-east-1"], "type": "slack_channel", "endpoint": {"userId": "U123456789"}, "createdAt": "1724167100763", "updatedAt": "1735656382337", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -14132,7 +13920,7 @@ examples:
           actionType: "secondary"
       responses:
         "200":
-          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": true, "isSnoozed": false, "createdAt": "1720937619557", "channelType": "push", "severity": "none"}
+          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": true, "isSnoozed": false, "createdAt": "1720937619557", "channelType": "push", "severity": "none", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -14150,7 +13938,7 @@ examples:
           actionType: "primary"
       responses:
         "200":
-          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": false, "isSnoozed": true, "createdAt": "1732319296776", "channelType": "email", "severity": "medium"}
+          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": false, "isSnoozed": true, "createdAt": "1732319296776", "channelType": "email", "severity": "medium", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -14167,7 +13955,7 @@ examples:
           notificationId: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": true, "isArchived": true, "isSnoozed": true, "createdAt": "1722007690839", "channelType": "in_app", "severity": "low"}
+          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": true, "isArchived": true, "isSnoozed": true, "createdAt": "1722007690839", "channelType": "in_app", "severity": "low", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -14184,7 +13972,7 @@ examples:
           notificationId: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": true, "isSnoozed": true, "createdAt": "1730112582938", "channelType": "push", "severity": "high"}
+          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": true, "isSnoozed": true, "createdAt": "1730112582938", "channelType": "push", "severity": "high", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -14203,7 +13991,7 @@ examples:
         application/json: {"snoozeUntil": "2026-03-01T10:00:00Z"}
       responses:
         "200":
-          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": true, "isSeen": false, "isArchived": true, "isSnoozed": true, "createdAt": "1733991021454", "channelType": "chat", "severity": "medium"}
+          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": true, "isSeen": false, "isArchived": true, "isSnoozed": true, "createdAt": "1733991021454", "channelType": "chat", "severity": "medium", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": []}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -14220,7 +14008,7 @@ examples:
           notificationId: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": false, "isSnoozed": true, "createdAt": "1711880035185", "channelType": "email", "severity": "high"}
+          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": false, "isSnoozed": true, "createdAt": "1711880035185", "channelType": "email", "severity": "high", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -14237,7 +14025,7 @@ examples:
           notificationId: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": false, "isSnoozed": false, "createdAt": "1709953113134", "channelType": "sms", "severity": "low"}
+          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": false, "isSnoozed": false, "createdAt": "1709953113134", "channelType": "sms", "severity": "low", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -14254,7 +14042,7 @@ examples:
           notificationId: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": false, "isSnoozed": false, "createdAt": "1706480856288", "channelType": "chat", "severity": "low"}
+          application/json: {"id": "<id>", "transactionId": "<id>", "body": "<value>", "to": {"id": "<id>", "subscriberId": "<id>"}, "isRead": false, "isSeen": false, "isArchived": false, "isSnoozed": false, "createdAt": "1706480856288", "channelType": "chat", "severity": "low", "redaction": {"hidden": ["subscriber.email"], "wholeBlocks": ["payload"], "filtered": [{"path": "payload.otp", "word": "otp"}]}}
         "414":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
         "400":
@@ -15282,4 +15070,4 @@ examples:
         "500":
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
 examplesVersion: 1.0.2
-releaseNotes: "## Java SDK Changes:\n* `novu.activity.getWorkflowRun()`: **Added**\n* `novu.activity.requests.list()`: **Added**\n* `novu.activity.workflowRuns.list()`: **Added**\n* `novu.activityRequests.get()`: **Added**\n* `novu.agents.integrations.callPlatformApi()`: **Added**\n* `novu.environments.create()`:  `response.subscriberTokens` **Added**\n* `novu.environments.list()`:  `response.[].subscriberTokens` **Added**\n* `novu.environments.update()`:  `response.subscriberTokens` **Added**\n* `novu.subscribers.tokens.create()`:  `request.body` **Changed**\n* `novu.agents.create()`:  `response.behavior.welcomeMessage` **Added**\n* `novu.agents.list()`:  `response.data[].behavior.welcomeMessage` **Added**\n* `novu.agents.retrieve()`:  `response.behavior.welcomeMessage` **Added**\n* `novu.agents.update()`: \n  *  `request.body.behavior.welcomeMessage` **Added**\n  *  `response.behavior.welcomeMessage` **Added**\n* `novu.agents.updateBridge()`:  `response.behavior.welcomeMessage` **Added**\n* `novu.agents.integrations.create()`:  `response.platformEvents` **Added**\n* `novu.agents.integrations.list()`:  `response.data[].platformEvents` **Added**\n* `novu.agents.integrations.update()`: \n  *  `request.body` **Changed**\n  *  `response.platformEvents` **Added**\n* `novu.integrations.autoConfigure()`:  `response.webhookUrl` **Added**\n"
+releaseNotes: "## Java SDK Changes:\n* `novu.integrations.list()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `novu.notifications.list()`: \n  *  `request.severity` **Changed** (Breaking ⚠️)\n  *  `response.data[]` **Changed**\n* `novu.integrations.listActive()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `novu.integrations.setPrimary()`:  `response` **Changed** (Breaking ⚠️)\n* `novu.integrations.delete()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `novu.integrations.update()`: \n  *  `request.body.credentials.authMethod.enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `novu.integrations.create()`: \n  *  `request.body.credentials.authMethod.enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `novu.subscribers.notifications.archive()`:  `response.redaction` **Added**\n* `novu.channelConnections.create()`:  `response.redaction` **Added**\n* `novu.subscribers.notifications.completeAction()`:  `response.redaction` **Added**\n* `novu.subscribers.notifications.revertAction()`:  `response.redaction` **Added**\n* `novu.activity.getWorkflowRun()`: **Removed** (Breaking ⚠️)\n* `novu.subscribers.notifications.markAsRead()`:  `response.redaction` **Added**\n* `novu.subscribers.notifications.snooze()`:  `response.redaction` **Added**\n* `novu.subscribers.notifications.unarchive()`:  `response.redaction` **Added**\n* `novu.subscribers.notifications.markAsUnread()`:  `response.redaction` **Added**\n* `novu.subscribers.notifications.unsnooze()`:  `response.redaction` **Added**\n* `novu.subscribers.credentials.upsert()`:  `response.redaction` **Added**\n* `novu.subscribers.messages.updateActionStatus()`:  `response` **Changed**\n* `novu.subscribersTopics.listSubscriptions()`:  `response.data[].redaction` **Added**\n* `novu.topics.createSubscription()`:  `response.data[].redaction` **Added**\n* `novu.topics.subscriptions.list()`:  `response.data[].redaction` **Added**\n* `novu.topics.subscriptions.delete()`:  `response.data[].redaction` **Added**\n* `novu.topics.subscriptions.update()`:  `response.redaction` **Added**\n* `novu.activityRequests.get()`:  `response` **Changed**\n* `novu.channelConnections.list()`:  `response.data[].redaction` **Added**\n* `novu.subscribers.notifications.list()`:  `response.data[].redaction` **Added**\n* `novu.channelConnections.retrieve()`:  `response.redaction` **Added**\n* `novu.channelConnections.update()`:  `response.redaction` **Added**\n* `novu.channelEndpoints.list()`:  `response.data[].redaction` **Added**\n* `novu.channelEndpoints.create()`:  `response.redaction` **Added**\n* `novu.channelEndpoints.get()`:  `response.redaction` **Added**\n* `novu.channelEndpoints.update()`:  `response.redaction` **Added**\n* `novu.subscribers.updateCredentials()`:  `response.redaction` **Added**\n* `novu.subscribers.update()`:  `response.redaction` **Added**\n* `novu.subscribers.get()`:  `response.redaction` **Added**\n* `novu.subscribers.create()`: \n  *  `response.redaction` **Added**\n  *  `error.redaction` **Added**\n* `novu.subscribers.search()`:  `response.data[].redaction` **Added**\n* `novu.activity.requests.list()`:  `response.data[].redaction` **Added**\n* `novu.messages.list()`:  `response.data[]` **Changed**\n* `novu.activity.workflowRuns.list()`: **Removed** (Breaking ⚠️)\n* `novu.notifications.get()`:  `response` **Changed**\n* `novu.subscribersMessages.markAllAs()`:  `response.[]` **Changed**\n* `novu.subscribersNotifications.getFeed()`:  `response.data[].redaction` **Added**\n* `novu.subscribersProperties.updateOnlineStatus()`:  `response.redaction` **Added**\n"

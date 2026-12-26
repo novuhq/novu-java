@@ -207,6 +207,13 @@ public class NotificationFeedItemDto {
     @JsonProperty("tags")
     private JsonNullable<List<String>> tags;
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public NotificationFeedItemDto(
             @JsonProperty("_id") @Nonnull String id,
@@ -237,7 +244,8 @@ public class NotificationFeedItemDto {
             @JsonProperty("payload") @Nullable Map<String, Object> payload,
             @JsonProperty("data") @Nullable JsonNullable<Map<String, Object>> data,
             @JsonProperty("overrides") @Nullable Map<String, Object> overrides,
-            @JsonProperty("tags") @Nullable JsonNullable<List<String>> tags) {
+            @JsonProperty("tags") @Nullable JsonNullable<List<String>> tags,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.id = Optional.ofNullable(id)
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
         this.templateId = Optional.ofNullable(templateId)
@@ -288,6 +296,7 @@ public class NotificationFeedItemDto {
         this.overrides = overrides;
         this.tags = Optional.ofNullable(tags)
             .orElse(JsonNullable.undefined());
+        this.redaction = redaction;
     }
     
     public NotificationFeedItemDto(
@@ -315,7 +324,7 @@ public class NotificationFeedItemDto {
             channel, read, seen,
             archived, null, cta,
             status, null, null,
-            null, null);
+            null, null, null);
     }
 
     /**
@@ -516,6 +525,13 @@ public class NotificationFeedItemDto {
      */
     public JsonNullable<List<String>> tags() {
         return this.tags;
+    }
+
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -781,6 +797,15 @@ public class NotificationFeedItemDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public NotificationFeedItemDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -819,7 +844,8 @@ public class NotificationFeedItemDto {
             Utils.enhancedDeepEquals(this.payload, other.payload) &&
             Utils.enhancedDeepEquals(this.data, other.data) &&
             Utils.enhancedDeepEquals(this.overrides, other.overrides) &&
-            Utils.enhancedDeepEquals(this.tags, other.tags);
+            Utils.enhancedDeepEquals(this.tags, other.tags) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
@@ -834,7 +860,7 @@ public class NotificationFeedItemDto {
             channel, read, seen,
             archived, deviceTokens, cta,
             status, payload, data,
-            overrides, tags);
+            overrides, tags, redaction);
     }
     
     @Override
@@ -868,7 +894,8 @@ public class NotificationFeedItemDto {
                 "payload", payload,
                 "data", data,
                 "overrides", overrides,
-                "tags", tags);
+                "tags", tags,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -931,6 +958,8 @@ public class NotificationFeedItemDto {
         private Map<String, Object> overrides;
 
         private JsonNullable<List<String>> tags;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -1165,6 +1194,14 @@ public class NotificationFeedItemDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public NotificationFeedItemDto build() {
             return new NotificationFeedItemDto(
                 id, templateId, environmentId,
@@ -1176,7 +1213,7 @@ public class NotificationFeedItemDto {
                 channel, read, seen,
                 archived, deviceTokens, cta,
                 status, payload, data,
-                overrides, tags);
+                overrides, tags, redaction);
         }
 
     }

@@ -18,36 +18,36 @@ import java.util.Optional;
  * without runtime errors. Instances are immutable singletons with reference equality.
  * Use {@code asEnum()} for switch expressions.
  */
-public class DomainDiagnosticIssueDtoSeverity {
+public class Severity {
 
-    public static final DomainDiagnosticIssueDtoSeverity WARN = new DomainDiagnosticIssueDtoSeverity("warn");
-    public static final DomainDiagnosticIssueDtoSeverity ERROR = new DomainDiagnosticIssueDtoSeverity("error");
+    public static final Severity WARN = new Severity("warn");
+    public static final Severity ERROR = new Severity("error");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
     // careful). Keep this field lower case to avoid clashing with
     // generated member names which will always be upper cased (Java
     // convention)
-    private static final Map<String, DomainDiagnosticIssueDtoSeverity> values = createValuesMap();
-    private static final Map<String, DomainDiagnosticIssueDtoSeverityEnum> enums = createEnumsMap();
+    private static final Map<String, Severity> values = createValuesMap();
+    private static final Map<String, SeverityEnum> enums = createEnumsMap();
 
     private final String value;
 
-    private DomainDiagnosticIssueDtoSeverity(String value) {
+    private Severity(String value) {
         this.value = value;
     }
 
     /**
-     * Returns a DomainDiagnosticIssueDtoSeverity with the given value. For a specific value the 
+     * Returns a Severity with the given value. For a specific value the 
      * returned object will always be a singleton so reference equality 
      * is satisfied when the values are the same.
      * 
-     * @param value value to be wrapped as DomainDiagnosticIssueDtoSeverity
+     * @param value value to be wrapped as Severity
      */ 
     @JsonCreator
-    public static DomainDiagnosticIssueDtoSeverity of(String value) {
-        synchronized (DomainDiagnosticIssueDtoSeverity.class) {
-            return values.computeIfAbsent(value, v -> new DomainDiagnosticIssueDtoSeverity(v));
+    public static Severity of(String value) {
+        synchronized (Severity.class) {
+            return values.computeIfAbsent(value, v -> new Severity(v));
         }
     }
 
@@ -56,7 +56,7 @@ public class DomainDiagnosticIssueDtoSeverity {
         return value;
     }
 
-    public Optional<DomainDiagnosticIssueDtoSeverityEnum> asEnum() {
+    public Optional<SeverityEnum> asEnum() {
         return Optional.ofNullable(enums.getOrDefault(value, null));
     }
 
@@ -77,45 +77,45 @@ public class DomainDiagnosticIssueDtoSeverity {
             return false;
         if (getClass() != obj.getClass())
             return false;
-        DomainDiagnosticIssueDtoSeverity other = (DomainDiagnosticIssueDtoSeverity) obj;
+        Severity other = (Severity) obj;
         return Objects.equals(value, other.value);
     }
 
     @Override
     public String toString() {
-        return "DomainDiagnosticIssueDtoSeverity [value=" + value + "]";
+        return "Severity [value=" + value + "]";
     }
 
     // return an array just like an enum
-    public static DomainDiagnosticIssueDtoSeverity[] values() {
-        synchronized (DomainDiagnosticIssueDtoSeverity.class) {
-            return values.values().toArray(new DomainDiagnosticIssueDtoSeverity[] {});
+    public static Severity[] values() {
+        synchronized (Severity.class) {
+            return values.values().toArray(new Severity[] {});
         }
     }
 
-    private static final Map<String, DomainDiagnosticIssueDtoSeverity> createValuesMap() {
-        Map<String, DomainDiagnosticIssueDtoSeverity> map = new LinkedHashMap<>();
+    private static final Map<String, Severity> createValuesMap() {
+        Map<String, Severity> map = new LinkedHashMap<>();
         map.put("warn", WARN);
         map.put("error", ERROR);
         return map;
     }
 
-    private static final Map<String, DomainDiagnosticIssueDtoSeverityEnum> createEnumsMap() {
-        Map<String, DomainDiagnosticIssueDtoSeverityEnum> map = new HashMap<>();
-        map.put("warn", DomainDiagnosticIssueDtoSeverityEnum.WARN);
-        map.put("error", DomainDiagnosticIssueDtoSeverityEnum.ERROR);
+    private static final Map<String, SeverityEnum> createEnumsMap() {
+        Map<String, SeverityEnum> map = new HashMap<>();
+        map.put("warn", SeverityEnum.WARN);
+        map.put("error", SeverityEnum.ERROR);
         return map;
     }
     
     
-    public enum DomainDiagnosticIssueDtoSeverityEnum {
+    public enum SeverityEnum {
 
         WARN("warn"),
         ERROR("error"),;
 
         private final String value;
 
-        private DomainDiagnosticIssueDtoSeverityEnum(String value) {
+        private SeverityEnum(String value) {
             this.value = value;
         }
 

@@ -78,6 +78,13 @@ public class GetChannelConnectionResponseDto {
     @JsonProperty("updatedAt")
     private String updatedAt;
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public GetChannelConnectionResponseDto(
             @JsonProperty("identifier") @Nonnull String identifier,
@@ -89,7 +96,8 @@ public class GetChannelConnectionResponseDto {
             @JsonProperty("workspace") @Nonnull WorkspaceDto workspace,
             @JsonProperty("auth") @Nonnull AuthDto auth,
             @JsonProperty("createdAt") @Nonnull String createdAt,
-            @JsonProperty("updatedAt") @Nonnull String updatedAt) {
+            @JsonProperty("updatedAt") @Nonnull String updatedAt,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.identifier = Optional.ofNullable(identifier)
             .orElseThrow(() -> new IllegalArgumentException("identifier cannot be null"));
         this.channel = JsonNullable.of(channel);
@@ -106,6 +114,7 @@ public class GetChannelConnectionResponseDto {
             .orElseThrow(() -> new IllegalArgumentException("createdAt cannot be null"));
         this.updatedAt = Optional.ofNullable(updatedAt)
             .orElseThrow(() -> new IllegalArgumentException("updatedAt cannot be null"));
+        this.redaction = redaction;
     }
     
     public GetChannelConnectionResponseDto(
@@ -118,7 +127,7 @@ public class GetChannelConnectionResponseDto {
         this(identifier, null, null,
             null, null, contextKeys,
             workspace, auth, createdAt,
-            updatedAt);
+            updatedAt, null);
     }
 
     /**
@@ -183,6 +192,13 @@ public class GetChannelConnectionResponseDto {
      */
     public String updatedAt() {
         return this.updatedAt;
+    }
+
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -274,6 +290,15 @@ public class GetChannelConnectionResponseDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public GetChannelConnectionResponseDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -293,7 +318,8 @@ public class GetChannelConnectionResponseDto {
             Utils.enhancedDeepEquals(this.workspace, other.workspace) &&
             Utils.enhancedDeepEquals(this.auth, other.auth) &&
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
-            Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt);
+            Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
@@ -302,7 +328,7 @@ public class GetChannelConnectionResponseDto {
             identifier, channel, providerId,
             integrationIdentifier, subscriberId, contextKeys,
             workspace, auth, createdAt,
-            updatedAt);
+            updatedAt, redaction);
     }
     
     @Override
@@ -317,7 +343,8 @@ public class GetChannelConnectionResponseDto {
                 "workspace", workspace,
                 "auth", auth,
                 "createdAt", createdAt,
-                "updatedAt", updatedAt);
+                "updatedAt", updatedAt,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -342,6 +369,8 @@ public class GetChannelConnectionResponseDto {
         private String createdAt;
 
         private String updatedAt;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -421,12 +450,20 @@ public class GetChannelConnectionResponseDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public GetChannelConnectionResponseDto build() {
             return new GetChannelConnectionResponseDto(
                 identifier, channel, providerId,
                 integrationIdentifier, subscriberId, contextKeys,
                 workspace, auth, createdAt,
-                updatedAt);
+                updatedAt, redaction);
         }
 
     }
