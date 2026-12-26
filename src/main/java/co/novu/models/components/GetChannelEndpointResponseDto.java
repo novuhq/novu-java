@@ -89,6 +89,13 @@ public class GetChannelEndpointResponseDto {
     @JsonProperty("updatedAt")
     private String updatedAt;
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public GetChannelEndpointResponseDto(
             @JsonProperty("identifier") @Nonnull String identifier,
@@ -101,7 +108,8 @@ public class GetChannelEndpointResponseDto {
             @JsonProperty("type") @Nonnull GetChannelEndpointResponseDtoType type,
             @JsonProperty("endpoint") @Nonnull GetChannelEndpointResponseDtoEndpoint endpoint,
             @JsonProperty("createdAt") @Nonnull String createdAt,
-            @JsonProperty("updatedAt") @Nonnull String updatedAt) {
+            @JsonProperty("updatedAt") @Nonnull String updatedAt,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.identifier = Optional.ofNullable(identifier)
             .orElseThrow(() -> new IllegalArgumentException("identifier cannot be null"));
         this.channel = JsonNullable.of(channel);
@@ -119,6 +127,7 @@ public class GetChannelEndpointResponseDto {
             .orElseThrow(() -> new IllegalArgumentException("createdAt cannot be null"));
         this.updatedAt = Optional.ofNullable(updatedAt)
             .orElseThrow(() -> new IllegalArgumentException("updatedAt cannot be null"));
+        this.redaction = redaction;
     }
     
     public GetChannelEndpointResponseDto(
@@ -131,7 +140,7 @@ public class GetChannelEndpointResponseDto {
         this(identifier, null, null,
             null, null, null,
             contextKeys, type, endpoint,
-            createdAt, updatedAt);
+            createdAt, updatedAt, null);
     }
 
     /**
@@ -209,6 +218,13 @@ public class GetChannelEndpointResponseDto {
      */
     public String updatedAt() {
         return this.updatedAt;
+    }
+
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -315,6 +331,15 @@ public class GetChannelEndpointResponseDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public GetChannelEndpointResponseDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -335,7 +360,8 @@ public class GetChannelEndpointResponseDto {
             Utils.enhancedDeepEquals(this.type, other.type) &&
             Utils.enhancedDeepEquals(this.endpoint, other.endpoint) &&
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
-            Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt);
+            Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
@@ -344,7 +370,7 @@ public class GetChannelEndpointResponseDto {
             identifier, channel, providerId,
             integrationIdentifier, connectionIdentifier, subscriberId,
             contextKeys, type, endpoint,
-            createdAt, updatedAt);
+            createdAt, updatedAt, redaction);
     }
     
     @Override
@@ -360,7 +386,8 @@ public class GetChannelEndpointResponseDto {
                 "type", type,
                 "endpoint", endpoint,
                 "createdAt", createdAt,
-                "updatedAt", updatedAt);
+                "updatedAt", updatedAt,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -387,6 +414,8 @@ public class GetChannelEndpointResponseDto {
         private String createdAt;
 
         private String updatedAt;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -480,12 +509,20 @@ public class GetChannelEndpointResponseDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public GetChannelEndpointResponseDto build() {
             return new GetChannelEndpointResponseDto(
                 identifier, channel, providerId,
                 integrationIdentifier, connectionIdentifier, subscriberId,
                 contextKeys, type, endpoint,
-                createdAt, updatedAt);
+                createdAt, updatedAt, redaction);
         }
 
     }

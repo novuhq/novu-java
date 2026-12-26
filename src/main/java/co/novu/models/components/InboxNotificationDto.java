@@ -175,6 +175,13 @@ public class InboxNotificationDto {
     @JsonProperty("severity")
     private SeverityLevelEnum severity;
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public InboxNotificationDto(
             @JsonProperty("id") @Nonnull String id,
@@ -200,7 +207,8 @@ public class InboxNotificationDto {
             @JsonProperty("data") @Nullable Map<String, Object> data,
             @JsonProperty("redirect") @Nullable RedirectDto redirect,
             @JsonProperty("workflow") @Nullable NotificationWorkflowDto workflow,
-            @JsonProperty("severity") @Nonnull SeverityLevelEnum severity) {
+            @JsonProperty("severity") @Nonnull SeverityLevelEnum severity,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.id = Optional.ofNullable(id)
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
         this.transactionId = Optional.ofNullable(transactionId)
@@ -236,6 +244,7 @@ public class InboxNotificationDto {
         this.workflow = workflow;
         this.severity = Optional.ofNullable(severity)
             .orElseThrow(() -> new IllegalArgumentException("severity cannot be null"));
+        this.redaction = redaction;
     }
     
     public InboxNotificationDto(
@@ -257,7 +266,8 @@ public class InboxNotificationDto {
             null, null, null,
             null, null, null,
             channelType, null, null,
-            null, null, severity);
+            null, null, severity,
+            null);
     }
 
     /**
@@ -423,6 +433,13 @@ public class InboxNotificationDto {
      */
     public SeverityLevelEnum severity() {
         return this.severity;
+    }
+
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -643,6 +660,15 @@ public class InboxNotificationDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public InboxNotificationDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -676,7 +702,8 @@ public class InboxNotificationDto {
             Utils.enhancedDeepEquals(this.data, other.data) &&
             Utils.enhancedDeepEquals(this.redirect, other.redirect) &&
             Utils.enhancedDeepEquals(this.workflow, other.workflow) &&
-            Utils.enhancedDeepEquals(this.severity, other.severity);
+            Utils.enhancedDeepEquals(this.severity, other.severity) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
@@ -689,7 +716,8 @@ public class InboxNotificationDto {
             readAt, firstSeenAt, archivedAt,
             avatar, primaryAction, secondaryAction,
             channelType, tags, data,
-            redirect, workflow, severity);
+            redirect, workflow, severity,
+            redaction);
     }
     
     @Override
@@ -718,7 +746,8 @@ public class InboxNotificationDto {
                 "data", data,
                 "redirect", redirect,
                 "workflow", workflow,
-                "severity", severity);
+                "severity", severity,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -771,6 +800,8 @@ public class InboxNotificationDto {
         private NotificationWorkflowDto workflow;
 
         private SeverityLevelEnum severity;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -965,6 +996,14 @@ public class InboxNotificationDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public InboxNotificationDto build() {
             return new InboxNotificationDto(
                 id, transactionId, subject,
@@ -974,7 +1013,8 @@ public class InboxNotificationDto {
                 readAt, firstSeenAt, archivedAt,
                 avatar, primaryAction, secondaryAction,
                 channelType, tags, data,
-                redirect, workflow, severity);
+                redirect, workflow, severity,
+                redaction);
         }
 
     }

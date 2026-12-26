@@ -8,7 +8,7 @@ import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 
-public enum ActivityControllerGetWorkflowRunsSeverity {
+public enum NotificationsControllerListNotificationsSeverity {
     HIGH("high"),
     MEDIUM("medium"),
     LOW("low"),
@@ -17,7 +17,7 @@ public enum ActivityControllerGetWorkflowRunsSeverity {
     @JsonValue
     private final String value;
 
-    ActivityControllerGetWorkflowRunsSeverity(String value) {
+    NotificationsControllerListNotificationsSeverity(String value) {
         this.value = value;
     }
     
@@ -25,8 +25,8 @@ public enum ActivityControllerGetWorkflowRunsSeverity {
         return value;
     }
     
-    public static Optional<ActivityControllerGetWorkflowRunsSeverity> fromValue(String value) {
-        for (ActivityControllerGetWorkflowRunsSeverity o: ActivityControllerGetWorkflowRunsSeverity.values()) {
+    public static Optional<NotificationsControllerListNotificationsSeverity> fromValue(String value) {
+        for (NotificationsControllerListNotificationsSeverity o: NotificationsControllerListNotificationsSeverity.values()) {
             if (Objects.deepEquals(o.value, value)) {
                 return Optional.of(o);
             }

@@ -139,6 +139,16 @@ public class RequestLogResponseDto {
     @JsonProperty("source")
     private Source source;
 
+    /**
+     * Present when values were hidden or filtered. A filtered path starts at the field holding the value:
+     * `requestBody.payload.otp` and `responseBody.errors.otp.messages.0` inside the JSON bodies,
+     * `url.params.inviteToken` for a route parameter and `url.query.token` for a query parameter of `url`,
+     * by its decoded name. A body cut at 50 KB is no longer JSON, so its values are not listed.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public RequestLogResponseDto(
             @JsonProperty("id") @Nonnull String id,
@@ -160,7 +170,8 @@ public class RequestLogResponseDto {
             @JsonProperty("environmentId") @Nonnull String environmentId,
             @JsonProperty("authType") @Nonnull String authType,
             @JsonProperty("durationMs") double durationMs,
-            @JsonProperty("source") @Nonnull Source source) {
+            @JsonProperty("source") @Nonnull Source source,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.id = Optional.ofNullable(id)
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
         this.createdAt = Optional.ofNullable(createdAt)
@@ -198,6 +209,7 @@ public class RequestLogResponseDto {
         this.durationMs = durationMs;
         this.source = Optional.ofNullable(source)
             .orElseThrow(() -> new IllegalArgumentException("source cannot be null"));
+        this.redaction = redaction;
     }
     
     public RequestLogResponseDto(
@@ -225,7 +237,7 @@ public class RequestLogResponseDto {
             null, ip, userAgent,
             requestBody, responseBody, userId,
             organizationId, environmentId, authType,
-            durationMs, source);
+            durationMs, source, null);
     }
 
     /**
@@ -366,6 +378,16 @@ public class RequestLogResponseDto {
      */
     public Source source() {
         return this.source;
+    }
+
+    /**
+     * Present when values were hidden or filtered. A filtered path starts at the field holding the value:
+     * `requestBody.payload.otp` and `responseBody.errors.otp.messages.0` inside the JSON bodies,
+     * `url.params.inviteToken` for a route parameter and `url.query.token` for a query parameter of `url`,
+     * by its decoded name. A body cut at 50 KB is no longer JSON, so its values are not listed.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -553,6 +575,18 @@ public class RequestLogResponseDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered. A filtered path starts at the field holding the value:
+     * `requestBody.payload.otp` and `responseBody.errors.otp.messages.0` inside the JSON bodies,
+     * `url.params.inviteToken` for a route parameter and `url.query.token` for a query parameter of `url`,
+     * by its decoded name. A body cut at 50 KB is no longer JSON, so its values are not listed.
+     */
+    public RequestLogResponseDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -582,7 +616,8 @@ public class RequestLogResponseDto {
             Utils.enhancedDeepEquals(this.environmentId, other.environmentId) &&
             Utils.enhancedDeepEquals(this.authType, other.authType) &&
             Utils.enhancedDeepEquals(this.durationMs, other.durationMs) &&
-            Utils.enhancedDeepEquals(this.source, other.source);
+            Utils.enhancedDeepEquals(this.source, other.source) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
@@ -594,7 +629,7 @@ public class RequestLogResponseDto {
             apiKeyLast4, ip, userAgent,
             requestBody, responseBody, userId,
             organizationId, environmentId, authType,
-            durationMs, source);
+            durationMs, source, redaction);
     }
     
     @Override
@@ -619,7 +654,8 @@ public class RequestLogResponseDto {
                 "environmentId", environmentId,
                 "authType", authType,
                 "durationMs", durationMs,
-                "source", source);
+                "source", source,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -664,6 +700,8 @@ public class RequestLogResponseDto {
         private double durationMs;
 
         private Source source;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -829,6 +867,17 @@ public class RequestLogResponseDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered. A filtered path starts at the field holding the value:
+         * `requestBody.payload.otp` and `responseBody.errors.otp.messages.0` inside the JSON bodies,
+         * `url.params.inviteToken` for a route parameter and `url.query.token` for a query parameter of `url`,
+         * by its decoded name. A body cut at 50 KB is no longer JSON, so its values are not listed.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public RequestLogResponseDto build() {
             return new RequestLogResponseDto(
                 id, createdAt, url,
@@ -837,7 +886,7 @@ public class RequestLogResponseDto {
                 apiKeyLast4, ip, userAgent,
                 requestBody, responseBody, userId,
                 organizationId, environmentId, authType,
-                durationMs, source);
+                durationMs, source, redaction);
         }
 
     }

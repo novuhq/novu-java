@@ -5,8 +5,11 @@ package co.novu.models.components;
 
 import co.novu.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.annotation.Nonnull;
+import jakarta.annotation.Nullable;
 import java.lang.Override;
 import java.lang.String;
 import java.util.List;
@@ -26,14 +29,29 @@ public class GetRequestResponseDto {
     @JsonProperty("traces")
     private List<TraceResponseDto> traces;
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public GetRequestResponseDto(
             @JsonProperty("request") @Nonnull RequestLogResponseDto request,
-            @JsonProperty("traces") @Nonnull List<TraceResponseDto> traces) {
+            @JsonProperty("traces") @Nonnull List<TraceResponseDto> traces,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.request = Optional.ofNullable(request)
             .orElseThrow(() -> new IllegalArgumentException("request cannot be null"));
         this.traces = Optional.ofNullable(traces)
             .orElseThrow(() -> new IllegalArgumentException("traces cannot be null"));
+        this.redaction = redaction;
+    }
+    
+    public GetRequestResponseDto(
+            @Nonnull RequestLogResponseDto request,
+            @Nonnull List<TraceResponseDto> traces) {
+        this(request, traces, null);
     }
 
     /**
@@ -48,6 +66,13 @@ public class GetRequestResponseDto {
      */
     public List<TraceResponseDto> traces() {
         return this.traces;
+    }
+
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -73,6 +98,15 @@ public class GetRequestResponseDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public GetRequestResponseDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -84,20 +118,22 @@ public class GetRequestResponseDto {
         GetRequestResponseDto other = (GetRequestResponseDto) o;
         return 
             Utils.enhancedDeepEquals(this.request, other.request) &&
-            Utils.enhancedDeepEquals(this.traces, other.traces);
+            Utils.enhancedDeepEquals(this.traces, other.traces) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            request, traces);
+            request, traces, redaction);
     }
     
     @Override
     public String toString() {
         return Utils.toString(GetRequestResponseDto.class,
                 "request", request,
-                "traces", traces);
+                "traces", traces,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -106,6 +142,8 @@ public class GetRequestResponseDto {
         private RequestLogResponseDto request;
 
         private List<TraceResponseDto> traces;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -127,9 +165,17 @@ public class GetRequestResponseDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public GetRequestResponseDto build() {
             return new GetRequestResponseDto(
-                request, traces);
+                request, traces, redaction);
         }
 
     }

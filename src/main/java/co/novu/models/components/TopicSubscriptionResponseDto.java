@@ -61,6 +61,13 @@ public class TopicSubscriptionResponseDto {
     @JsonProperty("preferences")
     private List<SubscriptionPreferenceDto> preferences;
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public TopicSubscriptionResponseDto(
             @JsonProperty("_id") @Nonnull String id,
@@ -69,7 +76,8 @@ public class TopicSubscriptionResponseDto {
             @JsonProperty("topic") @Nonnull TopicResponseDto topic,
             @JsonProperty("subscriber") @Nonnull SubscriberDto subscriber,
             @JsonProperty("contextKeys") @Nullable List<String> contextKeys,
-            @JsonProperty("preferences") @Nullable List<SubscriptionPreferenceDto> preferences) {
+            @JsonProperty("preferences") @Nullable List<SubscriptionPreferenceDto> preferences,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.id = Optional.ofNullable(id)
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
         this.identifier = Optional.ofNullable(identifier)
@@ -82,6 +90,7 @@ public class TopicSubscriptionResponseDto {
             .orElseThrow(() -> new IllegalArgumentException("subscriber cannot be null"));
         this.contextKeys = contextKeys;
         this.preferences = preferences;
+        this.redaction = redaction;
     }
     
     public TopicSubscriptionResponseDto(
@@ -92,7 +101,7 @@ public class TopicSubscriptionResponseDto {
             @Nonnull SubscriberDto subscriber) {
         this(id, identifier, createdAt,
             topic, subscriber, null,
-            null);
+            null, null);
     }
 
     /**
@@ -142,6 +151,13 @@ public class TopicSubscriptionResponseDto {
      */
     public Optional<List<SubscriptionPreferenceDto>> preferences() {
         return Optional.ofNullable(this.preferences);
+    }
+
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -212,6 +228,15 @@ public class TopicSubscriptionResponseDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public TopicSubscriptionResponseDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -228,7 +253,8 @@ public class TopicSubscriptionResponseDto {
             Utils.enhancedDeepEquals(this.topic, other.topic) &&
             Utils.enhancedDeepEquals(this.subscriber, other.subscriber) &&
             Utils.enhancedDeepEquals(this.contextKeys, other.contextKeys) &&
-            Utils.enhancedDeepEquals(this.preferences, other.preferences);
+            Utils.enhancedDeepEquals(this.preferences, other.preferences) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
@@ -236,7 +262,7 @@ public class TopicSubscriptionResponseDto {
         return Utils.enhancedHash(
             id, identifier, createdAt,
             topic, subscriber, contextKeys,
-            preferences);
+            preferences, redaction);
     }
     
     @Override
@@ -248,7 +274,8 @@ public class TopicSubscriptionResponseDto {
                 "topic", topic,
                 "subscriber", subscriber,
                 "contextKeys", contextKeys,
-                "preferences", preferences);
+                "preferences", preferences,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -267,6 +294,8 @@ public class TopicSubscriptionResponseDto {
         private List<String> contextKeys;
 
         private List<SubscriptionPreferenceDto> preferences;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -328,11 +357,19 @@ public class TopicSubscriptionResponseDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public TopicSubscriptionResponseDto build() {
             return new TopicSubscriptionResponseDto(
                 id, identifier, createdAt,
                 topic, subscriber, contextKeys,
-                preferences);
+                preferences, redaction);
         }
 
     }

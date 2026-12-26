@@ -4,6 +4,7 @@
 package co.novu.models.errors;
 
 import co.novu.models.components.ChannelSettingsDto;
+import co.novu.models.components.RedactionNoteDto;
 import co.novu.utils.Blob;
 import co.novu.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -276,6 +277,14 @@ public class SubscriberResponseDtoException extends NovuException {
         return data().map(Data::updatedAt);
     }
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @Deprecated
+    public Optional<RedactionNoteDto> redaction() {
+        return data().flatMap(Data::redaction);
+    }
+
     public Optional<Data> data() {
         return Optional.ofNullable(data);
     }
@@ -427,6 +436,13 @@ public class SubscriberResponseDtoException extends NovuException {
         @JsonProperty("updatedAt")
         private String updatedAt;
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        @JsonInclude(Include.NON_ABSENT)
+        @JsonProperty("redaction")
+        private RedactionNoteDto redaction;
+
         @JsonCreator
         public Data(
                 @JsonProperty("_id") @Nullable String id,
@@ -448,7 +464,8 @@ public class SubscriberResponseDtoException extends NovuException {
                 @JsonProperty("_environmentId") @Nonnull String environmentId,
                 @JsonProperty("deleted") boolean deleted,
                 @JsonProperty("createdAt") @Nonnull String createdAt,
-                @JsonProperty("updatedAt") @Nonnull String updatedAt) {
+                @JsonProperty("updatedAt") @Nonnull String updatedAt,
+                @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
             this.id = id;
             this.firstName = Optional.ofNullable(firstName)
                 .orElse(JsonNullable.undefined());
@@ -484,6 +501,7 @@ public class SubscriberResponseDtoException extends NovuException {
                 .orElseThrow(() -> new IllegalArgumentException("createdAt cannot be null"));
             this.updatedAt = Optional.ofNullable(updatedAt)
                 .orElseThrow(() -> new IllegalArgumentException("updatedAt cannot be null"));
+            this.redaction = redaction;
         }
         
         public Data(
@@ -499,7 +517,7 @@ public class SubscriberResponseDtoException extends NovuException {
                 null, null, null,
                 null, null, subscriberId,
                 organizationId, environmentId, deleted,
-                createdAt, updatedAt);
+                createdAt, updatedAt, null);
         }
 
         /**
@@ -645,6 +663,13 @@ public class SubscriberResponseDtoException extends NovuException {
          */
         public String updatedAt() {
             return this.updatedAt;
+        }
+
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Optional<RedactionNoteDto> redaction() {
+            return Optional.ofNullable(this.redaction);
         }
 
         public static Builder builder() {
@@ -837,6 +862,15 @@ public class SubscriberResponseDtoException extends NovuException {
         }
 
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Data withRedaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
+
         @Override
         public boolean equals(java.lang.Object o) {
             if (this == o) {
@@ -866,7 +900,8 @@ public class SubscriberResponseDtoException extends NovuException {
                 Utils.enhancedDeepEquals(this.environmentId, other.environmentId) &&
                 Utils.enhancedDeepEquals(this.deleted, other.deleted) &&
                 Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
-                Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt);
+                Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt) &&
+                Utils.enhancedDeepEquals(this.redaction, other.redaction);
         }
         
         @Override
@@ -878,7 +913,7 @@ public class SubscriberResponseDtoException extends NovuException {
                 isOnline, lastOnlineAt, v,
                 data, timezone, subscriberId,
                 organizationId, environmentId, deleted,
-                createdAt, updatedAt);
+                createdAt, updatedAt, redaction);
         }
         
         @Override
@@ -903,7 +938,8 @@ public class SubscriberResponseDtoException extends NovuException {
                     "environmentId", environmentId,
                     "deleted", deleted,
                     "createdAt", createdAt,
-                    "updatedAt", updatedAt);
+                    "updatedAt", updatedAt,
+                    "redaction", redaction);
         }
 
         @SuppressWarnings("UnusedReturnValue")
@@ -949,6 +985,8 @@ public class SubscriberResponseDtoException extends NovuException {
             private String createdAt;
 
             private String updatedAt;
+
+            private RedactionNoteDto redaction;
 
             private Builder() {
               // force use of static builder() method
@@ -1119,6 +1157,14 @@ public class SubscriberResponseDtoException extends NovuException {
                 return this;
             }
 
+            /**
+             * Present when values were hidden or filtered.
+             */
+            public Builder redaction(@Nullable RedactionNoteDto redaction) {
+                this.redaction = redaction;
+                return this;
+            }
+
             public Data build() {
                 return new Data(
                     id, firstName, lastName,
@@ -1127,7 +1173,7 @@ public class SubscriberResponseDtoException extends NovuException {
                     isOnline, lastOnlineAt, v,
                     data, timezone, subscriberId,
                     organizationId, environmentId, deleted,
-                    createdAt, updatedAt);
+                    createdAt, updatedAt, redaction);
             }
 
         }
