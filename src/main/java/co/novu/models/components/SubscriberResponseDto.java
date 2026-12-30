@@ -162,6 +162,13 @@ public class SubscriberResponseDto {
     @JsonProperty("updatedAt")
     private String updatedAt;
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public SubscriberResponseDto(
             @JsonProperty("_id") @Nullable String id,
@@ -183,7 +190,8 @@ public class SubscriberResponseDto {
             @JsonProperty("_environmentId") @Nonnull String environmentId,
             @JsonProperty("deleted") boolean deleted,
             @JsonProperty("createdAt") @Nonnull String createdAt,
-            @JsonProperty("updatedAt") @Nonnull String updatedAt) {
+            @JsonProperty("updatedAt") @Nonnull String updatedAt,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.id = id;
         this.firstName = Optional.ofNullable(firstName)
             .orElse(JsonNullable.undefined());
@@ -219,6 +227,7 @@ public class SubscriberResponseDto {
             .orElseThrow(() -> new IllegalArgumentException("createdAt cannot be null"));
         this.updatedAt = Optional.ofNullable(updatedAt)
             .orElseThrow(() -> new IllegalArgumentException("updatedAt cannot be null"));
+        this.redaction = redaction;
     }
     
     public SubscriberResponseDto(
@@ -234,7 +243,7 @@ public class SubscriberResponseDto {
             null, null, null,
             null, null, subscriberId,
             organizationId, environmentId, deleted,
-            createdAt, updatedAt);
+            createdAt, updatedAt, null);
     }
 
     /**
@@ -380,6 +389,13 @@ public class SubscriberResponseDto {
      */
     public String updatedAt() {
         return this.updatedAt;
+    }
+
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -572,6 +588,15 @@ public class SubscriberResponseDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public SubscriberResponseDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -601,7 +626,8 @@ public class SubscriberResponseDto {
             Utils.enhancedDeepEquals(this.environmentId, other.environmentId) &&
             Utils.enhancedDeepEquals(this.deleted, other.deleted) &&
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
-            Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt);
+            Utils.enhancedDeepEquals(this.updatedAt, other.updatedAt) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
@@ -613,7 +639,7 @@ public class SubscriberResponseDto {
             isOnline, lastOnlineAt, v,
             data, timezone, subscriberId,
             organizationId, environmentId, deleted,
-            createdAt, updatedAt);
+            createdAt, updatedAt, redaction);
     }
     
     @Override
@@ -638,7 +664,8 @@ public class SubscriberResponseDto {
                 "environmentId", environmentId,
                 "deleted", deleted,
                 "createdAt", createdAt,
-                "updatedAt", updatedAt);
+                "updatedAt", updatedAt,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -684,6 +711,8 @@ public class SubscriberResponseDto {
         private String createdAt;
 
         private String updatedAt;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -854,6 +883,14 @@ public class SubscriberResponseDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public SubscriberResponseDto build() {
             return new SubscriberResponseDto(
                 id, firstName, lastName,
@@ -862,7 +899,7 @@ public class SubscriberResponseDto {
                 isOnline, lastOnlineAt, v,
                 data, timezone, subscriberId,
                 organizationId, environmentId, deleted,
-                createdAt, updatedAt);
+                createdAt, updatedAt, redaction);
         }
 
     }

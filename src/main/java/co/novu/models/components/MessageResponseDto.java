@@ -253,6 +253,13 @@ public class MessageResponseDto {
     @JsonProperty("contextKeys")
     private List<String> contextKeys;
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public MessageResponseDto(
             @JsonProperty("_id") @Nullable String id,
@@ -289,7 +296,8 @@ public class MessageResponseDto {
             @JsonProperty("errorText") @Nullable String errorText,
             @JsonProperty("payload") @Nullable Map<String, Object> payload,
             @JsonProperty("overrides") @Nullable Map<String, Object> overrides,
-            @JsonProperty("contextKeys") @Nullable List<String> contextKeys) {
+            @JsonProperty("contextKeys") @Nullable List<String> contextKeys,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.id = id;
         this.templateId = Optional.ofNullable(templateId)
             .orElse(JsonNullable.undefined());
@@ -338,6 +346,7 @@ public class MessageResponseDto {
         this.payload = payload;
         this.overrides = overrides;
         this.contextKeys = contextKeys;
+        this.redaction = redaction;
     }
     
     public MessageResponseDto(
@@ -363,7 +372,7 @@ public class MessageResponseDto {
             null, null, null,
             cta, null, status,
             null, null, null,
-            null, null);
+            null, null, null);
     }
 
     /**
@@ -607,6 +616,13 @@ public class MessageResponseDto {
      */
     public Optional<List<String>> contextKeys() {
         return Optional.ofNullable(this.contextKeys);
+    }
+
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -927,6 +943,15 @@ public class MessageResponseDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public MessageResponseDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -971,7 +996,8 @@ public class MessageResponseDto {
             Utils.enhancedDeepEquals(this.errorText, other.errorText) &&
             Utils.enhancedDeepEquals(this.payload, other.payload) &&
             Utils.enhancedDeepEquals(this.overrides, other.overrides) &&
-            Utils.enhancedDeepEquals(this.contextKeys, other.contextKeys);
+            Utils.enhancedDeepEquals(this.contextKeys, other.contextKeys) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
@@ -988,7 +1014,7 @@ public class MessageResponseDto {
             providerId, deviceTokens, title,
             cta, feedId, status,
             errorId, errorText, payload,
-            overrides, contextKeys);
+            overrides, contextKeys, redaction);
     }
     
     @Override
@@ -1028,7 +1054,8 @@ public class MessageResponseDto {
                 "errorText", errorText,
                 "payload", payload,
                 "overrides", overrides,
-                "contextKeys", contextKeys);
+                "contextKeys", contextKeys,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -1103,6 +1130,8 @@ public class MessageResponseDto {
         private Map<String, Object> overrides;
 
         private List<String> contextKeys;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -1386,6 +1415,14 @@ public class MessageResponseDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public MessageResponseDto build() {
             return new MessageResponseDto(
                 id, templateId, environmentId,
@@ -1399,7 +1436,7 @@ public class MessageResponseDto {
                 providerId, deviceTokens, title,
                 cta, feedId, status,
                 errorId, errorText, payload,
-                overrides, contextKeys);
+                overrides, contextKeys, redaction);
         }
 
     }

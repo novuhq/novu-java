@@ -22,11 +22,16 @@ import java.util.Optional;
  * AuthMethod
  * 
  * <p>Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on
- * behalf of `accountSid`. When omitted, `token` (Auth Token) is used.
+ * behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through
+ * SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP
+ * endpoint.
+ * 
+ * <p>When omitted, `apiKey` and `secretKey` (IAM access key) are used.
  */
 public class AuthMethod {
 
     public static final AuthMethod API_KEY = new AuthMethod("apiKey");
+    public static final AuthMethod SMTP = new AuthMethod("smtp");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -101,19 +106,22 @@ public class AuthMethod {
     private static final Map<String, AuthMethod> createValuesMap() {
         Map<String, AuthMethod> map = new LinkedHashMap<>();
         map.put("apiKey", API_KEY);
+        map.put("smtp", SMTP);
         return map;
     }
 
     private static final Map<String, AuthMethodEnum> createEnumsMap() {
         Map<String, AuthMethodEnum> map = new HashMap<>();
         map.put("apiKey", AuthMethodEnum.API_KEY);
+        map.put("smtp", AuthMethodEnum.SMTP);
         return map;
     }
     
     
     public enum AuthMethodEnum {
 
-        API_KEY("apiKey"),;
+        API_KEY("apiKey"),
+        SMTP("smtp"),;
 
         private final String value;
 

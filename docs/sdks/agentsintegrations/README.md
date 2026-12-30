@@ -9,6 +9,7 @@
 * [update](#update) - Update an agent integration
 * [delete](#delete) - Delete an agent integration
 * [callPlatformApi](#callplatformapi) - Call the platform's API through an agent integration
+* [subscribeToThread](#subscribetothread) - Make the agent follow a thread
 
 ## create
 
@@ -311,6 +312,70 @@ public class Application {
 ### Response
 
 **[PlatformApiControllerCallPlatformApiResponse](../../models/operations/PlatformApiControllerCallPlatformApiResponse.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| models/errors/ErrorDto                 | 414                                    | application/json                       |
+| models/errors/ErrorDto                 | 400, 401, 403, 404, 405, 409, 413, 415 | application/json                       |
+| models/errors/ValidationErrorDto       | 422                                    | application/json                       |
+| models/errors/ErrorDto                 | 500                                    | application/json                       |
+| models/errors/APIException             | 4XX, 5XX                               | \*/\*                                  |
+
+## subscribeToThread
+
+Starts a conversation from a channel message that did not mention the agent. The message goes to `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing to the same message again does nothing. Slack only, for agents connected through your own app, behind platform events.
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="ThreadSubscriptionsController_subscribeToThread" method="post" path="/v1/agents/{identifier}/integrations/{integrationIdentifier}/thread-subscriptions" -->
+```java
+package hello.world;
+
+import co.novu.Novu;
+import co.novu.models.components.SubscribeToThreadRequestDto;
+import co.novu.models.errors.ErrorDto;
+import co.novu.models.errors.ValidationErrorDto;
+import co.novu.models.operations.ThreadSubscriptionsControllerSubscribeToThreadResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws ErrorDto, ValidationErrorDto, Exception {
+
+        Novu sdk = Novu.builder()
+                .secretKey("YOUR_SECRET_KEY_HERE")
+            .build();
+
+        ThreadSubscriptionsControllerSubscribeToThreadResponse res = sdk.agents().integrations().subscribeToThread()
+                .identifier("<value>")
+                .integrationIdentifier("<value>")
+                .body(SubscribeToThreadRequestDto.builder()
+                    .channelId("C0123456789")
+                    .messageId("1735290000.000100")
+                    .build())
+                .call();
+
+        if (res.subscribeToThreadResponseDto().isPresent()) {
+            System.out.println(res.subscribeToThreadResponseDto().get());
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                             | Type                                                                                  | Required                                                                              | Description                                                                           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `identifier`                                                                          | *String*                                                                              | :heavy_check_mark:                                                                    | Agent identifier.                                                                     |
+| `integrationIdentifier`                                                               | *String*                                                                              | :heavy_check_mark:                                                                    | Integration identifier.                                                               |
+| `idempotencyKey`                                                                      | *Optional\<String>*                                                                   | :heavy_minus_sign:                                                                    | A header for idempotency purposes                                                     |
+| `body`                                                                                | [SubscribeToThreadRequestDto](../../models/components/SubscribeToThreadRequestDto.md) | :heavy_check_mark:                                                                    | N/A                                                                                   |
+
+### Response
+
+**[ThreadSubscriptionsControllerSubscribeToThreadResponse](../../models/operations/ThreadSubscriptionsControllerSubscribeToThreadResponse.md)**
 
 ### Errors
 

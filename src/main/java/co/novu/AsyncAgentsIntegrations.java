@@ -7,12 +7,14 @@ import static co.novu.operations.Operations.AsyncRequestOperation;
 
 import co.novu.models.components.AddAgentIntegrationRequestDto;
 import co.novu.models.components.PlatformApiProxyRequestDto;
+import co.novu.models.components.SubscribeToThreadRequestDto;
 import co.novu.models.components.UpdateAgentIntegrationRequestDto;
 import co.novu.models.operations.AgentIntegrationsControllerAddAgentIntegrationRequest;
 import co.novu.models.operations.AgentIntegrationsControllerListAgentIntegrationsRequest;
 import co.novu.models.operations.AgentIntegrationsControllerRemoveAgentIntegrationRequest;
 import co.novu.models.operations.AgentIntegrationsControllerUpdateAgentIntegrationRequest;
 import co.novu.models.operations.PlatformApiControllerCallPlatformApiRequest;
+import co.novu.models.operations.ThreadSubscriptionsControllerSubscribeToThreadRequest;
 import co.novu.models.operations.async.AgentIntegrationsControllerAddAgentIntegrationRequestBuilder;
 import co.novu.models.operations.async.AgentIntegrationsControllerAddAgentIntegrationResponse;
 import co.novu.models.operations.async.AgentIntegrationsControllerListAgentIntegrationsRequestBuilder;
@@ -23,11 +25,14 @@ import co.novu.models.operations.async.AgentIntegrationsControllerUpdateAgentInt
 import co.novu.models.operations.async.AgentIntegrationsControllerUpdateAgentIntegrationResponse;
 import co.novu.models.operations.async.PlatformApiControllerCallPlatformApiRequestBuilder;
 import co.novu.models.operations.async.PlatformApiControllerCallPlatformApiResponse;
+import co.novu.models.operations.async.ThreadSubscriptionsControllerSubscribeToThreadRequestBuilder;
+import co.novu.models.operations.async.ThreadSubscriptionsControllerSubscribeToThreadResponse;
 import co.novu.operations.AgentIntegrationsControllerAddAgentIntegration;
 import co.novu.operations.AgentIntegrationsControllerListAgentIntegrations;
 import co.novu.operations.AgentIntegrationsControllerRemoveAgentIntegration;
 import co.novu.operations.AgentIntegrationsControllerUpdateAgentIntegration;
 import co.novu.operations.PlatformApiControllerCallPlatformApi;
+import co.novu.operations.ThreadSubscriptionsControllerSubscribeToThread;
 import co.novu.utils.Headers;
 import co.novu.utils.Options;
 import jakarta.annotation.Nonnull;
@@ -410,6 +415,98 @@ public class AsyncAgentsIntegrations {
                 body);
         AsyncRequestOperation<PlatformApiControllerCallPlatformApiRequest, PlatformApiControllerCallPlatformApiResponse> operation
               = new PlatformApiControllerCallPlatformApi.Async(
+                                    sdkConfiguration, options, sdkConfiguration.retryScheduler(),
+                                    _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * Make the agent follow a thread
+     * 
+     * <p>Starts a conversation from a channel message that did not mention the agent. The message goes to
+     * `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing
+     * to the same message again does nothing.
+     * 
+     * <p>Slack only, for agents connected through your own app, behind platform events.
+     * 
+     * @return The async call builder
+     */
+    public ThreadSubscriptionsControllerSubscribeToThreadRequestBuilder subscribeToThread() {
+        return new ThreadSubscriptionsControllerSubscribeToThreadRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Make the agent follow a thread
+     * 
+     * <p>Starts a conversation from a channel message that did not mention the agent. The message goes to
+     * `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing
+     * to the same message again does nothing.
+     * 
+     * <p>Slack only, for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param body 
+     * @return {@code CompletableFuture<ThreadSubscriptionsControllerSubscribeToThreadResponse>} - The async response
+     */
+    public CompletableFuture<ThreadSubscriptionsControllerSubscribeToThreadResponse> subscribeToThread(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nonnull SubscribeToThreadRequestDto body) {
+        return subscribeToThread(
+                identifier, integrationIdentifier, null,
+                body, null);
+    }
+
+    /**
+     * Make the agent follow a thread
+     * 
+     * <p>Starts a conversation from a channel message that did not mention the agent. The message goes to
+     * `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing
+     * to the same message again does nothing.
+     * 
+     * <p>Slack only, for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param idempotencyKey A header for idempotency purposes
+     * @param body 
+     * @return {@code CompletableFuture<ThreadSubscriptionsControllerSubscribeToThreadResponse>} - The async response
+     */
+    public CompletableFuture<ThreadSubscriptionsControllerSubscribeToThreadResponse> subscribeToThread(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nullable String idempotencyKey, @Nonnull SubscribeToThreadRequestDto body) {
+        return subscribeToThread(
+                identifier, integrationIdentifier, idempotencyKey,
+                body, null);
+    }
+
+    /**
+     * Make the agent follow a thread
+     * 
+     * <p>Starts a conversation from a channel message that did not mention the agent. The message goes to
+     * `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing
+     * to the same message again does nothing.
+     * 
+     * <p>Slack only, for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param idempotencyKey A header for idempotency purposes
+     * @param body 
+     * @param options additional options
+     * @return {@code CompletableFuture<ThreadSubscriptionsControllerSubscribeToThreadResponse>} - The async response
+     */
+    public CompletableFuture<ThreadSubscriptionsControllerSubscribeToThreadResponse> subscribeToThread(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nullable String idempotencyKey, @Nonnull SubscribeToThreadRequestDto body,
+            @Nullable Options options) {
+        ThreadSubscriptionsControllerSubscribeToThreadRequest request = new ThreadSubscriptionsControllerSubscribeToThreadRequest(
+                identifier, integrationIdentifier, idempotencyKey,
+                body);
+        AsyncRequestOperation<ThreadSubscriptionsControllerSubscribeToThreadRequest, ThreadSubscriptionsControllerSubscribeToThreadResponse> operation
+              = new ThreadSubscriptionsControllerSubscribeToThread.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
                                     _headers);
         return operation.doRequest(request)

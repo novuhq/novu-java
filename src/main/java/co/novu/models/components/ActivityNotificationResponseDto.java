@@ -170,6 +170,13 @@ public class ActivityNotificationResponseDto {
     @JsonProperty("contextKeys")
     private List<String> contextKeys;
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("redaction")
+    private RedactionNoteDto redaction;
+
     @JsonCreator
     public ActivityNotificationResponseDto(
             @JsonProperty("_id") @Nullable String id,
@@ -193,7 +200,8 @@ public class ActivityNotificationResponseDto {
             @JsonProperty("topics") @Nullable List<ActivityTopicDto> topics,
             @JsonProperty("severity") @Nullable SeverityLevelEnum severity,
             @JsonProperty("critical") @Nullable Boolean critical,
-            @JsonProperty("contextKeys") @Nullable List<String> contextKeys) {
+            @JsonProperty("contextKeys") @Nullable List<String> contextKeys,
+            @JsonProperty("redaction") @Nullable RedactionNoteDto redaction) {
         this.id = id;
         this.environmentId = Optional.ofNullable(environmentId)
             .orElseThrow(() -> new IllegalArgumentException("environmentId cannot be null"));
@@ -220,6 +228,7 @@ public class ActivityNotificationResponseDto {
         this.severity = severity;
         this.critical = critical;
         this.contextKeys = contextKeys;
+        this.redaction = redaction;
     }
     
     public ActivityNotificationResponseDto(
@@ -234,7 +243,7 @@ public class ActivityNotificationResponseDto {
             null, null, null,
             null, null, null,
             null, null, null,
-            null);
+            null, null);
     }
 
     /**
@@ -389,6 +398,13 @@ public class ActivityNotificationResponseDto {
      */
     public Optional<List<String>> contextKeys() {
         return Optional.ofNullable(this.contextKeys);
+    }
+
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public Optional<RedactionNoteDto> redaction() {
+        return Optional.ofNullable(this.redaction);
     }
 
     public static Builder builder() {
@@ -594,6 +610,15 @@ public class ActivityNotificationResponseDto {
     }
 
 
+    /**
+     * Present when values were hidden or filtered.
+     */
+    public ActivityNotificationResponseDto withRedaction(@Nullable RedactionNoteDto redaction) {
+        this.redaction = redaction;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -625,7 +650,8 @@ public class ActivityNotificationResponseDto {
             Utils.enhancedDeepEquals(this.topics, other.topics) &&
             Utils.enhancedDeepEquals(this.severity, other.severity) &&
             Utils.enhancedDeepEquals(this.critical, other.critical) &&
-            Utils.enhancedDeepEquals(this.contextKeys, other.contextKeys);
+            Utils.enhancedDeepEquals(this.contextKeys, other.contextKeys) &&
+            Utils.enhancedDeepEquals(this.redaction, other.redaction);
     }
     
     @Override
@@ -638,7 +664,7 @@ public class ActivityNotificationResponseDto {
             jobs, payload, overrides,
             tags, controls, to,
             topics, severity, critical,
-            contextKeys);
+            contextKeys, redaction);
     }
     
     @Override
@@ -665,7 +691,8 @@ public class ActivityNotificationResponseDto {
                 "topics", topics,
                 "severity", severity,
                 "critical", critical,
-                "contextKeys", contextKeys);
+                "contextKeys", contextKeys,
+                "redaction", redaction);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -714,6 +741,8 @@ public class ActivityNotificationResponseDto {
         private Boolean critical;
 
         private List<String> contextKeys;
+
+        private RedactionNoteDto redaction;
 
         private Builder() {
           // force use of static builder() method
@@ -895,6 +924,14 @@ public class ActivityNotificationResponseDto {
             return this;
         }
 
+        /**
+         * Present when values were hidden or filtered.
+         */
+        public Builder redaction(@Nullable RedactionNoteDto redaction) {
+            this.redaction = redaction;
+            return this;
+        }
+
         public ActivityNotificationResponseDto build() {
             return new ActivityNotificationResponseDto(
                 id, environmentId, organizationId,
@@ -904,7 +941,7 @@ public class ActivityNotificationResponseDto {
                 jobs, payload, overrides,
                 tags, controls, to,
                 topics, severity, critical,
-                contextKeys);
+                contextKeys, redaction);
         }
 
     }
