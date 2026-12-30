@@ -145,6 +145,14 @@ public class IntegrationResponseDto {
     @JsonProperty("rules")
     private JsonNullable<Map<String, Object>> rules;
 
+    /**
+     * Set when the last connection test of the saved credentials was rejected by the provider. Removed
+     * once a later test passes or the credentials change.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("verificationError")
+    private IntegrationVerificationErrorDto verificationError;
+
     @JsonCreator
     public IntegrationResponseDto(
             @JsonProperty("_id") @Nullable String id,
@@ -163,7 +171,8 @@ public class IntegrationResponseDto {
             @JsonProperty("deletedBy") @Nullable String deletedBy,
             @JsonProperty("primary") boolean primary,
             @JsonProperty("conditions") @Nullable List<StepFilterDto> conditions,
-            @JsonProperty("rules") @Nullable JsonNullable<Map<String, Object>> rules) {
+            @JsonProperty("rules") @Nullable JsonNullable<Map<String, Object>> rules,
+            @JsonProperty("verificationError") @Nullable IntegrationVerificationErrorDto verificationError) {
         this.id = id;
         this.environmentId = Optional.ofNullable(environmentId)
             .orElseThrow(() -> new IllegalArgumentException("environmentId cannot be null"));
@@ -187,6 +196,7 @@ public class IntegrationResponseDto {
         this.conditions = conditions;
         this.rules = Optional.ofNullable(rules)
             .orElse(JsonNullable.undefined());
+        this.verificationError = verificationError;
     }
     
     public IntegrationResponseDto(
@@ -203,7 +213,7 @@ public class IntegrationResponseDto {
             null, null, null,
             null, active, deleted,
             null, null, primary,
-            null, null);
+            null, null, null);
     }
 
     /**
@@ -336,6 +346,14 @@ public class IntegrationResponseDto {
      */
     public JsonNullable<Map<String, Object>> rules() {
         return this.rules;
+    }
+
+    /**
+     * Set when the last connection test of the saved credentials was rejected by the provider. Removed
+     * once a later test passes or the credentials change.
+     */
+    public Optional<IntegrationVerificationErrorDto> verificationError() {
+        return Optional.ofNullable(this.verificationError);
     }
 
     public static Builder builder() {
@@ -509,6 +527,16 @@ public class IntegrationResponseDto {
     }
 
 
+    /**
+     * Set when the last connection test of the saved credentials was rejected by the provider. Removed
+     * once a later test passes or the credentials change.
+     */
+    public IntegrationResponseDto withVerificationError(@Nullable IntegrationVerificationErrorDto verificationError) {
+        this.verificationError = verificationError;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -535,7 +563,8 @@ public class IntegrationResponseDto {
             Utils.enhancedDeepEquals(this.deletedBy, other.deletedBy) &&
             Utils.enhancedDeepEquals(this.primary, other.primary) &&
             Utils.enhancedDeepEquals(this.conditions, other.conditions) &&
-            Utils.enhancedDeepEquals(this.rules, other.rules);
+            Utils.enhancedDeepEquals(this.rules, other.rules) &&
+            Utils.enhancedDeepEquals(this.verificationError, other.verificationError);
     }
     
     @Override
@@ -546,7 +575,7 @@ public class IntegrationResponseDto {
             channel, kind, credentials,
             configurations, active, deleted,
             deletedAt, deletedBy, primary,
-            conditions, rules);
+            conditions, rules, verificationError);
     }
     
     @Override
@@ -568,7 +597,8 @@ public class IntegrationResponseDto {
                 "deletedBy", deletedBy,
                 "primary", primary,
                 "conditions", conditions,
-                "rules", rules);
+                "rules", rules,
+                "verificationError", verificationError);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -608,6 +638,8 @@ public class IntegrationResponseDto {
         private List<StepFilterDto> conditions;
 
         private JsonNullable<Map<String, Object>> rules;
+
+        private IntegrationVerificationErrorDto verificationError;
 
         private Builder() {
           // force use of static builder() method
@@ -762,6 +794,15 @@ public class IntegrationResponseDto {
             return this;
         }
 
+        /**
+         * Set when the last connection test of the saved credentials was rejected by the provider. Removed
+         * once a later test passes or the credentials change.
+         */
+        public Builder verificationError(@Nullable IntegrationVerificationErrorDto verificationError) {
+            this.verificationError = verificationError;
+            return this;
+        }
+
         public IntegrationResponseDto build() {
             return new IntegrationResponseDto(
                 id, environmentId, organizationId,
@@ -769,7 +810,7 @@ public class IntegrationResponseDto {
                 channel, kind, credentials,
                 configurations, active, deleted,
                 deletedAt, deletedBy, primary,
-                conditions, rules);
+                conditions, rules, verificationError);
         }
 
     }

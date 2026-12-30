@@ -7,6 +7,7 @@ import static co.novu.operations.Operations.RequestOperation;
 
 import co.novu.models.components.AddAgentIntegrationRequestDto;
 import co.novu.models.components.PlatformApiProxyRequestDto;
+import co.novu.models.components.SubscribeToThreadRequestDto;
 import co.novu.models.components.UpdateAgentIntegrationRequestDto;
 import co.novu.models.operations.AgentIntegrationsControllerAddAgentIntegrationRequest;
 import co.novu.models.operations.AgentIntegrationsControllerAddAgentIntegrationRequestBuilder;
@@ -23,11 +24,15 @@ import co.novu.models.operations.AgentIntegrationsControllerUpdateAgentIntegrati
 import co.novu.models.operations.PlatformApiControllerCallPlatformApiRequest;
 import co.novu.models.operations.PlatformApiControllerCallPlatformApiRequestBuilder;
 import co.novu.models.operations.PlatformApiControllerCallPlatformApiResponse;
+import co.novu.models.operations.ThreadSubscriptionsControllerSubscribeToThreadRequest;
+import co.novu.models.operations.ThreadSubscriptionsControllerSubscribeToThreadRequestBuilder;
+import co.novu.models.operations.ThreadSubscriptionsControllerSubscribeToThreadResponse;
 import co.novu.operations.AgentIntegrationsControllerAddAgentIntegration;
 import co.novu.operations.AgentIntegrationsControllerListAgentIntegrations;
 import co.novu.operations.AgentIntegrationsControllerRemoveAgentIntegration;
 import co.novu.operations.AgentIntegrationsControllerUpdateAgentIntegration;
 import co.novu.operations.PlatformApiControllerCallPlatformApi;
+import co.novu.operations.ThreadSubscriptionsControllerSubscribeToThread;
 import co.novu.utils.Headers;
 import co.novu.utils.Options;
 import jakarta.annotation.Nonnull;
@@ -398,6 +403,95 @@ public class AgentsIntegrations {
                 body);
         RequestOperation<PlatformApiControllerCallPlatformApiRequest, PlatformApiControllerCallPlatformApiResponse> operation
               = new PlatformApiControllerCallPlatformApi.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Make the agent follow a thread
+     * 
+     * <p>Starts a conversation from a channel message that did not mention the agent. The message goes to
+     * `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing
+     * to the same message again does nothing.
+     * 
+     * <p>Slack only, for agents connected through your own app, behind platform events.
+     * 
+     * @return The call builder
+     */
+    public ThreadSubscriptionsControllerSubscribeToThreadRequestBuilder subscribeToThread() {
+        return new ThreadSubscriptionsControllerSubscribeToThreadRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Make the agent follow a thread
+     * 
+     * <p>Starts a conversation from a channel message that did not mention the agent. The message goes to
+     * `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing
+     * to the same message again does nothing.
+     * 
+     * <p>Slack only, for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param body 
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ThreadSubscriptionsControllerSubscribeToThreadResponse subscribeToThread(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nonnull SubscribeToThreadRequestDto body) {
+        return subscribeToThread(identifier, integrationIdentifier, null,
+            body, null);
+    }
+
+    /**
+     * Make the agent follow a thread
+     * 
+     * <p>Starts a conversation from a channel message that did not mention the agent. The message goes to
+     * `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing
+     * to the same message again does nothing.
+     * 
+     * <p>Slack only, for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param idempotencyKey A header for idempotency purposes
+     * @param body 
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ThreadSubscriptionsControllerSubscribeToThreadResponse subscribeToThread(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nullable String idempotencyKey, @Nonnull SubscribeToThreadRequestDto body) {
+        return subscribeToThread(identifier, integrationIdentifier, idempotencyKey,
+            body, null);
+    }
+
+    /**
+     * Make the agent follow a thread
+     * 
+     * <p>Starts a conversation from a channel message that did not mention the agent. The message goes to
+     * `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing
+     * to the same message again does nothing.
+     * 
+     * <p>Slack only, for agents connected through your own app, behind platform events.
+     * 
+     * @param identifier Agent identifier.
+     * @param integrationIdentifier Integration identifier.
+     * @param idempotencyKey A header for idempotency purposes
+     * @param body 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ThreadSubscriptionsControllerSubscribeToThreadResponse subscribeToThread(
+            @Nonnull String identifier, @Nonnull String integrationIdentifier,
+            @Nullable String idempotencyKey, @Nonnull SubscribeToThreadRequestDto body,
+            @Nullable Options options) {
+        ThreadSubscriptionsControllerSubscribeToThreadRequest request = new ThreadSubscriptionsControllerSubscribeToThreadRequest(
+                identifier, integrationIdentifier, idempotencyKey,
+                body);
+        RequestOperation<ThreadSubscriptionsControllerSubscribeToThreadRequest, ThreadSubscriptionsControllerSubscribeToThreadResponse> operation
+              = new ThreadSubscriptionsControllerSubscribeToThread.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

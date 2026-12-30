@@ -41,7 +41,11 @@ public class CredentialsDto {
 
     /**
      * Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on
-     * behalf of `accountSid`. When omitted, `token` (Auth Token) is used.
+     * behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through
+     * SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP
+     * endpoint.
+     * 
+     * <p>When omitted, `apiKey` and `secretKey` (IAM access key) are used.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("authMethod")
@@ -502,7 +506,11 @@ public class CredentialsDto {
 
     /**
      * Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on
-     * behalf of `accountSid`. When omitted, `token` (Auth Token) is used.
+     * behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through
+     * SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP
+     * endpoint.
+     * 
+     * <p>When omitted, `apiKey` and `secretKey` (IAM access key) are used.
      */
     public Optional<AuthMethod> authMethod() {
         return Optional.ofNullable(this.authMethod);
@@ -782,7 +790,11 @@ public class CredentialsDto {
 
     /**
      * Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on
-     * behalf of `accountSid`. When omitted, `token` (Auth Token) is used.
+     * behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through
+     * SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP
+     * endpoint.
+     * 
+     * <p>When omitted, `apiKey` and `secretKey` (IAM access key) are used.
      */
     public CredentialsDto withAuthMethod(@Nullable AuthMethod authMethod) {
         this.authMethod = authMethod;
@@ -1448,7 +1460,11 @@ public class CredentialsDto {
 
         /**
          * Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on
-         * behalf of `accountSid`. When omitted, `token` (Auth Token) is used.
+         * behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through
+         * SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP
+         * endpoint.
+         * 
+         * <p>When omitted, `apiKey` and `secretKey` (IAM access key) are used.
          */
         public Builder authMethod(@Nullable AuthMethod authMethod) {
             this.authMethod = authMethod;

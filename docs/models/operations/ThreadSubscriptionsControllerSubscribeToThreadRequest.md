@@ -1,0 +1,11 @@
+# ThreadSubscriptionsControllerSubscribeToThreadRequest
+
+
+## Fields
+
+| Field                                                                                 | Type                                                                                  | Required                                                                              | Description                                                                           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `identifier`                                                                          | *String*                                                                              | :heavy_check_mark:                                                                    | Agent identifier.                                                                     |
+| `integrationIdentifier`                                                               | *String*                                                                              | :heavy_check_mark:                                                                    | Integration identifier.                                                               |
+| `idempotencyKey`                                                                      | *Optional\<String>*                                                                   | :heavy_minus_sign:                                                                    | A header for idempotency purposes                                                     |
+| `body`                                                                                | [SubscribeToThreadRequestDto](../../models/components/SubscribeToThreadRequestDto.md) | :heavy_check_mark:                                                                    | N/A                                                                                   |

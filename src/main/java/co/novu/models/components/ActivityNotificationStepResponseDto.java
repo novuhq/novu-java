@@ -94,6 +94,13 @@ public class ActivityNotificationStepResponseDto {
     private String name;
 
     /**
+     * The step identifier within its workflow, e.g. email-step
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("stepId")
+    private String stepId;
+
+    /**
      * The unique identifier for the parent step
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -113,6 +120,7 @@ public class ActivityNotificationStepResponseDto {
             @JsonProperty("variants") @Nullable List<ActivityNotificationStepResponseDto> variants,
             @JsonProperty("_templateId") @Nonnull String templateId,
             @JsonProperty("name") @Nullable String name,
+            @JsonProperty("stepId") @Nullable String stepId,
             @JsonProperty("_parentId") @Nullable JsonNullable<String> parentId) {
         this.id = Optional.ofNullable(id)
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
@@ -128,6 +136,7 @@ public class ActivityNotificationStepResponseDto {
         this.templateId = Optional.ofNullable(templateId)
             .orElseThrow(() -> new IllegalArgumentException("templateId cannot be null"));
         this.name = name;
+        this.stepId = stepId;
         this.parentId = Optional.ofNullable(parentId)
             .orElse(JsonNullable.undefined());
     }
@@ -140,7 +149,8 @@ public class ActivityNotificationStepResponseDto {
         this(id, active, null,
             null, null, null,
             filters, null, null,
-            templateId, null, null);
+            templateId, null, null,
+            null);
     }
 
     /**
@@ -218,6 +228,13 @@ public class ActivityNotificationStepResponseDto {
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
+    }
+
+    /**
+     * The step identifier within its workflow, e.g. email-step
+     */
+    public Optional<String> stepId() {
+        return Optional.ofNullable(this.stepId);
     }
 
     /**
@@ -332,6 +349,15 @@ public class ActivityNotificationStepResponseDto {
 
 
     /**
+     * The step identifier within its workflow, e.g. email-step
+     */
+    public ActivityNotificationStepResponseDto withStepId(@Nullable String stepId) {
+        this.stepId = stepId;
+        return this;
+    }
+
+
+    /**
      * The unique identifier for the parent step
      */
     public ActivityNotificationStepResponseDto withParentId(@Nullable String parentId) {
@@ -361,6 +387,7 @@ public class ActivityNotificationStepResponseDto {
             Utils.enhancedDeepEquals(this.variants, other.variants) &&
             Utils.enhancedDeepEquals(this.templateId, other.templateId) &&
             Utils.enhancedDeepEquals(this.name, other.name) &&
+            Utils.enhancedDeepEquals(this.stepId, other.stepId) &&
             Utils.enhancedDeepEquals(this.parentId, other.parentId);
     }
     
@@ -370,7 +397,8 @@ public class ActivityNotificationStepResponseDto {
             id, active, replyCallback,
             controlVariables, metadata, issues,
             filters, template, variants,
-            templateId, name, parentId);
+            templateId, name, stepId,
+            parentId);
     }
     
     @Override
@@ -387,6 +415,7 @@ public class ActivityNotificationStepResponseDto {
                 "variants", variants,
                 "templateId", templateId,
                 "name", name,
+                "stepId", stepId,
                 "parentId", parentId);
     }
 
@@ -414,6 +443,8 @@ public class ActivityNotificationStepResponseDto {
         private String templateId;
 
         private String name;
+
+        private String stepId;
 
         private JsonNullable<String> parentId;
 
@@ -510,6 +541,14 @@ public class ActivityNotificationStepResponseDto {
         }
 
         /**
+         * The step identifier within its workflow, e.g. email-step
+         */
+        public Builder stepId(@Nullable String stepId) {
+            this.stepId = stepId;
+            return this;
+        }
+
+        /**
          * The unique identifier for the parent step
          */
         public Builder parentId(@Nullable String parentId) {
@@ -522,7 +561,8 @@ public class ActivityNotificationStepResponseDto {
                 id, active, replyCallback,
                 controlVariables, metadata, issues,
                 filters, template, variants,
-                templateId, name, parentId);
+                templateId, name, stepId,
+                parentId);
         }
 
     }
